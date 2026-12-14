@@ -51,3 +51,10 @@ OSF-SemiSim whole/frontal: raw -3.4/-7.4, ASR10 4.6/1.5; SVMD-FCM 1.5/0.9.
 OSF real frontal |corr| H/V/blink: raw .35/.46/.93, ASR10 .26/.33/.28 (rest change .27), SVMD-FCM .17/.32/.33 (rest change .31).
 vme_gmetv_front FAILED: missing module condat_tv -> needs pip pkg + rerun of that method only.
 ### sf4-student-extra pushed (A CPU, 14 Dec 09:59) — job 7; inputs sf3-osf-prep + sf4-train-main.
+
+### sf4-student-extra (A, COMPLETE 14 Dec) — results/student_extra/
+OSF real test, frontal, median |corr| of VMD streams [m1..m4, rem] with EOG, input -> full / no_teacher:
+blink-VEOG mode1 0.83 -> 0.37 / 0.68 (teacher halves blink residual); mode2 0.52 -> 0.02 / 0.03
+horizontal-HEOG mode1 0.43 -> 0.22 / 0.22; vertical-VEOG mode1 0.59 -> 0.51 / 0.50 (vertical barely removed)
+rest mode1 VEOG 0.57 -> 0.51; spike ratio 1.07 -> 1.03; Higuchi rest change 0.0016 / 0.0021 (tiny).
+### sf4-baselines-vme pushed (B CPU, 14 Dec) — VME-GMETV only; condat_tv replaced by in-repo exact Condat TV (max diff 4e-15). First job built from git (commit 7ec538c).
