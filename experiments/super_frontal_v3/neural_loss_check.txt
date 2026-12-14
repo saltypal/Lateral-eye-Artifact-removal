@@ -1,0 +1,13 @@
+Klados TEST split, 8 recordings, 3 x 1024 contiguous samples each, 0.5-40 Hz.
+SNR in dB (pooled). SIR/SAR in dB, NL% = neural loss (100*(1-g)); whole head.
+
+method                                      SNR F SNR NF SNR all    SIR    SAR    NL%    NLd    NLt    NLa    NLb   CIC%
+Raw (no cleaning)                           -0.83  13.16    2.83    2.8  148.8    0.6    0.4    0.5   -0.0   -0.0    0.0
+Delete <4 Hz, all channels                   4.63   6.66    5.72   15.0    5.7   26.2   93.0    7.1    0.0    0.0   48.7
+Delete <4 Hz, frontal only                   4.63  13.16    7.73   12.8   10.1   12.6   44.7    3.6    0.0   -0.0   33.4
+SSP of train-learned ocular topography       1.06  13.26    4.60   19.9    7.5   34.6   39.3   40.4   34.2   30.7   58.8
+Supervised static 19x19 filter               6.83  19.68   10.43   15.2   13.2    4.7   11.5    4.0    1.1    3.4   26.2
+[needs EOG] train-pooled EOG regression     35.13  45.14   38.45   38.5  147.0    0.0    0.0   -0.0    0.0   -0.0    0.0
+
+CIC% = clean-input change: the method applied to the clean EEG (0 = untouched).
+The EOG-regression row uses EOG at inference: reference only, not a competitor.

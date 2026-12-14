@@ -1,0 +1,13 @@
+params 1003315
+/tmp/claude-1000/s/678644066139/scratchpad/eegonly_unet.py:66: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  log.append(dict(step=it,loss=float(loss),val=v,t=time.time()-t0)); print(log[-1],flush=True)
+{'step': 200, 'loss': 0.03143717348575592, 'val': {'F': np.float64(10.695785127055286), 'NF': np.float64(23.59201060911331), 'ALL': np.float64(14.697403010237334)}, 't': 137.7496852874756}
+{'step': 400, 'loss': 0.036583807319402695, 'val': {'F': np.float64(11.714331671115092), 'NF': np.float64(25.26442755745221), 'ALL': np.float64(15.765924829953486)}, 't': 341.1429133415222}
+{'step': 600, 'loss': 0.012833875603973866, 'val': {'F': np.float64(12.584503566928673), 'NF': np.float64(26.275850594039404), 'ALL': np.float64(16.64600744179917)}, 't': 520.5343794822693}
+{'step': 800, 'loss': 0.006070137955248356, 'val': {'F': np.float64(12.438232687264357), 'NF': np.float64(25.878266709671994), 'ALL': np.float64(16.481893239263137)}, 't': 738.0761339664459}
+{'step': 1000, 'loss': 0.0043764859437942505, 'val': {'F': np.float64(12.584404618365268), 'NF': np.float64(26.25110144029614), 'ALL': np.float64(16.64420046428614)}, 't': 926.9045939445496}
+{'step': 1200, 'loss': 0.0022098764311522245, 'val': {'F': np.float64(12.792940748372972), 'NF': np.float64(26.416087168810645), 'ALL': np.float64(16.84969682430521)}, 't': 1091.9622993469238}
+{'step': 1400, 'loss': 0.0014088506577536464, 'val': {'F': np.float64(12.727497877618028), 'NF': np.float64(26.434726543984958), 'ALL': np.float64(16.790097431316145)}, 't': 1224.805661201477}
+{'step': 1600, 'loss': 0.0015349752502515912, 'val': {'F': np.float64(12.744568767999041), 'NF': np.float64(26.448987164842727), 'ALL': np.float64(16.806974711949962)}, 't': 1316.471951007843}
+FINAL {"mode": "fixed", "best_step": 1200, "val": {"F": 12.792940748372972, "NF": 26.416087168810645, "ALL": 16.84969682430521}, "test": {"F": 9.886960767357692, "NF": 22.793662552389335, "ALL": 13.482895178161785}, "clean_input_rel_change": 0.1454797278284399}

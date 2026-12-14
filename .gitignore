@@ -13,3 +13,10 @@ data/
 *.pt
 docs/literature_sources/
 docs/research/word_qa/
+tmp/
+.pytest_cache/
+.playwright-cli/
+src/*.egg-info/
+
+# generated Kaggle notebooks (rebuilt by build_kaggle_v4.py)
+experiments/*/kaggle/
