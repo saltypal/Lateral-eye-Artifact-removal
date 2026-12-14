@@ -179,7 +179,10 @@ def gmetv(signal, regularization=0.5, gamma=0.8, tolerance=1e-6, maximum=300):
     Inner L1 problem is exactly soft thresholding; classical TV uses Condat.
     This diagonal-C member is an adaptation, not the ocular paper's unknown B.
     """
-    from condat_tv import tv_denoise
+    try:
+        from condat_tv import tv_denoise
+    except ModuleNotFoundError:  # same exact Condat (2013) algorithm, in-repo (super_frontal_v3/tv.py)
+        from tv import tv1d as tv_denoise
 
     if regularization <= 0 or not 0 <= gamma < 1:
         raise ValueError("Require lambda>0 and 0<=gamma<1 for convexity")

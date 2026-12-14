@@ -92,6 +92,12 @@ def stages(K, alpha):
             'os.environ["OMP_NUM_THREADS"] = "1"\n'
             'run([sys.executable, "-u", "-W", "ignore", "baselines_stage.py", "--klados", str(klados), "--osf", str(osf),\n'
             '     "--out", "/kaggle/working/baselines", "--workers", str(os.cpu_count())], "baselines.log")']),
+        "baselinesvme": dict(user=USER_B, slug="sf4-baselines-vme", title="SF4 Baselines VME", datasets=[DATASET], kernels=[], cells=[
+            PIP.format(pkgs='"meegkit==0.2.0", "pymatreader", "PySDKit==0.5.0"'),
+            EXTRACT + 'klados = extract("klados")\nosf = extract("Dataset1_OSF")',
+            'os.environ["OMP_NUM_THREADS"] = "1"\n'
+            'run([sys.executable, "-u", "-W", "ignore", "baselines_stage.py", "--klados", str(klados), "--osf", str(osf),\n'
+            '     "--out", "/kaggle/working/baselines", "--methods", "raw,vme_gmetv_front", "--workers", str(os.cpu_count())], "baselines.log")']),
         "trainmain": dict(user=USER_A, slug="sf4-train-main", title="SF4 Train Main", datasets=[], gpu=True,
                           kernels=[KC_KERNEL, OSF_KERNEL, ET_KERNEL], cells=[FIND, TRAIN.format(queue=q(("full", "no_teacher")))]),
         "studentextra": dict(user=USER_A, slug="sf4-student-extra", title="SF4 Student Extra", datasets=[],
