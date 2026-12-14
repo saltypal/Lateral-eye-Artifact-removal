@@ -61,3 +61,9 @@ rest mode1 VEOG 0.57 -> 0.51; spike ratio 1.07 -> 1.03; Higuchi rest change 0.00
 ### sf4-baselines-vme (B, COMPLETE, git 7ec538c — git build works) — results/baselines_vme/
 VME-GMETV front: Klados SNR whole/frontal 7.4/4.2 (best baseline; student ~12.8/10.2); SemiSim 0.5/-1.4.
 OSF real frontal |corr| H/V/blink .04/.13/.35 but rest waveform change .30 (removes brain too).
+
+### sf4-train-ablate (A, COMPLETE 14 Dec) — results/train_ablate/
+Mean over 5 folds, Klados whole/frontal | SemiSim whole/frontal | OSF real frontal |corr| blink/horizontal:
+full 12.83/10.17 | 8.60/7.06 | .26/.13 ; no_teacher 12.72/10.04 | 8.66/7.23 | .48/.14
+no_gan 12.79/10.11 | 8.66/7.31 | .19/.10  -> GAN adds nothing; no-GAN is better on real data
+filterbank 12.37/9.67 | 9.16/7.09 | .36/.19 -> VMD +0.5 dB on Klados and clearly better on real data, but -0.6 dB on SemiSim
