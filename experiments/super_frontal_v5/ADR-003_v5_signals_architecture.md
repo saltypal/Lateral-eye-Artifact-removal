@@ -56,7 +56,7 @@ x (17/19 ch, one recording)
 
 **Teacher–student (LUPI)**: EOG is the teacher at training time only — it labels the true eye sources for [T]. No EOG at inference.
 
-**GAN: dropped** from the method. v4 ablation: no SNR gain, worse real-data removal (blink .26 with GAN vs .19 without). Not re-tested.
+**GAN: kept, as the Super Frontal GAN** (user decision, 14 Dec: the GAN is part of the method, for robustness). The temporal stage [T] is the generator. v4's GAN added nothing because its discriminator judged outputs on data that already had ground truth; in v5 the adversarial losses act **where there is no ground truth** — real recordings and the synthetic-to-real gap. Design in §3a.
 
 ## 3. Training data for [T]: physics-randomised mixtures
 [T] never sees a dataset-specific basis, so it can be trained on synthetic mixtures and applied anywhere:
@@ -66,6 +66,22 @@ x (17/19 ch, one recording)
 4. x = s + A o → run the real spatial stage [S] on x → targets: the true sources expressed in [S]'s virtual channels.
 
 This answers the reviewer's main objection: nothing learned depends on Klados's single symmetric B.
+
+## 3a. The Super Frontal GAN
+
+Generator G = the temporal stage [T] (virtual eye channels → eye sources ô → ŝ = x − Âô). Three discriminators, all small 1-D CNNs with spectral normalisation, hinge loss, adversarial weight warmed up after the supervised losses converge:
+
+| Discriminator | Real samples | Fake samples | What it buys |
+|---|---|---|---|
+| **D_quiet** (quiet-referenced, per recording) | virtual eye channels in the recording's own **quiet** segments (brain leakage only) | cleaned virtual channels y − ô in its **eye-active** segments | a ground-truth-free removal signal that works on any recording, including real OSF: after cleaning, eye periods must look like that person's quiet brain activity. Pairs are drawn from the same recording, so D cannot cheat on subject differences |
+| **D_spec** (spectral) | log-STFT of quiet-segment virtual channels | log-STFT of cleaned eye-active virtual channels | phase-free version of D_quiet; targets leftover low-frequency eye power and the saccadic spike band |
+| **D_dom** (domain, gradient reversal) | encoder features of [T] on synthetic mixtures | encoder features on real recordings | domain-invariant features → the synthetic-trained [T] transfers to real data and across datasets |
+
+Guards: D_quiet/D_spec alone could reward removing brain activity to make eye periods look "quiet"; the silence loss (4), band-power/Higuchi/covariance losses (5) and the supervised source loss (1) on synthetic data hold G to the truth. Feature-matching on D_quiet's intermediate layers stabilises training.
+
+**Unlabeled real data for the GAN without breaking the OSF test.** The GAN needs real EEG (no EOG needed). X1 uses a **participant swap**: OSF participants are split into two halves; the GAN adapts on half A's EEG only (no EOG, no labels) and is tested on half B, then swapped. All 27 participants are still tested once, each by a model that never saw their data. X1-strict (no OSF data at all; D_quiet/D_spec on Klados only) is reported alongside.
+
+**Testing the robustness claim directly** (pre-registered, §5): the same model with and without the GAN on stress tests — additive white and EMG-like noise at several SNRs, 1–3 random channels dropped, amplitude ×0.5–×2, 50 Hz line noise, average vs common reference, unseen dataset (X1). The claim "GAN improves robustness" is accepted only if GAN ≥ no-GAN on the primary endpoints across the stress conditions.
 
 ## 4. Losses
 
@@ -78,6 +94,7 @@ This answers the reviewer's main objection: nothing learned depends on Klados's 
 | 5 | Band-power (δ θ α β γ) log error + Higuchi curve-length (k = 1..10) log error + covariance error, ŝ vs s | synthetic, SemiSim | neural-preservation metrics as losses |
 | 6 | Residual-EOG R² hinge (closed-form LS of ŝ on HEOG, VEOG; hinge at the rest floor) | OSF real train (X2 only) | the real-data removal metric as a loss |
 | 7 | Rest-change hinge at 1% | OSF real rest (X2 only) | faculty preservation threshold |
+| 8 | Adversarial: D_quiet + D_spec (hinge, feature matching) + D_dom (gradient reversal) | real recordings (unlabeled) + synthetic | robustness and synthetic-to-real transfer (§3a) |
 
 Weights normalised to ≈1 at initialisation, then tuned on validation only (X1: Klados val + synthetic val; X2: OSF val participants).
 
@@ -85,13 +102,14 @@ Weights normalised to ≈1 at initialisation, then tuned on validation only (X1:
 
 | Setting | Train | Select | Test | n |
 |---|---|---|---|---|
-| **X1 cross-dataset (headline)** | Klados + randomised mixtures | Klados val + synthetic val | **all 27 OSF participants** (real + SemiSim) | 27 |
+| **X1 cross-dataset (headline)** | Klados + randomised mixtures (+ unlabeled EEG of the other OSF half, for the GAN only; X1-strict without) | Klados val + synthetic val | **all 27 OSF participants** (real + SemiSim) | 27 |
 | X2 within-OSF | X1 data + OSF train participants | OSF val participants | OSF held-out participants, participant-level 5-fold CV | 27 |
 | X3 Klados | Klados folds (grouped) | Klados val | Klados test folds | 53 |
 
 - **Primary endpoints (OSF, participant level):** (P1) frontal residual-EOG R² on eye trials; (P2) rest change (frontal, relative RMS); (P3) OSF-SemiSim whole-head SNR.
 - **Success rule:** v5 beats ASR-10 and VME-GMETV on P1 or P3, and stays within the 1% faculty threshold on P2 (those baselines change rest by 27–30%). Wilcoxon signed-rank, Holm over 3 endpoints × 2 baselines (m = 6); with n = 27 this is passable. Other baselines and all secondary metrics (ADR-002 §4) are reported descriptively with bootstrap CIs.
 - **Fairness:** every method gets the same 17 channels on OSF.
+- **Robustness (secondary, pre-registered):** GAN vs no-GAN on the stress tests in §3a, same endpoints.
 - **X3 caveat (in the paper):** Klados's symmetric horizontal field is unphysiological; on Klados, [S] may use a population Â learned from training recordings (allowed within-dataset, EEG-only at inference). Klados supports SNR claims, not lateral claims.
 
 ## 6. Options considered (final round)
@@ -102,7 +120,7 @@ Weights normalised to ≈1 at initialisation, then tuned on validation only (X1:
 | Reviewer's per-recording unsupervised GEVD-MWF + hand gate | adopted as the base and as SF-Linear-gated; its hand gate fails on saccades (E1), so not enough alone |
 | v4 + more epochs (ADR-002) | rejected: per-channel VMD, no preservation mechanism, memorises Klados B |
 | Large 19-channel deep denoiser | rejected: off-scope and memorises Klados B |
-| **Self-calibrating spatial stage + learned basis-free temporal stage (this ADR)** | **chosen** |
+| **Self-calibrating spatial stage + learned basis-free temporal stage as the generator of the Super Frontal GAN (this ADR)** | **chosen** |
 
 Novelty, stated honestly: with [T] off this is a GEVD multichannel Wiener approach (Somers et al. 2018, [doi](https://doi.org/10.1088/1741-2552/aaac92)), and SGEYESUB (Kobler et al. 2020) uses a related subspace idea on the same OSF data. Our contributions: (i) per-recording self-calibration with a quiet-segment brain-leakage canceller; (ii) VMD and OS-ASR in the eye-source space; (iii) a learned temporal model trained on physics-randomised lead fields with EOG as a training-only teacher; (iv) cross-dataset evaluation on all OSF participants with removal and preservation endpoints. SGEYESUB is cited and discussed, not run (scope).
 
@@ -112,6 +130,7 @@ Novelty, stated honestly: with [T] off this is a GEVD multichannel Wiener approa
 | Weak second eye direction in some sessions (p07: 66°) | physiological template fallback; report per-session angle |
 | Blink eyelid field partly outside the 2-D subspace | report blink residual separately; r = 3 as a sensitivity row |
 | [T] learns synthetic statistics that don't match OSF | X2 adds OSF train EOG; real-data losses 6–7 |
+| GAN rewards removing brain activity (eye periods made to look quiet) | silence + preservation + supervised losses; monitor rest change and band power every epoch; GAN-off ablation |
 | Klados numbers lower than v4's 12.8 dB | expected and explained (§1); X1/X2 on OSF decide success |
 | GEVD needs enough eye activity per recording | OSF sessions contain eye tasks; for short recordings fall back to physiological templates only |
 
@@ -119,10 +138,10 @@ Novelty, stated honestly: with [T] off this is a GEVD multichannel Wiener approa
 1. [x] Signal checks (Klados + 10 OSF train sessions) and red-team review — `checks/RESULTS.md`.
 2. [ ] E3: SF-Linear (ungated, gated) on **all 27 OSF participants** with the full OSF metric set vs ASR-10 and VME-GMETV (B CPU, < 1 h). Gate threshold fixed a priori (3× quiet envelope); a sweep is reported, not used for selection.
 3. [ ] Build [S] with the template fallback + OS-ASR score; unit tests.
-4. [ ] Randomised-mixture generator; [T] model and losses 1–7 with gradient checks; local smoke.
+4. [ ] Randomised-mixture generator; [T] model, the three discriminators and losses 1–8 with gradient checks; local smoke.
 5. [ ] X1 training (A GPU, small model; 150 epochs max, early stop on validation).
 6. [ ] X2 participant-level CV; X3 Klados folds.
-7. [ ] Ablations: [T] off (SF-Linear gated/ungated), VMD inputs off, OS-ASR score off, canceller off, r = 3, template fallback off, randomised fields off (Klados B only), real-data losses off.
+7. [ ] Ablations: [T] off (SF-Linear gated/ungated), VMD inputs off, OS-ASR score off, canceller off, r = 3, template fallback off, randomised fields off (Klados B only), real-data losses off, **GAN off / each discriminator off**.
 8. [ ] Re-score all baselines with ADR-002 metrics on the same channels and participants.
 9. [ ] Statistics per §5, then the paper.
 
