@@ -106,6 +106,42 @@ def stages(K, alpha):
     }
 
 
+
+REPO = "https://github.com/saltypal/Lateral-eye-Artifact-removal.git"
+
+
+def git_commit():
+    """HEAD commit; refuses to build if the shipped files are dirty or HEAD is not on GitHub."""
+    import subprocess
+    run = lambda *c: subprocess.run(["git", *c], cwd=ROOT, capture_output=True, text=True)  # noqa: E731
+    paths = ([str(HERE / f) for f in FILES] + [str(V3 / f) for f in V3_FILES] + [str(OLD / f) for f in OLD_FILES]
+             + [str(ROOT / "src/eog_clean" / f) for f in SRC])
+    dirty = run("status", "--porcelain", "--", *paths).stdout.strip()
+    if dirty:
+        raise SystemExit("commit these first:\n" + dirty)
+    head = run("rev-parse", "HEAD").stdout.strip()
+    if not run("branch", "-r", "--contains", head).stdout.strip():
+        raise SystemExit(f"push {head[:8]} to GitHub first")
+    return head
+
+
+def git_setup(commit, build):
+    """Notebook cell: clone the repo at `commit` and lay the files out flat in /kaggle/working/code."""
+    rel = lambda base: str(base.relative_to(ROOT))  # noqa: E731
+    layout = ([(f"{rel(HERE)}/{f}", f) for f in FILES] + [(f"{rel(V3)}/{f}", f) for f in V3_FILES]
+              + [(f"{rel(OLD)}/{f}", f) for f in OLD_FILES] + [(f"src/eog_clean/{f}", f"src/eog_clean/{f}") for f in SRC])
+    head = SETUP.split('payload = base64')[0].replace("__SHA__", commit).replace("__BUILD__", build)
+    tail = SETUP[SETUP.index('print("python"'):]
+    body = (f"import shutil\nREPO, COMMIT = {REPO!r}, {commit!r}\nLAYOUT = {layout!r}\n"
+            "subprocess.run(['git', 'clone', '-q', '--filter=blob:none', '--no-checkout', REPO, '/kaggle/repo'], check=True)\n"
+            "subprocess.run(['git', '-C', '/kaggle/repo', 'checkout', '-q', COMMIT], check=True)\n"
+            "CODE = Path('/kaggle/working/code'); CODE.mkdir(parents=True, exist_ok=True)\n"
+            "for src, dst in LAYOUT:\n"
+            "    (CODE / dst).parent.mkdir(parents=True, exist_ok=True); shutil.copy(Path('/kaggle/repo') / src, CODE / dst)\n"
+            "(CODE / 'SOURCE_SHA256.txt').write_text(COMMIT + '\\n' + BUILD + '\\n')\n"
+            "print('git', COMMIT, 'build', BUILD)\n")
+    return head + body + tail
+
 def source_zip():
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
@@ -126,11 +162,11 @@ def main():
     p.add_argument("--K", type=int, default=4)
     p.add_argument("--alpha", type=int, default=2000)
     a = p.parse_args()
-    data, sha = source_zip()
+    commit = git_commit()
     build = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    setup = SETUP.replace("__SHA__", sha).replace("__BUILD__", build).replace(
-        "__ZIP__", base64.b64encode(data).decode())
-    receipt = dict(build=build, source_sha256=sha, K=a.K, alpha=a.alpha, stages={},
+    setup = git_setup(commit, build)
+    sha = commit
+    receipt = dict(build=build, git_commit=sha, K=a.K, alpha=a.alpha, stages={},
                    files=FILES + V3_FILES + OLD_FILES + [f"src/eog_clean/{f}" for f in SRC])
     for stage, spec in stages(a.K, a.alpha).items():
         d = HERE / "kaggle" / stage

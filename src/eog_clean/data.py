@@ -1,4 +1,5 @@
 """Klados paired arrays and original named-channel OSF trials, without mixtures."""
+
 from fractions import Fraction
 import hashlib
 import json
@@ -13,7 +14,7 @@ from .osf_reader import read_osf
 def sha256(path):
     digest = hashlib.sha256()
     with Path(path).open("rb") as stream:
-        for chunk in iter(lambda: stream.read(8*1024*1024), b""):
+        for chunk in iter(lambda: stream.read(8 * 1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
 
@@ -45,7 +46,7 @@ def preprocess(values, fs=200):
     if not np.isfinite(values).all():
         raise ValueError("Nonfinite source samples")
     if fs != 200:
-        ratio = Fraction(200/float(fs)).limit_denominator(10000)
+        ratio = Fraction(200 / float(fs)).limit_denominator(10000)
         values = resample_poly(values, ratio.numerator, ratio.denominator, axis=-1)
     sos = butter(4, [0.5, 40], fs=200, btype="bandpass", output="sos")
     return sosfiltfilt(sos, values, axis=-1).astype(np.float32)
@@ -54,7 +55,7 @@ def preprocess(values, fs=200):
 def _extract(stream, members, destination):
     destination = Path(destination).resolve()
     for name in members:
-        if not (destination/name).resolve().is_relative_to(destination):
+        if not (destination / name).resolve().is_relative_to(destination):
             raise ValueError("Archive member escapes destination")
         stream.extract(name, destination)
 
@@ -70,14 +71,17 @@ def prepare_sources(input_root, destination, output, supplement_sha):
         raise ValueError(f"Need one original source manifest; found {len(manifests)}")
     payload = json.loads(manifests[0].read_text())
     declaration = payload["archive"]
-    archive = manifests[0].parent/declaration["name"]
+    archive = manifests[0].parent / declaration["name"]
     if archive.stat().st_size != declaration["bytes"] or sha256(archive) != declaration["sha256"]:
         raise ValueError("Original source archive checksum mismatch")
     destination = Path(destination)
     destination.mkdir(parents=True, exist_ok=False)
     with zipfile.ZipFile(archive) as stream:
-        selected = [name for name in stream.namelist()
-                    if "klados" in Path(name).parts or "Dataset1_OSF" in Path(name).parts]
+        selected = [
+            name
+            for name in stream.namelist()
+            if "klados" in Path(name).parts or "Dataset1_OSF" in Path(name).parts
+        ]
         _extract(stream, selected, destination)
     candidates = list(destination.rglob("klados_contaminated_eeg.npy"))
     if len(candidates) != 1:
@@ -88,38 +92,46 @@ def prepare_sources(input_root, destination, output, supplement_sha):
         relative = Path(entry["path"])
         if relative.parts[0] not in {"klados", "Dataset1_OSF"}:
             continue
-        path = (root/relative).resolve()
+        path = (root / relative).resolve()
         if not path.is_relative_to(root.resolve()) or not path.is_file():
-            raise ValueError("Required source file absent: "+str(relative))
+            raise ValueError("Required source file absent: " + str(relative))
         if path.stat().st_size != entry["bytes"] or sha256(path) != entry["sha256"]:
-            raise ValueError("Source file differs: "+str(relative))
+            raise ValueError("Source file differs: " + str(relative))
         verified.append(entry)
-    for archive in (root/"Dataset1_OSF").glob("study*.zip"):
+    for archive in (root / "Dataset1_OSF").glob("study*.zip"):
         with zipfile.ZipFile(archive) as stream:
             _extract(stream, stream.namelist(), archive.parent)
     supplements = list(Path(input_root).rglob("supplement_manifest.json"))
     if len(supplements) != 1:
         raise ValueError("Exactly one versioned OSF restoration supplement is required")
     extra = json.loads(supplements[0].read_text())
-    archive = supplements[0].parent/extra["archive"]["name"]
+    archive = supplements[0].parent / extra["archive"]["name"]
     if extra["archive"]["sha256"] != supplement_sha or sha256(archive) != supplement_sha:
         raise ValueError("OSF restoration supplement differs from approved source")
     with zipfile.ZipFile(archive) as stream:
         _extract(stream, stream.namelist(), root)
     for entry in extra["files"]:
-        if sha256(root/entry["path"]) != entry["sha256"]:
+        if sha256(root / entry["path"]) != entry["sha256"]:
             raise ValueError("Restored OSF source differs")
-    save_json(Path(output)/"source_verification.json", {
-        "original_manifest_sha256": sha256(manifests[0]), "source_archive_sha256": declaration["sha256"],
-        "selected_files": verified, "supplement_sha256": supplement_sha,
-        "active_datasets": ["Klados", "OSF"], "generated_mixtures_loaded": False,
-    })
+    save_json(
+        Path(output) / "source_verification.json",
+        {
+            "original_manifest_sha256": sha256(manifests[0]),
+            "source_archive_sha256": declaration["sha256"],
+            "selected_files": verified,
+            "supplement_sha256": supplement_sha,
+            "active_datasets": ["Klados", "OSF"],
+            "generated_mixtures_loaded": False,
+        },
+    )
     return root
 
 
 def klados(root):
-    paths = {name: root/"klados"/f"klados_{name}.npy" for name in
-             ("contaminated_eeg", "pure_eeg", "heog", "veog")}
+    paths = {
+        name: root / "klados" / f"klados_{name}.npy"
+        for name in ("contaminated_eeg", "pure_eeg", "heog", "veog")
+    }
     arrays = {name: np.load(path, allow_pickle=False) for name, path in paths.items()}
     dirty, clean = arrays["contaminated_eeg"], arrays["pure_eeg"]
     if dirty.shape != clean.shape or dirty.ndim != 3 or dirty.shape[1] != 19:
@@ -130,23 +142,51 @@ def klados(root):
         if reference.shape[1] != 1:
             raise ValueError("Ambiguous Klados ocular reference axis")
         references.append(reference[:, 0])
-    return dirty, clean, np.stack(references, axis=1), {
-        "files": {name: sha256(path) for name, path in paths.items()},
-        "shape": list(dirty.shape), "channel_names": None, "participant_ids": None,
-        "regional_claim_permitted": False, "source_previously_filtered": True,
-        "additional_filter": "matched fourth-order zero-phase 0.5–40 Hz, separately within calibration/scoring segments",
-    }
+    return (
+        dirty,
+        clean,
+        np.stack(references, axis=1),
+        {
+            "files": {name: sha256(path) for name, path in paths.items()},
+            "shape": list(dirty.shape),
+            "channel_names": None,
+            "participant_ids": None,
+            "regional_claim_permitted": False,
+            "source_previously_filtered": True,
+            "additional_filter": "matched fourth-order zero-phase 0.5–40 Hz, separately within calibration/scoring segments",
+        },
+    )
 
 
 def osf_sessions(root, partition, limit):
     selected = []
-    for path in sorted((root/"Dataset1_OSF").rglob("*_prep.set")):
+    for path in sorted((root / "Dataset1_OSF").rglob("*_prep.set")):
         participant = path.stem.split("_")[1]
-        identity = "osf:"+participant
+        identity = "osf:" + participant
         if identity not in partition or partition[identity]["role"] != "development":
             continue
         selected.append(path)
     return selected[:limit] if limit else selected
+
+
+def resample_sample_classes(classes, native_fs, samples, fs=200):
+    """Align categorical annotations by nearest source time, never filtering labels."""
+    values = np.asarray(classes, dtype=float)
+    if (
+        values.ndim != 1
+        or not len(values)
+        or not np.isfinite(values).all()
+        or not np.allclose(values, np.round(values), rtol=0, atol=1e-6)
+        or np.any(values < 0)
+        or np.any(values > 6)
+        or native_fs <= 0
+        or fs <= 0
+        or samples < 1
+    ):
+        raise ValueError("Invalid original OSF sample-class annotation")
+    indices = np.floor(np.arange(samples) * float(native_fs) / fs + 0.5).astype(int)
+    indices = np.clip(indices, 0, len(values) - 1)
+    return np.round(values[indices]).astype(np.int8)
 
 
 def osf_trials(path):
@@ -176,18 +216,39 @@ def osf_trials(path):
         raw = item["data"][index]
         evaluation = np.asarray(raw[eval_indices], float)
         if item["fs"] != 200:
-            ratio = Fraction(200/item["fs"]).limit_denominator(10000)
+            ratio = Fraction(200 / item["fs"]).limit_denominator(10000)
             evaluation = resample_poly(evaluation, ratio.numerator, ratio.denominator, axis=-1)
-        trials.append({"index": index, "condition": int(label),
-            "block": int(blocks[index]) if blocks is not None else None,
-            "eeg": preprocess(raw[item["eeg_indices"]], item["fs"]),
-            "eyes": preprocess(raw[references], item["fs"]), "evaluation_eyes": evaluation.astype(np.float32)})
-    metadata = {"record": path.stem, "participant": item["participant"], "study": item["study"],
-        "channel_names": names, "regions": groups, "native_fs": item["fs"],
-        "reference": item["reference"], "source_set_sha256": sha256(path),
+        eeg_values = preprocess(raw[item["eeg_indices"]], item["fs"])
+        sample_classes = None
+        if "ARTIFACTCLASSES" in item["annotations"]:
+            sample_classes = resample_sample_classes(
+                raw[item["annotations"]["ARTIFACTCLASSES"]], item["fs"], eeg_values.shape[-1]
+            )
+        trials.append(
+            {
+                "index": index,
+                "condition": int(label),
+                "block": int(blocks[index]) if blocks is not None else None,
+                "eeg": eeg_values,
+                "artifact_classes": sample_classes,
+                "eyes": preprocess(raw[references], item["fs"]),
+                "evaluation_eyes": evaluation.astype(np.float32),
+            }
+        )
+    metadata = {
+        "record": path.stem,
+        "participant": item["participant"],
+        "study": item["study"],
+        "channel_names": names,
+        "regions": groups,
+        "native_fs": item["fs"],
+        "reference": item["reference"],
+        "source_set_sha256": sha256(path),
         "evaluation_references": [item["names"][i] for i in eval_indices],
         "evaluation_reference_processing": "resampling only; original values retained unchanged",
-        "units": "source amplitude units; physical scale not independently established"}
+        "sample_annotation_processing": "original ARTIFACTCLASSES; nearest-source-time categorical alignment; not filtered",
+        "units": "source amplitude units; physical scale not independently established",
+    }
     return trials, metadata
 
 
