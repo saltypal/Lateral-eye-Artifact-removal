@@ -58,3 +58,19 @@ random split); n = 7 test participants cannot pass Holm against 6 baselines.
 - Complement low-band energy during eye trials vs rest: horizontal 0.94×, vertical 1.09×, blink 1.26× → only a small eyelid field escapes the 2-D subspace; the premise holds.
 - OSF EOG energy < 4 Hz: 83–94% in eye trials (Klados 99.8%) → no fixed low-pass prior.
 - Context (OSF test participants, other protocol): VME-GMETV .04/.13/.35 with 30% rest change; ASR-10 .26/.33/.28 with 27%; v4 full horizontal .13, blink .26 with 1.3%.
+
+## E4: virtual eye vs real EOG, OSF 10 train sessions — `e4_virtual_vs_real_eog.py` (medians)
+| | R² vs real HEOG | R² vs real VEOG |
+|---|---|---|
+| Virtual eye (EEG-only, unsupervised, per session) | 0.80 | 0.96 |
+| Best linear EEG→EOG estimate (fitted WITH EOG, in-sample: upper bound) | 0.87 | 0.96 |
+
+| Removal method (frontal) | Horizontal–HEOG | Vertical–VEOG | Blink–VEOG | Rest change |
+|---|---|---|---|---|
+| Raw | 0.351 | 0.523 | 0.962 | 0 |
+| Real EOG at runtime, regression (corr measured against the same EOG: flattered) | 0.085 | 0.158 | 0.096 | **0.269** |
+| EEG-estimated EOG, then regression | 0.084 | 0.206 | 0.072 | **0.617** |
+| Virtual eye, ungated | 0.112 | 0.283 | 0.063 | **0.523** |
+- The eye waveform is recoverable from EEG almost as well as any linear method can (gap ~7% of HEOG variance, ~0 for VEOG).
+- Every always-on subtraction damages rest EEG, **including real-EOG regression (27%)**: EOG channels carry brain activity too. The open problem is when/how much to subtract, not estimating the eye.
+- ASR implementations: v3/v4 used meegkit; earlier faculty-submitted work used asrpy (Python port of EEGLAB clean_rawdata).
