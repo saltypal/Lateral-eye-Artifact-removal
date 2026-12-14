@@ -1,6 +1,6 @@
 # ADR-002: Super Frontal v5 — three regions, full metric set, epoch-based training
 
-**Status:** Proposed (14 Dec 2026), awaiting user approval
+**Status:** Superseded in part by ADR-003 (`experiments/super_frontal_v5/`): §5–7 replaced; §2–4 (data roles, regions, metrics) still apply
 **Builds on:** ADR-001 (v4). Everything not listed here stays as in v4.
 
 ## 1. Why v5
