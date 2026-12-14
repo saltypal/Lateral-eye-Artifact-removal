@@ -58,3 +58,6 @@ blink-VEOG mode1 0.83 -> 0.37 / 0.68 (teacher halves blink residual); mode2 0.52
 horizontal-HEOG mode1 0.43 -> 0.22 / 0.22; vertical-VEOG mode1 0.59 -> 0.51 / 0.50 (vertical barely removed)
 rest mode1 VEOG 0.57 -> 0.51; spike ratio 1.07 -> 1.03; Higuchi rest change 0.0016 / 0.0021 (tiny).
 ### sf4-baselines-vme pushed (B CPU, 14 Dec) — VME-GMETV only; condat_tv replaced by in-repo exact Condat TV (max diff 4e-15). First job built from git (commit 7ec538c).
+### sf4-baselines-vme (B, COMPLETE, git 7ec538c — git build works) — results/baselines_vme/
+VME-GMETV front: Klados SNR whole/frontal 7.4/4.2 (best baseline; student ~12.8/10.2); SemiSim 0.5/-1.4.
+OSF real frontal |corr| H/V/blink .04/.13/.35 but rest waveform change .30 (removes brain too).

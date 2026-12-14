@@ -5,7 +5,7 @@
 | 1 | sf4-eog-teacher | A CPU | — | done |
 | 2 | sf4-klados-cache | A CPU | — | done |
 | 3 | sf4-autovmd | A CPU (+ replicate on B) | — | done → K=4/α=2000 kept (see KAGGLE.md) |
-| 4 | sf4-baselines (raw, ASR ×3, SVMD-FCM, VME-GMETV + v4 metrics) | B CPU | — | running (~3–6 h) | — DONE (vme_gmetv rerun pushed as sf4-baselines-vme)
+| 4 | sf4-baselines (raw, ASR ×3, SVMD-FCM, VME-GMETV + v4 metrics) | B CPU | — | running (~3–6 h) | — DONE (vme_gmetv rerun DONE)
 | 5 | sf4-train-main (full, no_teacher × 5 folds) | A GPU | 2, 3 (chain pushes) | queued by chain | — DONE 14 Dec
 | 6 | sf4-train-ablate (no_gan, filterbank × 5 folds) | A GPU | 5 (chain pushes) | queued by chain |
 | 7 | sf4-student-extra: per-mode corr / spike / Higuchi on the corrector's saved OSF test outputs | A CPU | 5 | to write when 5 ends | — DONE 14 Dec
