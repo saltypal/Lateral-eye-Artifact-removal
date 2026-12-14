@@ -148,3 +148,11 @@ Novelty, stated honestly: with [T] off this is a GEVD multichannel Wiener approa
 ## References
 Verified (PubMed): Somers, Francart, Bertrand 2018, J Neural Eng 15:036007, doi:10.1088/1741-2552/aaac92; Blum, Jacobsen, Bleichner, Debener 2019, Front Hum Neurosci 13:141, doi:10.3389/fnhum.2019.00141; Plöchl et al. 2012 (PMID 23087632); Keren et al. 2010 (PMID 19874901).
 To verify before citing: Kobler et al. 2020 (SGEYESUB / OSF dataset paper); Dragomiretskiy & Zosso 2014 (VMD); Haufe et al. 2014 (filters vs patterns).
+
+## 11. Final decision: option B (user, 14 Dec)
+After E4 (`checks/RESULTS.md`), the user chose **option B** and no other:
+1. **EEG-estimated EOG** per recording (the spatial stage [S]: per-direction GEVD filters + quiet-segment brain-leakage canceller; this is "EOG estimated from EEG by regression", R² vs real EOG 0.80 HEOG / 0.96 VEOG on OSF train sessions).
+2. **Removal-amount network = the Super Frontal GAN generator**: per sample and per eye channel, g(t) ∈ [0, 1], plus a small bounded correction δ: ô = g ⊙ ŷ + δ. Inputs: ŷ (2 ch), VMD (K=4, α=2000) of each ŷ channel, and an **asrpy** activity score.
+3. **Subtraction by regression weights**: ŝ = x − Â ô.
+- ASR everywhere is **asrpy** (Python port of EEGLAB clean_rawdata ASR: `asr_calibrate`/`asr_process`), replacing meegkit, for continuity with the faculty-submitted work. The custom "ocular-subspace ASR" is dropped.
+- GAN discriminators as §3a (D_quiet, D_spec, D_dom). Evaluation as §5 (X1 headline on all 27 OSF participants).
