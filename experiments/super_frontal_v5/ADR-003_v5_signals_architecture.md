@@ -207,6 +207,21 @@ Rejected sub-options: lagged teacher regression (Klados mixing is instantaneous,
 - **Harder:** new code (unrolled VMD/GMETV, sparse coding); reviewers need the signal-model section.
 - **Revisit:** r on OSF; whether OS-ASR adds anything; whether bursts matter (OSF only); GAN removal.
 
+## 10. Success criterion: cross-dataset validation on OSF (user requirement, 14 Dec)
+The method wins only if it wins on OSF participants it never saw, including when trained without OSF.
+
+| Setting | Train | Select (val) | Test | Primary metrics |
+|---|---|---|---|---|
+| **X1 cross-dataset (headline)** | Klados only | Klados val | OSF test participants (real + SemiSim) | real: residual HEOG/VEOG corr & R², rest preservation (faculty thresholds), spike, HFD; SemiSim: SNR per region |
+| X2 within-OSF | Klados + OSF train participants (SemiSim GT, real with teacher) | OSF val participants | OSF test participants | same |
+| X3 Klados | Klados folds | Klados val | Klados test folds | SNR per region etc. |
+
+Design consequences:
+- Â must be estimated per recording from its own EEG; a Klados-learned Â (one fixed B, symmetric HEOG) cannot be used for X1. Klados has rank 2 and no spike potential, OSF likely 3–4 → r and the burst branch must adapt per recording.
+- Montage: OSF has 17 of the 19 channels (no FP1/FP2); every block must run with missing rows.
+- Baselines are scored the same way in X1–X3; the method must beat each on OSF test participants with Wilcoxon-Holm at participant level.
+- All checkpoint and hyper-parameter choices are made on validation only; OSF test participants are touched once.
+
 ## References (verified unless marked)
 - Somers, Francart, Bertrand (2018) J Neural Eng 15:036007, doi:10.1088/1741-2552/aaac92 (PubMed 29393057)
 - Blum, Jacobsen, Bleichner, Debener (2019) Front Hum Neurosci 13:141, doi:10.3389/fnhum.2019.00141 (PubMed 31105543)
