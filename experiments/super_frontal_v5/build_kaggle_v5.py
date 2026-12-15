@@ -96,7 +96,7 @@ def stages():
         "train": dict(slug="sf5-train", title="SF5 Train", datasets=[], kernels=[PREP_KERNEL], gpu=True, cells=[
             FIND, 'prep = find_dir("sf5_prep.json")',
             train_cell("prep", [(sd, t, x) for x, t in (GAN, GAN_ADV2) for sd in SEEDS])]),
-        "oracle": dict(slug="sf5-oracle", title="SF5 Oracle EOG", datasets=[], kernels=[PREP_KERNEL, TRAIN_KERNEL], cells=[
+        "oracle": dict(slug="sf5-oracle-eog", title="SF5 Oracle EOG", datasets=[], kernels=[PREP_KERNEL, TRAIN_KERNEL], cells=[
             FIND, 'prep = find_dir("sf5_prep.json")\n'
             'run([sys.executable, "-u", "-W", "ignore", "sf5_oracle_eval.py", "--prep", prep, "--runs", "/kaggle/input",\n'
             '     "--out", "/kaggle/working", "--workers", str(os.cpu_count())], "sf5_oracle.log")']),
