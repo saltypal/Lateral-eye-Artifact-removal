@@ -54,3 +54,9 @@ test, used for selection (score = ½ Klados-val SNR + ½ held-out OSF SemiSim SN
 min_epochs 40; GAN ramp epochs 5–15; judges also see cleaned rest trials; 2 D steps per G step.
 Arms × seeds 0,1: A GAN adv .05 and adv .2 · C no-GAN · B DANN-only and strict.
 **Pre-registered:** the GAN weight (.05 vs .2) is chosen by mean validation score over folds and seeds, not by test.
+
+### sf5-oracle-eog v1 (A CPU, COMPLETE 15 Dec) — results/oracle/ — used the X1-v2 models (folds x1_fold*_s0)
+Mean over 5 folds, OSF test half, frontal |corr| H/V/blink, rest change, SemiSim whole dB:
+- est (Super Frontal, EEG-only): .200/.405/.307, rest .060, semi 8.1
+- gan_eog (same trained model fed the REAL EOG): .228/.324/.537, rest .048, semi 8.0 — better vertical, worse blink: the model was trained on estimated eye signals, so real EOG is a mismatch
+- reg_eog (plain real-EOG regression): .108/.120/.097, rest **.271**, semi 145 (circular) — removes more eye but changes 27 % of rest EEG (the EOG electrodes carry brain signal)
