@@ -12,6 +12,15 @@ Losses: region-balanced field loss, negative SNR (per region), band-power / Higu
 preservation (GT data); silence on real rest trials; D_quiet + D_spec (quiet-referenced, per session) and
 D_dom (gradient reversal, Klados vs real) adversarial terms.
 
+v5.1 (after the first X1 runs, see KAGGLE.md "Why no-GAN looked better"), identical for every arm:
+  * the 3 OSF participants of the v3 split's "val" part are held out of the GAN pool AND of the test half; their
+    SemiSim windows join Klados val in model selection (score = mean of the two whole-head SNRs). X1-strict keeps
+    Klados-only selection but the same test set.
+  * early stopping cannot fire before --min_epochs; the GAN ramps in over epochs [ramp_start, ramp_start+ramp_len)
+    instead of after 20 % of the epoch budget (it used to switch on only at epoch 30-45, just as selection stopped).
+  * the judges also see cleaned REST trials as fakes (a change to quiet EEG is caught), and D takes --d_steps updates
+    per generator step.
+
   python sf5_train_stage.py --prep DIR --out DIR [--gpus 2] [--queue 0,1,2,3,4] [--epochs 150]
 """
 import argparse
@@ -72,7 +81,7 @@ def features(y, vmd, asr, sig):
 
 
 class Pools:
-    def __init__(self, kl, osf, fold_spec, gan_half, halves, smoke=False):
+    def __init__(self, kl, osf, fold_spec, gan_half, halves, smoke=False, held=()):
         self.gt = []                     # (x, s, feat, y, sig, A, mask) per Klados recording-variant
         self.val, self.test = [], []
         idx = {"train": fold_spec["train"], "val": fold_spec["val"], "test": fold_spec["test"]}
@@ -86,10 +95,16 @@ class Pools:
                     item = dict(x=d["x"][v], s=d["s"] * d["mask"][v][:, None], f=features(y, d["vmd"][v], d["asr"][v], sig),
                                 y=y, sig=sig, A=d["A"][v], mask=d["mask"][v].astype(np.float32), kind=str(d["kind"][v]), rec=i)
                     {"train": self.gt, "val": self.val, "test": self.test}[part].append(item)
-        self.real_eye, self.real_rest, self.osf_test = [], {}, {}
+        self.real_eye, self.real_rest, self.osf_test, self.osf_val = [], {}, {}, []
         for rec, d in osf.items():
             sig = np.std(np.moveaxis(d["real_y"], 1, 0).reshape(2, -1), axis=-1) + 1e-6
             cond = d["real_condition"]
+            if rec in held and not smoke:                               # selection only: SemiSim windows
+                self.osf_val += [dict(x=d["semi_x"][t].astype(np.float32), s=d["semi_s"][t].astype(np.float32),
+                                      f=features(d["semi_y"][t], d["semi_vmd"][t], d["semi_asr"][t], sig), y=d["semi_y"][t],
+                                      sig=sig, A=d["A"], mask=d["mask"].astype(np.float32), kind="osfv", rec=rec)
+                                 for t in range(len(d["semi_x"]))]
+                continue
             trials = [dict(x=d["real_x"][t].astype(np.float32), f=features(d["real_y"][t], d["real_vmd"][t], d["real_asr"][t], sig),
                            y=d["real_y"][t], sig=sig, A=d["A"], mask=d["mask"].astype(np.float32), rec=rec, cond=int(cond[t]))
                       for t in range(len(cond))]
@@ -326,7 +341,7 @@ def train_run(pools, a, out, dev, seed):
     t0 = time.time()
     for ep in range(a.epochs):
         G.train()
-        ramp = float(np.clip((ep / a.epochs - a.warmup) / 0.1, 0, 1)) if use_gan else 0.0
+        ramp = float(np.clip((ep - a.ramp_start + 1) / max(a.ramp_len, 1), 0, 1)) if use_gan else 0.0
         acc = {}
         for _ in range(steps_per_epoch):
             gb = batch([crop(pools.gt[i], keys, a.crop, rng) for i in rng.integers(0, len(pools.gt), a.batch)], dev)
@@ -346,7 +361,10 @@ def train_run(pools, a, out, dev, seed):
                 silence = (torch.einsum("bct->b", (q1["x"] - qs) ** 2) / torch.einsum("bct->b", q1["x"] ** 2)).mean()
                 cand = (eb["y"] - eo) / eb["sig"][..., None]
                 ref = q2["y"] / q2["sig"][..., None]
-                adv = -(Dq(cand, ref).mean() + Ds(cand, ref).mean()) if use_gan else torch.zeros((), device=dev)
+                qcand = (q1["y"] - qo) / q1["sig"][..., None]            # cleaned rest trial: should stay untouched
+                fakes = [cand, qcand] if a.judge_rest else [cand]
+                adv = (-sum(Dq(c, ref).mean() + Ds(c, ref).mean() for c in fakes) / len(fakes) if use_gan
+                       else torch.zeros((), device=dev))
                 n_t = min(z.shape[-1], ez.shape[-1])
                 dom = F.binary_cross_entropy_with_logits(Dd(torch.cat([z[..., :n_t], ez[..., :n_t]], 0)),
                                                          torch.cat([torch.zeros(len(z)), torch.ones(len(ez))]).to(dev))
@@ -355,18 +373,24 @@ def train_run(pools, a, out, dev, seed):
             opt_g.zero_grad(set_to_none=True); loss.backward()
             nn.utils.clip_grad_norm_(G.parameters(), 1.0); opt_g.step()
             if use_gan and ramp > 0:
-                real = (q1["y"] / q1["sig"][..., None], ref)
-                fake = (cand.detach(), ref)
-                ld = (F.relu(1 - Dq(*real)).mean() + F.relu(1 + Dq(*fake)).mean()
-                      + F.relu(1 - Ds(*real)).mean() + F.relu(1 + Ds(*fake)).mean())
-                opt_d.zero_grad(set_to_none=True); ld.backward(); opt_d.step()
+                real = q1["y"] / q1["sig"][..., None]
+                fk = [c.detach() for c in fakes]
+                for _ in range(a.d_steps):
+                    ld = (F.relu(1 - Dq(real, ref)).mean() + F.relu(1 - Ds(real, ref)).mean()
+                          + sum(F.relu(1 + Dq(c, ref)).mean() + F.relu(1 + Ds(c, ref)).mean() for c in fk) / len(fk))
+                    opt_d.zero_grad(set_to_none=True); ld.backward(); opt_d.step()
                 L["d"] = ld
             for k, v in L.items():
                 acc[k] = acc.get(k, 0.0) + float(v) / steps_per_epoch
         G.eval()
         _, vs = eval_gt(G, pools.val, dev)
-        score = float(np.mean([v["whole"] for v in vs.values()]))
-        hist.append(dict(epoch=ep, val=vs, score=score, ramp=ramp, minutes=round((time.time() - t0) / 60, 1),
+        score = kl_score = float(np.mean([v["whole"] for v in vs.values()]))
+        osf_score = None
+        if a.val_osf and pools.osf_val:
+            osf_score = eval_gt(G, pools.osf_val, dev)[1]["osfv"]["whole"]
+            score = 0.5 * (kl_score + osf_score)
+        hist.append(dict(epoch=ep, val=vs, kl_score=kl_score, osf_score=osf_score, score=score, ramp=ramp,
+                         minutes=round((time.time() - t0) / 60, 1),
                          **{k: round(v, 4) for k, v in acc.items()}))
         if score > best:
             best, best_ep, bad = score, ep, 0
@@ -377,7 +401,7 @@ def train_run(pools, a, out, dev, seed):
             print(f"  ep {ep:3d} val {score:6.2f} best {best:6.2f}@{best_ep} " +
                   " ".join(f"{k} {v:.3f}" for k, v in acc.items()), flush=True)
         (out / "progress.json").write_text(json.dumps(hist[-1]))
-        if bad >= a.patience:
+        if bad >= a.patience and ep + 1 >= a.min_epochs:
             break
     G.load_state_dict(torch.load(out / "best_G.pt", map_location=dev))
     G.eval()
@@ -391,7 +415,8 @@ def train_run(pools, a, out, dev, seed):
     osf = eval_osf(G, pools.osf_test, dev, out)
     return dict(best_epoch=best_ep, best_val=best, epochs_run=len(hist), history=hist, klados_test=summ,
                 klados_test_raw=raw, klados_test_per=per, osf_test=osf, seconds=round(time.time() - t0),
-                n_gt=len(pools.gt), n_real_eye=len(pools.real_eye), gan=use_gan, real_pool=has_real)
+                n_gt=len(pools.gt), n_real_eye=len(pools.real_eye), gan=use_gan, real_pool=has_real,
+                osf_val_sessions=sorted({it["rec"] for it in pools.osf_val}), osf_test_sessions=sorted(pools.osf_test))
 
 
 def worker(a, queue):
@@ -408,7 +433,8 @@ def worker(a, queue):
         if durations and time.time() - start + 1.15 * max(durations) > a.budget_hours * 3600:
             print("budget reached before", out.name, flush=True); break
         out.mkdir(parents=True, exist_ok=True)
-        pools = Pools(kl, osf, specs[f], f % 2, halves, a.smoke)
+        held = {r for r, part in split.items() if part == "val"} if a.hold_val else set()
+        pools = Pools(kl, osf, specs[f], f % 2, halves, a.smoke, held)
         if not a.osf_gan:
             pools.real_eye, pools.real_rest = [], {}
         t0 = time.time()
@@ -445,7 +471,13 @@ def main():
     p.add_argument("--w_sil", type=float, default=1.0)
     p.add_argument("--adv", type=float, default=0.05)
     p.add_argument("--w_dom", type=float, default=0.05)
-    p.add_argument("--warmup", type=float, default=0.2)
+    p.add_argument("--ramp_start", type=int, default=5, help="epoch at which the GAN starts ramping in")
+    p.add_argument("--ramp_len", type=int, default=10)
+    p.add_argument("--min_epochs", type=int, default=40, help="early stopping cannot fire before this")
+    p.add_argument("--d_steps", type=int, default=2)
+    p.add_argument("--judge_rest", type=int, default=1, help="judges also see cleaned rest trials as fakes")
+    p.add_argument("--hold_val", type=int, default=1, help="hold the split's OSF val participants out of GAN pool and test")
+    p.add_argument("--val_osf", type=int, default=1, help="select on Klados val + held-out OSF SemiSim (0: Klados only)")
     p.add_argument("--osf_gan", type=int, default=1, help="1: GAN adapts on unlabeled OSF half; 0: X1-strict")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--tag", default="")

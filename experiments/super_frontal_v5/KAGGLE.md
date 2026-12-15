@@ -19,3 +19,38 @@ generator, eye input = real EOG, subtraction matrix = per-session EOG regression
 Metrics: frontal |corr| with evaluation EOG (H/V/blink), rest-trial change, SemiSim SNR. Regression uses `eyes`, evaluation
 uses `evaluation_eyes` (different signals, checked). SemiSim with real EOG is circular (smoke test: ~145 dB), report as upper bound only.
 Local smoke test (1 session, untrained G) ran end to end.
+
+## X1 v2 results (first full runs, 15 Dec) and why no-GAN looked better
+Paired over the same 73 OSF test session-folds (30 sessions; Wilcoxon), frontal |corr| with evaluation EOG (lower = better):
+
+| metric | raw | GAN (A) | no-GAN (C) | strict (B) | GAN better in | p |
+|---|---|---|---|---|---|---|
+| horizontal | .354 | **.203** | .338 | .320 | 95 % | 1e-11 |
+| vertical | .458 | **.411** | .425 | .376 (median) | 75 % | 1e-4 |
+| blink | .930 | **.320** | .789 | .630 | 96 % | 2e-13 |
+| rest change (median) | – | .056 | **.054** | .088 | 19 % | 9e-7 (mean .091 vs .071) |
+| SemiSim whole dB | 1.7 | **8.4** | 4.9 | 6.5 | 99 % | 2e-13 |
+| SemiSim frontal dB | −2.5 | **4.3** | 1.0 | 2.4 | 99 % | 2e-13 |
+
+Klados test whole dB, original mixture (klad) / physics mixtures (phys), folds 0–4:
+GAN 5.5/8.5, 6.5/7.2, 6.9/9.3, 9.0/9.3, 8.7/7.8 · no-GAN 6.2/8.9, 7.1/7.0, 7.3/9.0, 9.7/9.2, 9.3/8.2.
+No-GAN wins only (a) original-Klados SNR by ~0.5 dB in 5/5 folds (physics mixtures: a tie) and (b) rest change.
+
+Causes found in the code/history:
+1. **Selection was Klados-only.** best_G = max Klados-val SNR. The GAN only acts on OSF, so selection could only ever
+   see its cost (pull away from Klados' unphysiological symmetric mixing), never its benefit.
+2. **The GAN switched on too late for the stopper.** ramp = epochs 30→45 of 150; patience 20 stopped folds at 53–111
+   epochs; fold 1 kept epoch 32 (GAN at 13 %).
+3. **Judges barely learned.** D hinge loss stayed 3.2–3.4 of 4 (chance) with one D step per G step, so the adversarial
+   gradient was mostly noise to the supervised fit.
+4. **Rest trials were never judged.** Only cleaned eye trials were fakes, so nothing adversarial punished touching
+   quiet EEG; the GAN's push to remove more leaked into rest (silence loss alone).
+Fold 1 at 13 % GAN still beat no-GAN on OSF, so the domain term (D_dom) carries much of the OSF gain; v5.1 runs a
+DANN-only arm to separate it.
+
+## v5.1 runs (same rule for every arm; pre-registered before results)
+Changes (sf5_train_stage.py): OSF val participants (study02_p10, study03_p19, study03_p26) held out of GAN pool and
+test, used for selection (score = ½ Klados-val SNR + ½ held-out OSF SemiSim SNR; strict arm: Klados-only);
+min_epochs 40; GAN ramp epochs 5–15; judges also see cleaned rest trials; 2 D steps per G step.
+Arms × seeds 0,1: A GAN adv .05 and adv .2 · C no-GAN · B DANN-only and strict.
+**Pre-registered:** the GAN weight (.05 vs .2) is chosen by mean validation score over folds and seeds, not by test.

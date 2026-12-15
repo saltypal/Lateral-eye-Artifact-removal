@@ -68,6 +68,24 @@ def git_setup(commit, build):
     return head + body + tail
 
 
+def train_cell(prep, configs, budget=2.5):
+    """configs: list of (seed, tag, extra args). One sf5_train_stage call per config, sequential."""
+    lines = ['import torch\nng = str(max(1, torch.cuda.device_count()))']
+    for seed, tag, extra in configs:
+        args = ", ".join(f'"{x}"' for x in extra + ["--seed", str(seed), "--tag", tag, "--budget_hours", str(budget)])
+        lines.append(f'run([sys.executable, "-u", "-W", "ignore", "sf5_train_stage.py", "--prep", {prep}, "--out", "/kaggle/working/runs",\n'
+                     f'     "--gpus", ng, "--queue", "0,1,2,3,4", {args}], "sf5_train{tag}_s{seed}.log")')
+    return "\n".join(lines)
+
+
+GAN = ([], "")
+GAN_ADV2 = (["--adv", "0.2"], "_adv2")
+NOGAN = (["--adv", "0", "--w_dom", "0"], "_nogan")
+DANN = (["--adv", "0"], "_dann")
+STRICT = (["--adv", "0", "--w_dom", "0", "--osf_gan", "0", "--val_osf", "0"], "_strict")
+SEEDS = (0, 1)
+
+
 def stages():
     return {
         "prep": dict(slug="sf5-prep", title="SF5 Prep", datasets=[DATASET], kernels=[OSF_KERNEL], cells=[
@@ -76,10 +94,8 @@ def stages():
             'run([sys.executable, "-u", "-W", "ignore", "sf5_prep_stage.py", "--klados", str(klados), "--osf", osf,\n'
             '     "--out", "/kaggle/working/sf5_prep", "--workers", str(os.cpu_count())], "sf5_prep.log")']),
         "train": dict(slug="sf5-train", title="SF5 Train", datasets=[], kernels=[PREP_KERNEL], gpu=True, cells=[
-            FIND, 'prep = find_dir("sf5_prep.json")\nimport torch; print(torch.cuda.device_count(), "gpus")\n'
-            'run([sys.executable, "-u", "-W", "ignore", "sf5_train_stage.py", "--prep", prep,\n'
-            '     "--out", "/kaggle/working/runs", "--gpus", str(max(1, torch.cuda.device_count())),\n'
-            '     "--queue", "0,1,2,3,4", "--budget_hours", "10.5"], "sf5_train.log")']),
+            FIND, 'prep = find_dir("sf5_prep.json")',
+            train_cell("prep", [(sd, t, x) for x, t in (GAN, GAN_ADV2) for sd in SEEDS])]),
         "oracle": dict(slug="sf5-oracle", title="SF5 Oracle EOG", datasets=[], kernels=[PREP_KERNEL, TRAIN_KERNEL], cells=[
             FIND, 'prep = find_dir("sf5_prep.json")\n'
             'run([sys.executable, "-u", "-W", "ignore", "sf5_oracle_eval.py", "--prep", prep, "--runs", "/kaggle/input",\n'
@@ -92,10 +108,8 @@ def stages():
             '     "--workers", str(os.cpu_count())], "osf_raw_prep.log")\n'
             'run([sys.executable, "-u", "-W", "ignore", "sf5_prep_stage.py", "--klados", str(klados), "--osf", "/kaggle/tmp/osf_prep",\n'
             '     "--out", "/kaggle/tmp/sf5_prep", "--workers", str(os.cpu_count())], "sf5_prep.log")',
-            'import torch, shutil\nshutil.copy("/kaggle/tmp/sf5_prep/sf5_prep.json", "/kaggle/working/sf5_prep_c.json")\n'
-            'run([sys.executable, "-u", "-W", "ignore", "sf5_train_stage.py", "--prep", "/kaggle/tmp/sf5_prep",\n'
-            '     "--out", "/kaggle/working/runs", "--gpus", str(max(1, torch.cuda.device_count())), "--queue", "0,1,2,3,4",\n'
-            '     "--adv", "0", "--w_dom", "0", "--tag", "_nogan", "--budget_hours", "9.5"], "sf5_train_nogan.log")']),
+            'import shutil\nshutil.copy("/kaggle/tmp/sf5_prep/sf5_prep.json", "/kaggle/working/sf5_prep_c.json")',
+            train_cell('"/kaggle/tmp/sf5_prep"', [(sd, NOGAN[1], NOGAN[0]) for sd in SEEDS])]),
         "trainb": dict(user=USER_B, slug="sf5-train-b", title="SF5 Train B", datasets=[DATASET], kernels=[], gpu=True, cells=[
             EXTRACT + 'klados = extract("klados")\nosf_raw = extract("Dataset1_OSF")',
             'subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pymatreader"], check=True)\n'
@@ -104,10 +118,8 @@ def stages():
             '     "--workers", str(os.cpu_count())], "osf_raw_prep.log")\n'
             'run([sys.executable, "-u", "-W", "ignore", "sf5_prep_stage.py", "--klados", str(klados), "--osf", "/kaggle/tmp/osf_prep",\n'
             '     "--out", "/kaggle/tmp/sf5_prep", "--workers", str(os.cpu_count())], "sf5_prep.log")',
-            'import torch, shutil\nshutil.copy("/kaggle/tmp/sf5_prep/sf5_prep.json", "/kaggle/working/sf5_prep_b.json")\n'
-            'run([sys.executable, "-u", "-W", "ignore", "sf5_train_stage.py", "--prep", "/kaggle/tmp/sf5_prep",\n'
-            '     "--out", "/kaggle/working/runs", "--gpus", str(max(1, torch.cuda.device_count())), "--queue", "0,1,2,3,4",\n'
-            '     "--adv", "0", "--w_dom", "0", "--osf_gan", "0", "--tag", "_strict", "--budget_hours", "9.5"], "sf5_train_strict.log")']),
+            'import shutil\nshutil.copy("/kaggle/tmp/sf5_prep/sf5_prep.json", "/kaggle/working/sf5_prep_b.json")',
+            train_cell('"/kaggle/tmp/sf5_prep"', [(sd, t, x) for x, t in (DANN, STRICT) for sd in SEEDS])]),
     }
 
 
