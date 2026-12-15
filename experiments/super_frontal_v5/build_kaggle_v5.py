@@ -26,7 +26,7 @@ OSF_KERNEL = f"{USER_A}/sf3-osf-prep"
 PREP_KERNEL = f"{USER_A}/sf5-prep"
 TRAIN_KERNEL = f"{USER_A}/sf5-train"
 REPO = "https://github.com/saltypal/Lateral-eye-Artifact-removal.git"
-FILES = ["sf_linear.py", "sf5_prep_stage.py", "sf5_train_stage.py", "klados_folds.py", "osf_raw_prep.py", "sf5_oracle_eval.py",
+FILES = ["sf_linear.py", "sf5_prep_stage.py", "sf5_train_stage.py", "klados_folds.py", "osf_raw_prep.py", "sf5_oracle_eval.py", "open_models_probe.py",
          "asrpy/__init__.py", "asrpy/asr.py", "asrpy/asr_utils.py"]
 EXTRA = [(V3 / "osf_prep_stage.py", "osf_prep_stage.py"), (V3 / "common.py", "common.py")]
 SRC = ["__init__.py", "vmd.py", "data.py", "osf_reader.py"]
@@ -98,8 +98,12 @@ def stages():
             train_cell("prep", [(sd, t, x) for x, t in (GAN, GAN_ADV2) for sd in SEEDS])]),
         "oracle": dict(slug="sf5-oracle-eog", title="SF5 Oracle EOG", datasets=[], kernels=[PREP_KERNEL, TRAIN_KERNEL], cells=[
             FIND, 'prep = find_dir("sf5_prep.json")\n'
-            'run([sys.executable, "-u", "-W", "ignore", "sf5_oracle_eval.py", "--prep", prep, "--runs", "/kaggle/input",\n'
+            'run([sys.executable, "-u", "-W", "ignore", "sf5_oracle_eval.py", "open_models_probe.py", "--prep", prep, "--runs", "/kaggle/input",\n'
             '     "--out", "/kaggle/working", "--workers", str(os.cpu_count())], "sf5_oracle.log")']),
+        "probe": dict(user=USER_C, slug="sf5-open-models-probe", title="SF5 Open Models Probe", datasets=[], kernels=[], cells=[
+            'subprocess.run([sys.executable, "-m", "pip", "install", "-q", "huggingface_hub"], check=True)\n'
+            'run([sys.executable, "-u", "-W", "ignore", "open_models_probe.py", "--out", "/kaggle/working",\n'
+            '     "--src", "/kaggle/tmp/open_src"], "open_models_probe.log")']),
         "trainc": dict(user=USER_C, slug="sf5-train-c", title="SF5 Train C", datasets=[DATASET], kernels=[], gpu=True, cells=[
             EXTRACT + 'klados = extract("klados")\nosf_raw = extract("Dataset1_OSF")',
             'subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pymatreader"], check=True)\n'
