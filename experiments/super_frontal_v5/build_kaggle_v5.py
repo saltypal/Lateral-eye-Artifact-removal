@@ -18,7 +18,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent / "vmd_mode_gan_20261211"))
 from build_kaggle import EXTRACT, SETUP, notebook  # noqa: E402
 
-USER_A, USER_C = "satyapaladugu", "padmajapaladugu"
+USER_A, USER_B, USER_C = "satyapaladugu", "satyapaladuguplus", "padmajapaladugu"
 V3 = HERE.parent / "super_frontal_v3"
 DATASET = f"{USER_A}/lateral-eye-complete-dataset"
 OSF_KERNEL = f"{USER_A}/sf3-osf-prep"
@@ -89,6 +89,17 @@ def stages():
             'run([sys.executable, "-u", "-W", "ignore", "sf5_train_stage.py", "--prep", "/kaggle/tmp/sf5_prep",\n'
             '     "--out", "/kaggle/working/runs", "--gpus", str(max(1, torch.cuda.device_count())), "--queue", "0,1,2,3,4",\n'
             '     "--adv", "0", "--w_dom", "0", "--tag", "_nogan", "--budget_hours", "9.5"], "sf5_train_nogan.log")']),
+        "trainb": dict(user=USER_B, slug="sf5-train-b", title="SF5 Train B", datasets=[DATASET], kernels=[], gpu=False, cells=[
+            EXTRACT + 'klados = extract("klados")\nosf_raw = extract("Dataset1_OSF")',
+            'os.environ["OMP_NUM_THREADS"] = "1"\n'
+            'run([sys.executable, "-u", "-W", "ignore", "osf_raw_prep.py", "--osf", str(osf_raw), "--out", "/kaggle/tmp/osf_prep",\n'
+            '     "--workers", str(os.cpu_count())], "osf_raw_prep.log")\n'
+            'run([sys.executable, "-u", "-W", "ignore", "sf5_prep_stage.py", "--klados", str(klados), "--osf", "/kaggle/tmp/osf_prep",\n'
+            '     "--out", "/kaggle/tmp/sf5_prep", "--workers", str(os.cpu_count())], "sf5_prep.log")',
+            'import torch, shutil\ntorch.set_num_threads(os.cpu_count())\nshutil.copy("/kaggle/tmp/sf5_prep/sf5_prep.json", "/kaggle/working/sf5_prep_b.json")\n'
+            'run([sys.executable, "-u", "-W", "ignore", "sf5_train_stage.py", "--prep", "/kaggle/tmp/sf5_prep",\n'
+            '     "--out", "/kaggle/working/runs", "--gpus", str(max(1, torch.cuda.device_count())), "--queue", "0,1,2,3,4",\n'
+            '     "--adv", "0", "--w_dom", "0", "--osf_gan", "0", "--tag", "_strict", "--budget_hours", "10"], "sf5_train_strict.log")']),
     }
 
 
