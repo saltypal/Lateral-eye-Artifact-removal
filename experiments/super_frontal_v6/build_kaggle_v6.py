@@ -83,9 +83,14 @@ def stages():
     st = {}
     W = "/kaggle/working"
     for acc, user in USERS.items():
+        st[f"cache-{acc}"] = dict(user=user, slug=f"sf6-cache-{acc}", title=f"SF6 Cache {acc.upper()}", datasets=[DATASET],
+                                  kernels=[], gpu=False, cells=[
+            PIP + EXTRACT + 'klados = extract("klados")\nosf = extract("Dataset1_OSF")\nncpu = str(os.cpu_count())',
+            py("cache_stage.py", ["--osf", "@str(osf)", "--klados", "@str(klados)", "--folds", "osf_folds_v6.json",
+                                  "--out", f"{W}/cache", "--workers", "@ncpu"], "cache.log")])
         cache_cell = (PIP + FIND + 'ncpu = str(os.cpu_count())\nhits = list(Path("/kaggle/input").rglob("cache.json"))\n'
-                      'if hits:\n    shutil.copytree(hits[0].parent, "/kaggle/working/cache", dirs_exist_ok=True); print("reusing cache", hits[0].parent)\n'
-                      'else:\n    raise SystemExit("no cache to reuse")\n')
+                      'assert hits, "no cache input"\n'
+                      'shutil.copytree(hits[0].parent, "/kaggle/working/cache", dirs_exist_ok=True); print("cache from", hits[0].parent)\n')
         cells = [cache_cell]
         s0 = "".join(py("stage0_v6.py", ["--cache", f"{W}/cache", "--folds", "osf_folds_v6.json", "--out", f"{W}/stage0",
                                          "--fold", str(f), "--workers", "@ncpu"], f"stage0_f{f}.log", soft=True) for f in range(5))
@@ -96,7 +101,7 @@ def stages():
                                                          "--no_vmd", "--workers", "@ncpu"], f"baselines_cheap_f{f}.log")
                                  for f in range(5)))
         st[f"stage0-{acc}"] = dict(user=user, slug=f"sf6-stage0b-{acc}", title=f"SF6 Stage0b {acc.upper()}",
-                                   datasets=[DATASET], kernels=[f"{user}/sf6-stage0-{acc}"], gpu=True, cells=cells)
+                                   datasets=[], kernels=[f"{user}/sf6-cache-{acc}"], gpu=True, cells=cells)
         jobs = ",".join(f"{arm}:{f}:{s}" for arm, s in ARMS[acc] for f in range(5))
         common = f"--cache @C --stage0 @S --folds osf_folds_v6.json --out {W}/runs --budget_hours {BUDGET[acc]}"
         st[f"train-{acc}"] = dict(user=user, slug=f"sf6-train-{acc}", title=f"SF6 Train {acc.upper()}", datasets=[],
