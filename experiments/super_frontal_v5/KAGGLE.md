@@ -12,8 +12,8 @@
 
 Account C = padmajapaladugu (reads the shared dataset). B GPU stays free for the scheduler session (agreed).
 
-## Oracle-EOG test (diagnostic, queued after sf5-train finishes)
-`sf5_oracle_eval.py`, notebook `satyapaladugu/sf5-oracle` (A CPU, inputs sf5-prep + sf5-train). For every trained fold and
+## Oracle-EOG test (diagnostic; v1 pushed 15 Dec, uses whichever sf5-train output Kaggle mounts: check fold names in its log)
+`sf5_oracle_eval.py`, notebook `satyapaladugu/sf5-oracle-eog` (A CPU, inputs sf5-prep + sf5-train). For every trained fold and
 its never-seen OSF test sessions, on the same trials: **est** (Super Frontal as trained, EEG-only), **gan_eog** (same trained
 generator, eye input = real EOG, subtraction matrix = per-session EOG regression B), **reg_eog** (plain x − B·EOG).
 Metrics: frontal |corr| with evaluation EOG (H/V/blink), rest-trial change, SemiSim SNR. Regression uses `eyes`, evaluation
