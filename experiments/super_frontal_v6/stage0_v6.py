@@ -249,10 +249,9 @@ def main():
     for k in U:
         P.update(unit_p(det, U[k], dev))
     G = {key: gate_from_p(p, theta) for key, p in P.items()}
-    gt = np.stack([G[u["key"]] for u in test_base]) if test_base else None
+    gt = np.concatenate([G[u["key"]] for u in test_base]) if test_base else None
     if gt is not None:
         lt = np.concatenate([u["lab"] for u in test_base])
-        gt = np.concatenate(list(gt))
         from labels_v6 import kappa
         rep["gate_test"] = dict(event=event_f1(gt, lt), kappa=kappa(gt > 0, lt), auroc=rep["detectors"]["vmd"]["test_auroc"],
                                 gate_on_fraction=float((gt > 0).mean()),

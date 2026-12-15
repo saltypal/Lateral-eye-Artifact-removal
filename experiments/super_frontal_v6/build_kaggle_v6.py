@@ -10,6 +10,7 @@ Per account X in a, b, c (each builds its own caches: kernel outputs are private
 Arms: A main x seeds 0,1 | B swin, filterbank, gateoff | C ganoff, teacheroff, cnnlstm, cnnlstm_osf.
 """
 import json
+import shutil  # noqa: F401
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -72,38 +73,40 @@ def git_setup(commit, build):
     return head + body + tail
 
 
-def py(script, args, log):
+def py(script, args, log, soft=False):
     a = ", ".join(f'"{x}"' if not x.startswith("@") else x[1:] for x in args)
-    return f'run([sys.executable, "-u", "-W", "ignore", "{script}", {a}], "{log}")\n'
+    call = f'run([sys.executable, "-u", "-W", "ignore", "{script}", {a}], "{log}")'
+    return f"try:\n    {call}\nexcept Exception as e:\n    print('FAILED', e)\n" if soft else call + "\n"
 
 
 def stages():
     st = {}
     W = "/kaggle/working"
     for acc, user in USERS.items():
-        cells = [PIP + EXTRACT + 'klados = extract("klados")\nosf = extract("Dataset1_OSF")\nncpu = str(os.cpu_count())',
-                 py("cache_stage.py", ["--osf", "@str(osf)", "--klados", "@str(klados)", "--folds", "osf_folds_v6.json",
-                                       "--out", f"{W}/cache", "--workers", "@ncpu"], "cache.log")]
+        cache_cell = (PIP + FIND + 'ncpu = str(os.cpu_count())\nhits = list(Path("/kaggle/input").rglob("cache.json"))\n'
+                      'if hits:\n    shutil.copytree(hits[0].parent, "/kaggle/working/cache", dirs_exist_ok=True); print("reusing cache", hits[0].parent)\n'
+                      'else:\n    raise SystemExit("no cache to reuse")\n')
+        cells = [cache_cell]
         s0 = "".join(py("stage0_v6.py", ["--cache", f"{W}/cache", "--folds", "osf_folds_v6.json", "--out", f"{W}/stage0",
-                                         "--fold", str(f), "--workers", "@ncpu"], f"stage0_f{f}.log") for f in range(5))
+                                         "--fold", str(f), "--workers", "@ncpu"], f"stage0_f{f}.log", soft=True) for f in range(5))
         cells.append(s0)
         if acc == "a":
             cells.append("".join(py("baselines_v6.py", ["--cache", f"{W}/cache", "--stage0", f"{W}/stage0", "--folds",
                                                          "osf_folds_v6.json", "--fold", str(f), "--out", f"{W}/baselines",
                                                          "--no_vmd", "--workers", "@ncpu"], f"baselines_cheap_f{f}.log")
                                  for f in range(5)))
-        st[f"stage0-{acc}"] = dict(user=user, slug=f"sf6-stage0-{acc}", title=f"SF6 Stage0 {acc.upper()}",
-                                   datasets=[DATASET], kernels=[], gpu=True, cells=cells)
+        st[f"stage0-{acc}"] = dict(user=user, slug=f"sf6-s0b-{acc}", title=f"SF6 Stage0b {acc.upper()}",
+                                   datasets=[DATASET], kernels=[f"{user}/sf6-stage0-{acc}"], gpu=True, cells=cells)
         jobs = ",".join(f"{arm}:{f}:{s}" for arm, s in ARMS[acc] for f in range(5))
         common = f"--cache @C --stage0 @S --folds osf_folds_v6.json --out {W}/runs --budget_hours {BUDGET[acc]}"
         st[f"train-{acc}"] = dict(user=user, slug=f"sf6-train-{acc}", title=f"SF6 Train {acc.upper()}", datasets=[],
-                                  kernels=[f"{user}/sf6-stage0-{acc}"], gpu=True, cells=[
+                                  kernels=[f"{user}/sf6-s0b-{acc}"], gpu=True, cells=[
             PIP + FIND + 'C = find_dir("cache.json")\nS = str(Path(find_dir("stage0.json")).parent)\n'
             f'common = {common!r}.replace("@C", C).replace("@S", S)\n'
             + py("run_queue_v6.py", ["--jobs", jobs, "--common", "@common"], "queue.log")])
     for name, folds in (("a1", (0, 1, 2)), ("a2", (3, 4))):
         st[f"baselines-{name}"] = dict(user=USERS["a"], slug=f"sf6-baselines-{name}", title=f"SF6 Baselines {name.upper()}",
-                                       datasets=[], kernels=[f"{USERS['a']}/sf6-stage0-a"], gpu=False, cells=[
+                                       datasets=[], kernels=[f"{USERS['a']}/sf6-s0b-a"], gpu=False, cells=[
             PIP + FIND + 'C = find_dir("cache.json")\nS = str(Path(find_dir("stage0.json")).parent)\nncpu = str(os.cpu_count())\n'
             + "".join(py("baselines_v6.py", ["--cache", "@C", "--stage0", "@S", "--folds", "osf_folds_v6.json", "--fold", str(f),
                                              "--out", f"{W}/baselines", "--workers", "@ncpu"], f"baselines_f{f}.log") for f in folds)])
