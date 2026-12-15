@@ -6,6 +6,7 @@
 Stages
   prep   (A CPU)  per-recording EEG-estimated EOG, VMD of it, asrpy score  -> sf5-prep
   train  (A GPU)  Super Frontal GAN (option B), X1 runs                     -> sf5-train
+  oracle (A CPU)  diagnostic: trained G fed the REAL EOG + EOG regression    -> sf5-oracle
 """
 import json
 import subprocess
@@ -23,8 +24,9 @@ V3 = HERE.parent / "super_frontal_v3"
 DATASET = f"{USER_A}/lateral-eye-complete-dataset"
 OSF_KERNEL = f"{USER_A}/sf3-osf-prep"
 PREP_KERNEL = f"{USER_A}/sf5-prep"
+TRAIN_KERNEL = f"{USER_A}/sf5-train"
 REPO = "https://github.com/saltypal/Lateral-eye-Artifact-removal.git"
-FILES = ["sf_linear.py", "sf5_prep_stage.py", "sf5_train_stage.py", "klados_folds.py", "osf_raw_prep.py",
+FILES = ["sf_linear.py", "sf5_prep_stage.py", "sf5_train_stage.py", "klados_folds.py", "osf_raw_prep.py", "sf5_oracle_eval.py",
          "asrpy/__init__.py", "asrpy/asr.py", "asrpy/asr_utils.py"]
 EXTRA = [(V3 / "osf_prep_stage.py", "osf_prep_stage.py"), (V3 / "common.py", "common.py")]
 SRC = ["__init__.py", "vmd.py", "data.py", "osf_reader.py"]
@@ -78,6 +80,10 @@ def stages():
             'run([sys.executable, "-u", "-W", "ignore", "sf5_train_stage.py", "--prep", prep,\n'
             '     "--out", "/kaggle/working/runs", "--gpus", str(max(1, torch.cuda.device_count())),\n'
             '     "--queue", "0,1,2,3,4", "--budget_hours", "10.5"], "sf5_train.log")']),
+        "oracle": dict(slug="sf5-oracle", title="SF5 Oracle EOG", datasets=[], kernels=[PREP_KERNEL, TRAIN_KERNEL], cells=[
+            FIND, 'prep = find_dir("sf5_prep.json")\n'
+            'run([sys.executable, "-u", "-W", "ignore", "sf5_oracle_eval.py", "--prep", prep, "--runs", "/kaggle/input",\n'
+            '     "--out", "/kaggle/working", "--workers", str(os.cpu_count())], "sf5_oracle.log")']),
         "trainc": dict(user=USER_C, slug="sf5-train-c", title="SF5 Train C", datasets=[DATASET], kernels=[], gpu=True, cells=[
             EXTRACT + 'klados = extract("klados")\nosf_raw = extract("Dataset1_OSF")',
             'subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pymatreader"], check=True)\n'

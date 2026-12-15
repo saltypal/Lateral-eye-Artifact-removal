@@ -11,3 +11,11 @@
 | sf5-train-b v2 | B GPU (T4×2) | own prep, then X1-strict (no OSF data at all, no GAN) | running (cf6415e) |
 
 Account C = padmajapaladugu (reads the shared dataset). B GPU stays free for the scheduler session (agreed).
+
+## Oracle-EOG test (diagnostic, queued after sf5-train finishes)
+`sf5_oracle_eval.py`, notebook `satyapaladugu/sf5-oracle` (A CPU, inputs sf5-prep + sf5-train). For every trained fold and
+its never-seen OSF test sessions, on the same trials: **est** (Super Frontal as trained, EEG-only), **gan_eog** (same trained
+generator, eye input = real EOG, subtraction matrix = per-session EOG regression B), **reg_eog** (plain x − B·EOG).
+Metrics: frontal |corr| with evaluation EOG (H/V/blink), rest-trial change, SemiSim SNR. Regression uses `eyes`, evaluation
+uses `evaluation_eyes` (different signals, checked). SemiSim with real EOG is circular (smoke test: ~145 dB), report as upper bound only.
+Local smoke test (1 session, untrained G) ran end to end.
