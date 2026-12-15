@@ -315,7 +315,8 @@ def train_run(pools, a, out, dev, seed):
     torch.manual_seed(seed)
     G = Generator(w=a.width).to(dev)
     Dq, Ds, Dd = DQuiet().to(dev), DSpec().to(dev), DDom(G.feat_dim).to(dev)
-    use_gan = a.adv > 0 and len(pools.real_eye) > 0
+    has_real = len(pools.real_eye) > 0
+    use_gan = a.adv > 0 and has_real
     opt_g = torch.optim.AdamW(list(G.parameters()) + list(Dd.parameters()), lr=a.lr, weight_decay=1e-4)
     opt_d = torch.optim.AdamW(list(Dq.parameters()) + list(Ds.parameters()), lr=a.lr, betas=(0.5, 0.9))
     keys = ("x", "s", "f", "y", "sig", "A", "mask")
@@ -333,7 +334,7 @@ def train_run(pools, a, out, dev, seed):
             L, _ = gt_losses(shat, gb)
             loss = (a.w_field * L["field"] + a.w_snr * L["snr"] + a.w_band * L["band"] + a.w_hig * L["higuchi"]
                     + a.w_cov * L["cov"])
-            if use_gan:
+            if has_real:
                 eyes = [pools.real_eye[i] for i in rng.integers(0, len(pools.real_eye), a.n_real)]
                 rL = min(a.crop, eyes[0]["x"].shape[-1])
                 eb = batch([crop(e, rkeys, rL, rng) for e in eyes], dev)
@@ -345,7 +346,7 @@ def train_run(pools, a, out, dev, seed):
                 silence = (torch.einsum("bct->b", (q1["x"] - qs) ** 2) / torch.einsum("bct->b", q1["x"] ** 2)).mean()
                 cand = (eb["y"] - eo) / eb["sig"][..., None]
                 ref = q2["y"] / q2["sig"][..., None]
-                adv = -(Dq(cand, ref).mean() + Ds(cand, ref).mean())
+                adv = -(Dq(cand, ref).mean() + Ds(cand, ref).mean()) if use_gan else torch.zeros((), device=dev)
                 n_t = min(z.shape[-1], ez.shape[-1])
                 dom = F.binary_cross_entropy_with_logits(Dd(torch.cat([z[..., :n_t], ez[..., :n_t]], 0)),
                                                          torch.cat([torch.zeros(len(z)), torch.ones(len(ez))]).to(dev))
@@ -390,7 +391,7 @@ def train_run(pools, a, out, dev, seed):
     osf = eval_osf(G, pools.osf_test, dev, out)
     return dict(best_epoch=best_ep, best_val=best, epochs_run=len(hist), history=hist, klados_test=summ,
                 klados_test_raw=raw, klados_test_per=per, osf_test=osf, seconds=round(time.time() - t0),
-                n_gt=len(pools.gt), n_real_eye=len(pools.real_eye), gan=use_gan)
+                n_gt=len(pools.gt), n_real_eye=len(pools.real_eye), gan=use_gan, real_pool=has_real)
 
 
 def worker(a, queue):

@@ -18,14 +18,16 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent / "vmd_mode_gan_20261211"))
 from build_kaggle import EXTRACT, SETUP, notebook  # noqa: E402
 
-USER_A = "satyapaladugu"
+USER_A, USER_C = "satyapaladugu", "padmajapaladugu"
+V3 = HERE.parent / "super_frontal_v3"
 DATASET = f"{USER_A}/lateral-eye-complete-dataset"
 OSF_KERNEL = f"{USER_A}/sf3-osf-prep"
 PREP_KERNEL = f"{USER_A}/sf5-prep"
 REPO = "https://github.com/saltypal/Lateral-eye-Artifact-removal.git"
-FILES = ["sf_linear.py", "sf5_prep_stage.py", "sf5_train_stage.py", "asrpy/__init__.py", "asrpy/asr.py",
-         "asrpy/asr_utils.py"]
-SRC = ["__init__.py", "vmd.py"]
+FILES = ["sf_linear.py", "sf5_prep_stage.py", "sf5_train_stage.py", "klados_folds.py", "osf_raw_prep.py",
+         "asrpy/__init__.py", "asrpy/asr.py", "asrpy/asr_utils.py"]
+EXTRA = [(V3 / "osf_prep_stage.py", "osf_prep_stage.py"), (V3 / "common.py", "common.py")]
+SRC = ["__init__.py", "vmd.py", "data.py", "osf_reader.py"]
 FIND = ('def find_dir(pattern, must=None):\n'
         '    hits = sorted(p.parent for p in Path("/kaggle/input").rglob(pattern)\n'
         '                  if must is None or any(p.parent.glob(must)))\n'
@@ -35,7 +37,8 @@ FIND = ('def find_dir(pattern, must=None):\n'
 
 def git_commit():
     run = lambda *c: subprocess.run(["git", *c], cwd=ROOT, capture_output=True, text=True)  # noqa: E731
-    paths = [str(HERE / f) for f in FILES if (HERE / f).exists()] + [str(ROOT / "src/eog_clean" / f) for f in SRC]
+    paths = ([str(HERE / f) for f in FILES if (HERE / f).exists()] + [str(ROOT / "src/eog_clean" / f) for f in SRC]
+             + [str(src) for src, _ in EXTRA])
     dirty = run("status", "--porcelain", "--", *paths).stdout.strip()
     if dirty:
         raise SystemExit("commit these first:\n" + dirty)
@@ -48,7 +51,8 @@ def git_commit():
 def git_setup(commit, build):
     rel = str(HERE.relative_to(ROOT))
     layout = ([(f"{rel}/{f}", f) for f in FILES if (HERE / f).exists()]
-              + [(f"src/eog_clean/{f}", f"src/eog_clean/{f}") for f in SRC])
+              + [(f"src/eog_clean/{f}", f"src/eog_clean/{f}") for f in SRC]
+              + [(str(src.relative_to(ROOT)), dst) for src, dst in EXTRA])
     head = SETUP.split('payload = base64')[0].replace("__SHA__", commit).replace("__BUILD__", build)
     tail = SETUP[SETUP.index('print("python"'):]
     body = (f"import shutil\nREPO, COMMIT = {REPO!r}, {commit!r}\nLAYOUT = {layout!r}\n"
@@ -74,6 +78,17 @@ def stages():
             'run([sys.executable, "-u", "-W", "ignore", "sf5_train_stage.py", "--prep", prep,\n'
             '     "--out", "/kaggle/working/runs", "--gpus", str(max(1, torch.cuda.device_count())),\n'
             '     "--queue", "0,1,2,3,4", "--budget_hours", "10.5"], "sf5_train.log")']),
+        "trainc": dict(user=USER_C, slug="sf5-train-c", title="SF5 Train C", datasets=[DATASET], kernels=[], gpu=True, cells=[
+            EXTRACT + 'klados = extract("klados")\nosf_raw = extract("Dataset1_OSF")',
+            'os.environ["OMP_NUM_THREADS"] = "1"\n'
+            'run([sys.executable, "-u", "-W", "ignore", "osf_raw_prep.py", "--osf", str(osf_raw), "--out", "/kaggle/tmp/osf_prep",\n'
+            '     "--workers", str(os.cpu_count())], "osf_raw_prep.log")\n'
+            'run([sys.executable, "-u", "-W", "ignore", "sf5_prep_stage.py", "--klados", str(klados), "--osf", "/kaggle/tmp/osf_prep",\n'
+            '     "--out", "/kaggle/tmp/sf5_prep", "--workers", str(os.cpu_count())], "sf5_prep.log")',
+            'import torch, shutil\nshutil.copy("/kaggle/tmp/sf5_prep/sf5_prep.json", "/kaggle/working/sf5_prep_c.json")\n'
+            'run([sys.executable, "-u", "-W", "ignore", "sf5_train_stage.py", "--prep", "/kaggle/tmp/sf5_prep",\n'
+            '     "--out", "/kaggle/working/runs", "--gpus", str(max(1, torch.cuda.device_count())), "--queue", "0,1,2,3,4",\n'
+            '     "--adv", "0", "--w_dom", "0", "--tag", "_nogan", "--budget_hours", "9.5"], "sf5_train_nogan.log")']),
     }
 
 
@@ -86,7 +101,7 @@ def main():
         d = HERE / "kaggle" / stage
         d.mkdir(parents=True, exist_ok=True)
         (d / "notebook.ipynb").write_text(json.dumps(notebook([setup] + spec["cells"]), indent=1))
-        meta = dict(id=f"{USER_A}/{spec['slug']}", title=spec["title"], code_file="notebook.ipynb", language="python",
+        meta = dict(id=f"{spec.get('user', USER_A)}/{spec['slug']}", title=spec["title"], code_file="notebook.ipynb", language="python",
                     kernel_type="notebook", is_private=True, enable_gpu=spec.get("gpu", False), enable_internet=True,
                     dataset_sources=spec["datasets"], kernel_sources=spec["kernels"], competition_sources=[])
         if spec.get("gpu"):
