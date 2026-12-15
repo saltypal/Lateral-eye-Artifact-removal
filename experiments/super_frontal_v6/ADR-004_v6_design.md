@@ -1,7 +1,7 @@
 # ADR-004: Super Frontal v6 — regional, gated, VMD-mode eye removal
 
-**Status:** FINAL DRAFT (15 Dec 2026), revised after two fresh-context critic rounds (§17, §18). Proposed: waiting for the
-user decisions in §16.
+**Status:** SUPERSEDED by `ADR-005_v6_final_method.md` (15 Dec 2026). Kept for the lessons (§1) and the critic history
+(§17, §18).
 **Builds on:** `../../STUDY_GUIDE_V5_15DEC.md`, `../super_frontal_v4/ADR-001_v4_architecture.md`,
 `../super_frontal_v5/ADR-003_v5_signals_architecture.md`, `../super_frontal_v5/checks/RESULTS.md`,
 `../super_frontal_v5/VMD_ROLE.md`, `../super_frontal_v4/KAGGLE.md`, `../super_frontal_v5/KAGGLE.md`.
