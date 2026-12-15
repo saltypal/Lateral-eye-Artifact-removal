@@ -95,18 +95,18 @@ def stages():
                                                          "osf_folds_v6.json", "--fold", str(f), "--out", f"{W}/baselines",
                                                          "--no_vmd", "--workers", "@ncpu"], f"baselines_cheap_f{f}.log")
                                  for f in range(5)))
-        st[f"stage0-{acc}"] = dict(user=user, slug=f"sf6-s0b-{acc}", title=f"SF6 Stage0b {acc.upper()}",
+        st[f"stage0-{acc}"] = dict(user=user, slug=f"sf6-stage0b-{acc}", title=f"SF6 Stage0b {acc.upper()}",
                                    datasets=[DATASET], kernels=[f"{user}/sf6-stage0-{acc}"], gpu=True, cells=cells)
         jobs = ",".join(f"{arm}:{f}:{s}" for arm, s in ARMS[acc] for f in range(5))
         common = f"--cache @C --stage0 @S --folds osf_folds_v6.json --out {W}/runs --budget_hours {BUDGET[acc]}"
         st[f"train-{acc}"] = dict(user=user, slug=f"sf6-train-{acc}", title=f"SF6 Train {acc.upper()}", datasets=[],
-                                  kernels=[f"{user}/sf6-s0b-{acc}"], gpu=True, cells=[
+                                  kernels=[f"{user}/sf6-stage0b-{acc}"], gpu=True, cells=[
             PIP + FIND + 'C = find_dir("cache.json")\nS = str(Path(find_dir("stage0.json")).parent)\n'
             f'common = {common!r}.replace("@C", C).replace("@S", S)\n'
             + py("run_queue_v6.py", ["--jobs", jobs, "--common", "@common"], "queue.log")])
     for name, folds in (("a1", (0, 1, 2)), ("a2", (3, 4))):
         st[f"baselines-{name}"] = dict(user=USERS["a"], slug=f"sf6-baselines-{name}", title=f"SF6 Baselines {name.upper()}",
-                                       datasets=[], kernels=[f"{USERS['a']}/sf6-s0b-a"], gpu=False, cells=[
+                                       datasets=[], kernels=[f"{USERS['a']}/sf6-stage0b-a"], gpu=False, cells=[
             PIP + FIND + 'C = find_dir("cache.json")\nS = str(Path(find_dir("stage0.json")).parent)\nncpu = str(os.cpu_count())\n'
             + "".join(py("baselines_v6.py", ["--cache", "@C", "--stage0", "@S", "--folds", "osf_folds_v6.json", "--fold", str(f),
                                              "--out", f"{W}/baselines", "--workers", "@ncpu"], f"baselines_f{f}.log") for f in folds)])
