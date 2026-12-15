@@ -109,8 +109,9 @@ def osf_job(args):
     path, out, smoke = args
     t0 = time.time()
     s = load_osf_session(path)
-    if smoke:                                  # smoke test: 4 trials per condition per block
-        keep = np.concatenate([np.where((s["cond"] == c) & (s["block"] == b))[0][:4] for c in (1, 2, 3, 4)
+    if smoke:                                  # smoke test: 3-5 trials per condition per block (unequal across sessions)
+        n_keep = 3 + sum(map(ord, Path(path).stem)) % 3
+        keep = np.concatenate([np.where((s["cond"] == c) & (s["block"] == b))[0][:n_keep] for c in (1, 2, 3, 4)
                                for b in np.unique(s["block"])])
         s = {k: (v[np.sort(keep)] if isinstance(v, np.ndarray) and v.ndim and len(v) == len(s["cond"]) and k != "mask"
                  else v) for k, v in s.items()}
