@@ -87,6 +87,7 @@ def l_eog(D, s_ev, t_ev, x_calm, t_calm):
 
 def r1(D, real, ref, gamma=1.0):
     real = real.detach().requires_grad_(True)
-    out = D(real, ref)
+    with torch.backends.cudnn.flags(enabled=False):   # CuDNN LSTM has no double backward
+        out = D(real, ref)
     g, = torch.autograd.grad(out.sum(), real, create_graph=True)
     return gamma * 0.5 * g.pow(2).flatten(1).sum(1).mean()
