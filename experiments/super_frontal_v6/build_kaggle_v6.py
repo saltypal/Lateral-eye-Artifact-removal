@@ -39,8 +39,8 @@ FIND = ('def find_dir(pattern):\n'
 PIP = ('subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", str(CODE / "requirements_v6.txt")], check=True)\n'
        'os.environ["OMP_NUM_THREADS"] = "1"\n')
 ARMS = dict(a=[("main", s) for s in (0, 1)], b=[("swin", 0), ("filterbank", 0), ("gateoff", 0)],
-            c=[("ganoff", 0), ("teacheroff", 0), ("cnnlstm", 0), ("cnnlstm_osf", 0)])
-BUDGET = dict(a=1.9, b=1.35, c=1.0)          # hours per run, so each kernel ends < 12 h on T4 x2
+            c=[("main", 0), ("cnnlstm_osf", 0)])   # v6.1 rerun (v6 C arms done 12-16)
+BUDGET = dict(a=1.9, b=1.35, c=1.9)          # hours per run, so each kernel ends < 12 h on T4 x2
 
 
 def layout():

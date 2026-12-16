@@ -2,7 +2,7 @@
 # Per account: cache (CPU) -> stage0b (GPU) -> train (+ A baselines). Status polling only; downloads json/logs on finish/error.
 cd "$(dirname "$0")"
 declare -A U=([a]=satyapaladugu [b]=satyapaladuguplus [c]=padmajapaladugu)
-S=${START:-cache}; declare -A PH=([a]=$S [b]=$S [c]=$S)
+S=${START:-cache}; declare -A PH=([a]=${PH_A:-$S} [b]=${PH_B:-$S} [c]=${PH_C:-$S})
 tok() { cat ~/.config/kaggle/$1/access_token; }
 slug() { case $2 in cache) echo sf6-cache-$1;; stage0) echo sf6-stage0b-$1;; train) echo sf6-train-$1;; esac; }
 dir() { case $2 in cache) echo cache-$1;; stage0) echo stage0-$1;; train) echo train-$1;; esac; }

@@ -3,8 +3,9 @@
 1. CNN-LSTM detector on OSF training participants + OSF-EOG physics mixtures of the fold's training recordings
    (labels = expert ARTIFACTCLASSES carried with the eye source; original Klados never used). Three input versions
    for the VMD figure: 'vmd' (streams; the one used), 'raw', 'fixed' (filterbank at the training-median centres).
-2. theta = smallest value on a grid for which SF-Gate changes the validation participants' calm rest EEG
-   (frontal) by <= 0.5 %.
+2. theta (v6.1) = grid value maximising sample-level kappa of the gate against expert labels on the validation
+   participants. (v6: smallest theta with SF-Gate rest change <= 0.5 %; that pinned theta at 0.95 and the gate
+   missed most saccades.) SF-Gate rest curve still reported; rest is enforced on the output in training (1 %).
 3. gate for every window (EEG only): p > theta, runs < 50 ms removed, gaps < 100 ms merged, +-100 ms padding,
    50 ms raised-cosine edges, exactly 0 elsewhere.
 4. asrpy cutoff 10 on all channels (5 and 20 on test units for the baseline rows): OSF cross-fitted calibration on
@@ -31,7 +32,7 @@ from model_v6 import Detector
 KEYS = ["x", "mask", "centres", "scale", "lab"]
 MIN_RUN, GAP, PAD, EDGE = int(0.05 * FS), int(0.1 * FS), int(0.1 * FS), int(0.05 * FS)
 GRID = np.round(np.arange(0.05, 0.96, 0.05), 2)
-REST_TARGET = 0.005
+REST_TARGET = 0.01
 POP_S = 300
 
 
@@ -240,9 +241,15 @@ def main():
     # theta on validation participants
     Pva = unit_p(det, U["osf_val"], dev)
     curve = {float(th): sfgate_rest_change(U["osf_val"], Pva, th) for th in GRID}
-    ok = [th for th, rc in curve.items() if rc <= REST_TARGET]
-    theta = min(ok) if ok else float(GRID[-1])
-    rep.update(theta=theta, theta_curve=curve, theta_met=bool(ok))
+    # v6.1: theta = argmax sample-level kappa of the gate vs expert labels on validation participants (base variant).
+    # Rest protection is enforced on the cleaned output in training (rest hinge 1 %, selection penalty), the P2 endpoint.
+    from labels_v6 import kappa
+    vb = [u for u in U["osf_val"] if u["variant"] == "base"] or U["osf_val"]
+    lv = np.concatenate([u["lab"] for u in vb])
+    kcurve = {float(th): float(kappa(np.concatenate([gate_from_p(Pva[u["key"]], th) for u in vb]) > 0, lv)) for th in GRID}
+    theta = max(kcurve, key=kcurve.get)
+    rep.update(theta=theta, theta_curve=curve, kappa_curve=kcurve, theta_rule="v6.1 max val kappa",
+               theta_met=bool(curve[theta] <= REST_TARGET))
     # gates for every unit
     allu = [u for k in U for u in U[k]]
     P = {}
