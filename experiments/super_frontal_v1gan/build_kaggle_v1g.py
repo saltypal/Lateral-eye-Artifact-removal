@@ -123,8 +123,8 @@ def git_setup(commit, build):
 PIP = 'subprocess.run([sys.executable, "-m", "pip", "install", "-q", "vmdpy", "pymatreader"{extra}], check=True)\n'
 
 
-def prep_cell(configs, no_vmd=False):
-    flag = '"--no_vmd"' if no_vmd else f'"--configs", "{configs}"'
+def prep_cell(configs, no_vmd=False, clean=False):
+    flag = '"--no_vmd"' if no_vmd else f'"--configs", "{configs}"' + (', "--clean_vmd"' if clean else "")
     return (EXTRACT + 'klados = extract("klados")\nosf_raw = extract("Dataset1_OSF")\n'
             + PIP.format(extra=', "pysdkit==0.5.0"' if no_vmd else "")
             + 'os.environ["OMP_NUM_THREADS"] = "1"\n'
@@ -153,6 +153,9 @@ def stages():
                   cells=[prep_cell("3_500,3_2000"), train_cell("gan_k3a2000,mlp")]),
         "c": dict(user=USERS["c"], slug="sf1g-train-c", title="SF1G Train C", gpu=True, **base,
                   cells=[prep_cell("3_500,3_2000"), train_cell("mlp_k3a2000,gan_noeog")]),
+        "sf21": dict(user=USERS["a"], slug="sf1g-sf21-cpu", title="SF1G SF21 CPU", gpu=False, **base,
+                     cells=[prep_cell("3_500,3_2000", clean=True),
+                            train_cell("sf21_k3a2000,sf21_k3a500").replace('"--arms"', '"--epochs", "25", "--arms"')]),
         "base": dict(user=USERS["a"], slug="sf1g-baselines", title="SF1G Baselines", gpu=False, **base,
                      cells=[prep_cell("", no_vmd=True),
                             'run([sys.executable, "-u", "-W", "ignore", "baselines_v1g.py", "--prep", "/kaggle/tmp/prep",\n'

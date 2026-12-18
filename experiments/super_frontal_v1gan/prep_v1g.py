@@ -129,11 +129,17 @@ def main():
     ap.add_argument("--klados", required=True); ap.add_argument("--osf", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--configs", default="3_500,3_2000"); ap.add_argument("--workers", type=int, default=os.cpu_count())
     ap.add_argument("--smoke", action="store_true"); ap.add_argument("--no_vmd", action="store_true")
+    ap.add_argument("--clean_vmd", action="store_true", help="also decompose the Klados CLEAN windows (clean-input replay)")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     configs = [] if a.no_vmd else a.configs.split(",")
     kl, folds = klados(a.klados, a.smoke)
     ks, kt = add_vmd(kl, configs, a.workers) if configs else ({}, 0)
+    if a.clean_vmd and configs:
+        tmp = dict(x=kl["s"], mask=kl["mask"])
+        add_vmd(tmp, configs, a.workers)
+        for key in configs:
+            kl[f"svmd_{key}"] = tmp[f"vmd_{key}"]
     np.savez(out / "klados.npz", **kl)
     print("klados windows", len(kl["x"]), "vmd seconds", kt, ks, flush=True)
     of, sessions = osf(a.osf, a.smoke)

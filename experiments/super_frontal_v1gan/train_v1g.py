@@ -11,6 +11,7 @@ Arms (name: model, VMD config, judges, OSF-EOG training term):
   cnnlstm      Generator  3_500   no   yes      same network without the judges
   mlp          MLPGate    3_500   no   yes      faculty-size 2.6 k-parameter head, EEG-only
   mlp_k3a2000  MLPGate    3_2000  no   yes      faculty size + faculty VMD
+  sf21_*       SF21       3_2000 / 3_500  no  yes  the 21 Oct Super Frontal (4,899 parameters, MEASURED EOG input)
 
 Losses (EOG and clean EEG are targets only, never inputs):
   Klados   L1 + multi-resolution log-STFT to the clean EEG, band-power error (neural preservation)
@@ -33,7 +34,7 @@ import torch
 from torch.nn import functional as F
 
 import score_v1g as sc
-from models_v1g import Detector, Generator, MLPGate, judges, n_params
+from models_v1g import SF21, Detector, Generator, MLPGate, judges, n_params
 
 ARMS = {
     "gan": dict(model="gen", cfg="3_500", adv=0.05, w_eog=1.0),
@@ -42,6 +43,9 @@ ARMS = {
     "cnnlstm": dict(model="gen", cfg="3_500", adv=0.0, w_eog=1.0),
     "mlp": dict(model="mlp", cfg="3_500", adv=0.0, w_eog=1.0),
     "mlp_k3a2000": dict(model="mlp", cfg="3_2000", adv=0.0, w_eog=1.0),
+    # the 21 Oct 2026 system (measured EOG at inference), retrained with the faculty and the Auto-VMD v2 settings
+    "sf21_k3a2000": dict(model="sf21", cfg="3_2000", adv=0.0, w_eog=1.0),
+    "sf21_k3a500": dict(model="sf21", cfg="3_500", adv=0.0, w_eog=1.0),
 }
 BANDS_T = dict(delta=(1, 4), theta=(4, 8), alpha=(8, 13), beta=(13, 30), gamma=(30, 40))
 
@@ -78,6 +82,9 @@ class Data:
             out[f"vmd_{c}"] = d[f"vmd_{c}"][idx].astype(np.float32) / sc_[..., None]
         if gt:
             out.update(s=d["s"][idx] / sc_, e=d["e"][idx], rec=d["rec"][idx], raw_s=d["s"][idx])
+            for c in cfgs:
+                if f"svmd_{c}" in d:
+                    out[f"svmd_{c}"] = d[f"svmd_{c}"][idx].astype(np.float32) / sc_[..., None]
         else:
             out.update(e=d["e"][idx], eev=d["eev"][idx], cond=d["cond"][idx], part=d["part"][idx])
         t = {k: (torch.from_numpy(np.ascontiguousarray(v)).to(self.dev) if k not in ("part", "raw_x", "raw_s", "rec", "eev")
@@ -161,7 +168,7 @@ def waves(y, mask, n, rng):
 def run_model(G, D, cfg, bs=32):
     outs, gates = [], []
     for i in range(0, len(D["x"]), bs):
-        y, g = G(D["x"][i:i + bs], D[f"vmd_{cfg}"][i:i + bs], D["mask"][i:i + bs])
+        y, g = G(D["x"][i:i + bs], D[f"vmd_{cfg}"][i:i + bs], D["mask"][i:i + bs], D["e"][i:i + bs])
         outs.append(y); gates.append(g.mean(-1))
     return torch.cat(outs), torch.cat(gates)
 
@@ -249,7 +256,7 @@ def auroc(p, y):
 def train_arm(name, data, args, rng, log):
     spec = ARMS[name]; cfg = spec["cfg"]; dev = data.dev
     S = data.k["train"][f"vmd_{cfg}"].shape[2]
-    G = (Generator(S) if spec["model"] == "gen" else MLPGate(S)).to(dev)
+    G = {"gen": Generator, "mlp": MLPGate, "sf21": SF21}[spec["model"]](S).to(dev)
     optG = torch.optim.Adam(G.parameters(), 1e-3, betas=(0.5, 0.9))
     use_adv = spec["adv"] > 0
     if use_adv:
@@ -267,9 +274,9 @@ def train_arm(name, data, args, rng, log):
             kb = augment(batch(K, 12, rng, cfg), rng, True)
             ob_e = augment(batch(O, 12, rng, cfg, where=eye_i), rng, False)
             ob_r = augment(batch(O, 8, rng, cfg, where=rest_i), rng, False)
-            yk, _ = G(kb["x"], kb["vmd"], kb["mask"])
-            ye, _ = G(ob_e["x"], ob_e["vmd"], ob_e["mask"])
-            yr, _ = G(ob_r["x"], ob_r["vmd"], ob_r["mask"])
+            yk, _ = G(kb["x"], kb["vmd"], kb["mask"], kb["e"])
+            ye, _ = G(ob_e["x"], ob_e["vmd"], ob_e["mask"], ob_e["e"])
+            yr, _ = G(ob_r["x"], ob_r["vmd"], ob_r["mask"], ob_r["e"])
             L = dict(sup=l1(yk, kb["s"], kb["mask"]) + stft_loss(yk, kb["s"], kb["mask"]),
                      band=0.5 * band_loss(yk, kb["s"], kb["mask"]),
                      rest=2.0 * l1(yr, ob_r["x"], ob_r["mask"]) + 0.5 * band_loss(yr, ob_r["x"], ob_r["mask"]),
@@ -375,6 +382,19 @@ def main():
         res["mean_gate_osf"] = {c: go[data.o["test"]["cond"] == k].mean((0, 1)).cpu().numpy().round(4).tolist()
                                 for k, c in {1: "rest", 2: "H", 3: "V", 4: "B"}.items()}
         res["detector_theta"] = theta
+        KT = data.k["test"]
+        if f"svmd_{cfg}" in KT:          # clean-input replay (21 Oct report, Table 15): feed clean EEG, measure change
+            ys, _ = run_model(G, dict(x=KT["s"], mask=KT["mask"], e=KT["e"], **{f"vmd_{cfg}": KT[f"svmd_{cfg}"]}), cfg)
+            ps = detect(det, dict(x=KT["s"], mask=KT["mask"]))
+            ys = ys.cpu().numpy(); s_ = KT["s"].cpu().numpy(); m = KT["mask"].cpu().numpy()[..., None]
+            def change(y):
+                return np.sqrt((((y - s_) ** 2) * m).sum((1, 2)) / ((s_ ** 2 * m).sum((1, 2)) + 1e-12))
+            ch_a = change(ys); ch_g = change(np.where((ps >= theta)[:, None, None], ys, s_))
+            recs = np.unique(KT["rec"])
+            per = lambda v: [float(v[KT["rec"] == r].mean()) for r in recs]  # noqa: E731
+            res["clean_input"] = dict(always_mean=float(np.mean(per(ch_a))), always_max=float(np.max(per(ch_a))),
+                                      gated_mean=float(np.mean(per(ch_g))), gated_max=float(np.max(per(ch_g))),
+                                      detector_fire_on_clean=float((ps >= theta).mean()))
         if a.fold == 0:
             res["examples"] = examples(to_raw(yk, data.k["test"]), data.k["test"], to_raw(yo, data.o["test"]), data.o["test"], gk, go)
         (out / f"{name}.json").write_text(json.dumps(res))

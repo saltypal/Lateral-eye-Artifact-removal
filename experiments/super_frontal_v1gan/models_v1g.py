@@ -56,7 +56,7 @@ class Generator(nn.Module):
         self.d1 = nn.Sequential(nn.Conv1d(2 * w, w, 9, 1, 4), nn.GELU(), nn.Conv1d(w, n_streams, 5, 1, 2))
         nn.init.zeros_(self.d1[-1].weight); nn.init.constant_(self.d1[-1].bias, -2.0)
 
-    def forward(self, x, streams, mask):
+    def forward(self, x, streams, mask, eyes=None):
         """x (B,7,T), streams (B,7,S,T), mask (B,7) bool; all scaled. -> clean (B,7,T), gates (B,7,S,T)."""
         B, C, S, T = streams.shape
         ctx = context(x, mask)[:, None].expand(-1, C, -1, -1)
@@ -98,7 +98,7 @@ class MLPGate(nn.Module):
                                  nn.Linear(32, n_streams))
         nn.init.zeros_(self.net[-1].weight); nn.init.constant_(self.net[-1].bias, -2.0)
 
-    def forward(self, x, streams, mask):
+    def forward(self, x, streams, mask, eyes=None):
         f = mlp_features(x, streams, mask)
         g = torch.sigmoid(self.net(f)) * mask.float()[..., None]
         g = g[..., None].expand(-1, -1, -1, x.shape[-1])
@@ -140,3 +140,19 @@ def judges():
 
 def n_params(m):
     return sum(p.numel() for p in m.parameters())
+
+
+class SF21(nn.Module):
+    """The 21 Oct 2026 Super Frontal (ModeTeacher, 4,899 parameters), unchanged: VMD-mode evidence and measured
+    HEOG/VEOG -> two bounded gains per channel on the EOG projection. Needs measured EOG at inference."""
+
+    def __init__(self, n_streams=4):
+        super().__init__()
+        from sfdata.sf21_model import ModeTeacher
+        self.m = ModeTeacher(k=n_streams - 1)
+
+    def forward(self, x, streams, mask, eyes=None):
+        out = self.m(x, streams[:, :, :-1], eyes)
+        y = torch.where(mask[..., None], out["cleaned"], x)
+        g = out["gains"].abs()[..., :1, None].expand(-1, -1, streams.shape[2], x.shape[-1]) * out["gate"][:, None, None, None]
+        return y, g
