@@ -55,18 +55,36 @@ def starts(T):
     return list(range(0, T - WIN + 1, WIN // 2)) if T > WIN * 1.5 else [0, T - WIN]
 
 
-def klados(d, smoke):
+# v2 physics mixtures: Klados clean EEG + a physiological frontal eye field (lateral column antisymmetric: F7/Fp1/F3
+# negative, F8/Fp2/F4 positive, as measured on OSF; vertical column positive, largest at Fp) x the window's Klados EOG.
+H_FIELD = np.array([-0.30, 0.30, -0.15, 0.15, -0.45, 0.45, 0.0])      # Fp1 Fp2 F3 F4 F7 F8 Fz
+V_FIELD = np.array([1.00, 1.00, 0.50, 0.50, 0.45, 0.45, 0.55])
+
+
+def phys_mix(s, e, rng):
+    A = np.stack([H_FIELD * rng.uniform(0.6, 1.4, 7), V_FIELD * rng.uniform(0.6, 1.4, 7)], 1)
+    en = e / (e.std(-1, keepdims=True) + 1e-9)
+    w = rng.dirichlet([1.0, 1.0])
+    art = A @ (en * w[:, None])
+    art *= rng.uniform(0.3, 3.0) * s.std() / (art.std() + 1e-9)
+    return (s + art).astype(np.float32)
+
+
+def klados(d, smoke, n_phys=2):
     X = np.load(Path(d) / "klados_contaminated_eeg.npy").astype(np.float32)
     S = np.load(Path(d) / "klados_pure_eeg.npy").astype(np.float32)
     E = np.concatenate([np.load(Path(d) / "klados_heog.npy"), np.load(Path(d) / "klados_veog.npy")], 1).astype(np.float32)
     groups, _ = subject_groups(S.astype(np.float64)); folds = grouped_folds(groups); check(folds, groups)
     recs = range(4) if smoke else range(len(X))
-    w = dict(x=[], s=[], e=[], rec=[], scale=[])
+    w = dict(x=[], s=[], e=[], rec=[], scale=[], phys=[])
+    rng = np.random.default_rng(2026)
     for r in recs:
         m = np.ones(7, bool); sc = robust_scale(X[r][FRONT], m)
         for t0 in starts(X.shape[-1]):
-            w["x"].append(X[r][FRONT, t0:t0 + WIN]); w["s"].append(S[r][FRONT, t0:t0 + WIN])
-            w["e"].append(E[r][:, t0:t0 + WIN]); w["rec"].append(r); w["scale"].append(sc)
+            sw, ew = S[r][FRONT, t0:t0 + WIN], E[r][:, t0:t0 + WIN]
+            for p in range(1 + n_phys):
+                w["x"].append(X[r][FRONT, t0:t0 + WIN] if p == 0 else phys_mix(sw, ew, rng)); w["s"].append(sw)
+                w["e"].append(ew); w["rec"].append(r); w["scale"].append(sc); w["phys"].append(p > 0)
     out = {k: np.array(v) for k, v in w.items()}
     out["mask"] = np.ones((len(out["x"]), 7), bool)
     return out, folds
@@ -129,17 +147,20 @@ def main():
     ap.add_argument("--klados", required=True); ap.add_argument("--osf", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--configs", default="3_500,3_2000"); ap.add_argument("--workers", type=int, default=os.cpu_count())
     ap.add_argument("--smoke", action="store_true"); ap.add_argument("--no_vmd", action="store_true")
-    ap.add_argument("--clean_vmd", action="store_true", help="also decompose the Klados CLEAN windows (clean-input replay)")
+    ap.add_argument("--clean_vmd", type=int, default=1, help="also decompose the Klados CLEAN windows (identity loss, replay)")
+    ap.add_argument("--n_phys", type=int, default=2, help="physics mixtures per Klados window (v2)")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     configs = [] if a.no_vmd else a.configs.split(",")
-    kl, folds = klados(a.klados, a.smoke)
+    kl, folds = klados(a.klados, a.smoke, a.n_phys)
     ks, kt = add_vmd(kl, configs, a.workers) if configs else ({}, 0)
     if a.clean_vmd and configs:
-        tmp = dict(x=kl["s"], mask=kl["mask"])
+        orig = ~kl["phys"]                       # clean windows repeat across physics copies: decompose once
+        tmp = dict(x=kl["s"][orig], mask=kl["mask"][orig])
         add_vmd(tmp, configs, a.workers)
+        src = np.cumsum(orig) - 1                # index of each window's original copy
         for key in configs:
-            kl[f"svmd_{key}"] = tmp[f"vmd_{key}"]
+            kl[f"svmd_{key}"] = tmp[f"vmd_{key}"][src]
     np.savez(out / "klados.npz", **kl)
     print("klados windows", len(kl["x"]), "vmd seconds", kt, ks, flush=True)
     of, sessions = osf(a.osf, a.smoke)

@@ -43,9 +43,10 @@ class Detector(nn.Module):
 
 
 class Generator(nn.Module):
-    def __init__(self, n_streams=4, w=48, h=64):
+    def __init__(self, n_streams=4, w=48, h=64, n_ref=0):
         super().__init__()
-        cin = n_streams + 3 + 7                       # streams, x, 2 context, slot one-hot
+        self.n_ref = n_ref                            # v2: 2 reference signals (HEOG, VEOG) + 3-way source flag
+        cin = n_streams + 3 + 7 + (n_ref + 3 if n_ref else 0)   # streams, x, 2 context, slot one-hot [, refs, flag]
         self.e1 = nn.Sequential(nn.Conv1d(cin, w, 9, 1, 4), nn.GELU(), nn.Conv1d(w, w, 9, 1, 4), nn.GELU())
         self.e2 = nn.Sequential(nn.Conv1d(w, 64, 9, 2, 4), nn.GELU(), nn.Conv1d(64, 64, 9, 1, 4), nn.GELU())
         self.e3 = nn.Sequential(nn.Conv1d(64, 96, 9, 2, 4), nn.GELU())
@@ -56,12 +57,19 @@ class Generator(nn.Module):
         self.d1 = nn.Sequential(nn.Conv1d(2 * w, w, 9, 1, 4), nn.GELU(), nn.Conv1d(w, n_streams, 5, 1, 2))
         nn.init.zeros_(self.d1[-1].weight); nn.init.constant_(self.d1[-1].bias, -2.0)
 
-    def forward(self, x, streams, mask, eyes=None):
-        """x (B,7,T), streams (B,7,S,T), mask (B,7) bool; all scaled. -> clean (B,7,T), gates (B,7,S,T)."""
+    def forward(self, x, streams, mask, eyes=None, src=None):
+        """x (B,7,T), streams (B,7,S,T), mask (B,7) bool; all scaled. -> clean (B,7,T), gates (B,7,S,T).
+        v2 (n_ref > 0): eyes (B,2,T) reference HEOG/VEOG, RMS-normalised (zeros when absent); src (B,3) one-hot
+        source flag [real EOG, estimated EOG, none]. EOG is optional: the flag says what the reference is."""
         B, C, S, T = streams.shape
         ctx = context(x, mask)[:, None].expand(-1, C, -1, -1)
         slot = torch.eye(C, device=x.device)[None, :, :, None].expand(B, -1, -1, T)
-        inp = torch.cat([streams, x[:, :, None], ctx, slot], 2).reshape(B * C, -1, T)
+        parts = [streams, x[:, :, None], ctx, slot]
+        if self.n_ref:
+            ref = eyes if eyes is not None else torch.zeros(B, 2, T, device=x.device)
+            fl = src if src is not None else torch.tensor([0., 0., 1.], device=x.device).expand(B, 3)
+            parts += [ref[:, None].expand(-1, C, -1, -1), fl[:, None, :, None].expand(-1, C, -1, T)]
+        inp = torch.cat(parts, 2).reshape(B * C, -1, T)
         a = self.e1(inp); b = self.e2(a); z = self.e3(b)
         z, _ = self.lstm(z.transpose(1, 2))
         z = self.u2(z.transpose(1, 2)); z = self.d2(torch.cat([z, b], 1))
@@ -98,7 +106,7 @@ class MLPGate(nn.Module):
                                  nn.Linear(32, n_streams))
         nn.init.zeros_(self.net[-1].weight); nn.init.constant_(self.net[-1].bias, -2.0)
 
-    def forward(self, x, streams, mask, eyes=None):
+    def forward(self, x, streams, mask, eyes=None, src=None):
         f = mlp_features(x, streams, mask)
         g = torch.sigmoid(self.net(f)) * mask.float()[..., None]
         g = g[..., None].expand(-1, -1, -1, x.shape[-1])
@@ -134,6 +142,22 @@ class JSpec(nn.Module):
         return self.net(s[:, None]).flatten(1)
 
 
+class JPair(nn.Module):
+    """Clean-reference judge (v2, only where clean EEG exists): sees (contaminated input, candidate);
+    real = (input, clean EEG), fake = (input, output)."""
+
+    def __init__(self):
+        super().__init__()
+        self.net = nn.Sequential(
+            SN(nn.Conv1d(2, 32, 15, 1, 7)), nn.LeakyReLU(0.2),
+            SN(nn.Conv1d(32, 64, 41, 4, 20, groups=4)), nn.LeakyReLU(0.2),
+            SN(nn.Conv1d(64, 128, 41, 4, 20, groups=16)), nn.LeakyReLU(0.2),
+            SN(nn.Conv1d(128, 1, 3, 1, 1)))
+
+    def forward(self, x, cand):
+        return self.net(torch.cat([x, cand], 1)).flatten(1)
+
+
 def judges():
     return nn.ModuleList([JWave(1), JWave(4), JSpec()])
 
@@ -151,7 +175,7 @@ class SF21(nn.Module):
         from sfdata.sf21_model import ModeTeacher
         self.m = ModeTeacher(k=n_streams - 1)
 
-    def forward(self, x, streams, mask, eyes=None):
+    def forward(self, x, streams, mask, eyes=None, src=None):
         out = self.m(x, streams[:, :, :-1], eyes)
         y = torch.where(mask[..., None], out["cleaned"], x)
         g = out["gains"].abs()[..., :1, None].expand(-1, -1, streams.shape[2], x.shape[-1]) * out["gate"][:, None, None, None]

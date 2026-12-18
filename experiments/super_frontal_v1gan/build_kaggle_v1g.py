@@ -19,7 +19,7 @@ ROOT = HERE.parents[1]
 USERS = dict(a="satyapaladugu", b="satyapaladuguplus", c="padmajapaladugu")
 DATASET = f"{USERS['a']}/lateral-eye-complete-dataset"
 REPO = "https://github.com/saltypal/Lateral-eye-Artifact-removal.git"
-FILES = ["common_v1g.py", "prep_v1g.py", "models_v1g.py", "score_v1g.py", "train_v1g.py", "baselines_v1g.py",
+FILES = ["common_v1g.py", "prep_v1g.py", "models_v1g.py", "score_v1g.py", "train_v1g.py", "train_v2.py", "baselines_v1g.py",
          "klados_folds.py", "tv.py", "osf_split.json", "sfdata/__init__.py", "sfdata/data.py", "sfdata/osf_reader.py",
          "sfdata/vme_gmetv.py"]
 
@@ -123,8 +123,8 @@ def git_setup(commit, build):
 PIP = 'subprocess.run([sys.executable, "-m", "pip", "install", "-q", "vmdpy", "pymatreader"{extra}], check=True)\n'
 
 
-def prep_cell(configs, no_vmd=False, clean=False):
-    flag = '"--no_vmd"' if no_vmd else f'"--configs", "{configs}"' + (', "--clean_vmd"' if clean else "")
+def prep_cell(configs, no_vmd=False):
+    flag = '"--no_vmd"' if no_vmd else f'"--configs", "{configs}"'
     return (EXTRACT + 'klados = extract("klados")\nosf_raw = extract("Dataset1_OSF")\n'
             + PIP.format(extra=', "pysdkit==0.5.0"' if no_vmd else "")
             + 'os.environ["OMP_NUM_THREADS"] = "1"\n'
@@ -133,11 +133,11 @@ def prep_cell(configs, no_vmd=False, clean=False):
             'import shutil\nshutil.copy("/kaggle/tmp/prep/prep.json", "/kaggle/working/prep.json")')
 
 
-def train_cell(arms, folds=(0, 1, 2, 3, 4)):
+def train_cell(arms, folds=(0, 1, 2, 3, 4), script="train_v2.py"):
     lines = ['os.environ["OMP_NUM_THREADS"] = "4"']
     for f in folds:
         lines.append('try:\n'
-                     f'    run([sys.executable, "-u", "-W", "ignore", "train_v1g.py", "--prep", "/kaggle/tmp/prep", "--out", "/kaggle/working/runs",\n'
+                     f'    run([sys.executable, "-u", "-W", "ignore", "{script}", "--prep", "/kaggle/tmp/prep", "--out", "/kaggle/working/runs",\n'
                      f'         "--fold", "{f}", "--arms", "{arms}"], "train_fold{f}.log")\n'
                      'except RuntimeError as err:\n'
                      f'    print("FOLD {f} FAILED", err)')
@@ -145,16 +145,17 @@ def train_cell(arms, folds=(0, 1, 2, 3, 4)):
 
 
 def stages():
+    """v2 (18 Dec, 15:00): EOG-optional SF-GAN, clean-reference judge, identity + Higuchi losses, physics mixtures."""
     base = dict(datasets=[DATASET], kernels=[])
     return {
         "a": dict(user=USERS["b"], slug="sf1g-train-main", title="SF1G Train Main", gpu=True, **base,
-                  cells=[prep_cell("3_500"), train_cell("gan,cnnlstm")]),
+                  cells=[prep_cell("3_500"), train_cell("gan2,cnnlstm2")]),
         "b": dict(user=USERS["b"], slug="sf1g-train-b", title="SF1G Train B", gpu=True, **base,
-                  cells=[prep_cell("3_500,3_2000"), train_cell("gan_k3a2000,mlp")]),
+                  cells=[prep_cell("3_500,3_2000"), train_cell("gan2_k3a2000,gan2_nopair")]),
         "c": dict(user=USERS["c"], slug="sf1g-train-c", title="SF1G Train C", gpu=True, **base,
-                  cells=[prep_cell("3_500,3_2000"), train_cell("mlp_k3a2000,gan_noeog")]),
+                  cells=[prep_cell("3_500,3_2000"), train_cell("mlp2,mlp2_k3a2000,gan2_noeog")]),
         "sf21": dict(user=USERS["a"], slug="sf1g-sf21-cpu", title="SF1G SF21 CPU", gpu=False, **base,
-                     cells=[prep_cell("3_500,3_2000", clean=True),
+                     cells=[prep_cell("3_500,3_2000"),
                             train_cell("sf21_k3a2000,sf21_k3a500").replace('"--arms"', '"--epochs", "25", "--arms"')]),
         "base": dict(user=USERS["a"], slug="sf1g-baselines", title="SF1G Baselines", gpu=False, **base,
                      cells=[prep_cell("", no_vmd=True),

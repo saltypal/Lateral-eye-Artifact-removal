@@ -62,11 +62,15 @@ def main():
     km = kl["mask"].astype(bool)
     outs, info = methods(kl["x"], kl["e"], km, a.workers)
     res["info"]["klados"] = info
+    phys = kl["phys"].astype(bool) if "phys" in kl else np.zeros(len(kl["rec"]), bool)
+    res["kphys"] = {}
     for f in meta["klados_folds"]:
-        idx = np.where(np.isin(kl["rec"], f["test"]))[0]
-        if a.smoke and len(idx) == 0:
-            idx = np.arange(len(kl["rec"]))
-        res["klados"][f["fold"]] = {m: sc.klados(y[idx], kl["s"][idx], kl["x"][idx], km[idx], kl["rec"][idx]) for m, y in outs.items()}
+        for key, sel in (("klados", ~phys), ("kphys", phys)):
+            idx = np.where(np.isin(kl["rec"], f["test"]) & sel)[0]
+            if a.smoke and len(idx) == 0:
+                idx = np.where(sel)[0]
+            if len(idx):
+                res[key][f["fold"]] = {m: sc.klados(y[idx], kl["s"][idx], kl["x"][idx], km[idx], kl["rec"][idx]) for m, y in outs.items()}
     split = of["split"]
     idx = np.where(split == "test")[0] if not a.smoke else np.arange(len(split))
     om = of["mask"][idx].astype(bool)

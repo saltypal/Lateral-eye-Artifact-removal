@@ -1,5 +1,6 @@
 """Metrics (numpy), identical for every method.
 
+Higuchi fractal dimension (k_max 10): Klados |HFD(s_hat) - HFD(s)|, OSF rest |HFD(s_hat) - HFD(x)|.
 Klados (ground truth), frontal channels, per window and channel, then channel-first mean, then mean per recording:
   SNR = 10 log10(sum s^2 / sum (s_hat - s)^2), RRMSE = rms(s_hat - s) / rms(s), CC = Pearson(s_hat, s),
   band error = |10 log10 P_b(s_hat) / P_b(s)| for delta, theta, alpha, beta, gamma (neural preservation).
@@ -20,6 +21,24 @@ def band_power(x):
     return {b: P[..., (f >= lo) & (f < hi)].mean(-1) for b, (lo, hi) in BANDS.items()}
 
 
+def higuchi(x, kmax=10):
+    """Higuchi fractal dimension of each row of x (..., T)."""
+    x = np.asarray(x, float)
+    T = x.shape[-1]
+    ks = np.arange(1, kmax + 1)
+    lk = []
+    for k in ks:
+        Lm = []
+        for m in range(k):
+            idx = np.arange(m, T, k)
+            n = len(idx) - 1
+            Lm.append(np.abs(np.diff(x[..., idx], axis=-1)).sum(-1) * (T - 1) / (n * k) / k)
+        lk.append(np.mean(Lm, 0))
+    lk = np.log(np.stack(lk, -1) + 1e-20)
+    A = np.vstack([np.log(1 / ks), np.ones(kmax)]).T
+    return np.linalg.lstsq(A, lk.reshape(-1, kmax).T, rcond=None)[0][0].reshape(x.shape[:-1])
+
+
 def _corr(a, b):
     a = a - a.mean(-1, keepdims=True); b = b - b.mean(-1, keepdims=True)
     return (a * b).sum(-1) / np.sqrt((a ** 2).sum(-1) * (b ** 2).sum(-1) + 1e-20)
@@ -34,9 +53,10 @@ def klados(clean, s, x, mask, rec):
     cc = _corr(clean, s)
     Pc, Ps = band_power(clean), band_power(s)
     be = {b: np.abs(10 * np.log10((Pc[b] + 1e-20) / (Ps[b] + 1e-20))) for b in BANDS}
+    hfd = np.abs(higuchi(clean) - higuchi(s))
     def cf(v):
         return np.array([v[w][m[w]].mean() for w in range(len(v))])
-    per = dict(snr=cf(snr), snr_in=cf(snr_in), rrmse=cf(rr), cc=cf(cc), **{f"band_{b}": cf(be[b]) for b in BANDS})
+    per = dict(snr=cf(snr), snr_in=cf(snr_in), rrmse=cf(rr), cc=cf(cc), hfd_dev=cf(hfd), **{f"band_{b}": cf(be[b]) for b in BANDS})
     recs = np.unique(rec)
     by_rec = {k: [float(v[rec == r].mean()) for r in recs] for k, v in per.items()}
     out = {k: float(np.mean(v)) for k, v in by_rec.items()}
@@ -58,6 +78,7 @@ def osf(clean, x, eev, cond, mask, part):
     Pc, Px = band_power(clean), band_power(x)
     ab = lambda P: P["alpha"] * 5 + P["beta"] * 17      # noqa: E731  (8-30 Hz power, width weighted)
     abd = np.abs(10 * np.log10((ab(Pc) + 1e-20) / (ab(Px) + 1e-20)))
+    hfd = np.abs(higuchi(clean) - higuchi(x))
     rows = {}
     for w in range(len(x)):
         c = int(cond[w]); mm = m[w]
@@ -65,6 +86,7 @@ def osf(clean, x, eev, cond, mask, part):
         if c == 1:
             r.setdefault("rest_change", []).append(float(np.sqrt((((clean[w] - x[w]) ** 2)[mm]).sum() / ((x[w] ** 2)[mm].sum() + 1e-20))))
             r.setdefault("rest_ab_db", []).append(float(abd[w][mm].mean()))
+            r.setdefault("rest_hfd", []).append(float(hfd[w][mm].mean()))
         else:
             name = {2: "H", 3: "V", 4: "B"}[c]
             r.setdefault(f"corr_{name}", []).append(float(c_out[w][mm].mean()))
