@@ -154,7 +154,7 @@ def stages():
                   cells=[prep_cell("3_500,3_2000"), train_cell("gan2_k3a2000,gan2_nopair")]),
         "c": dict(user=USERS["c"], slug="sf1g-train-c", title="SF1G Train C", gpu=True, **base,
                   cells=[prep_cell("3_500,3_2000"), train_cell("mlp2,mlp2_k3a2000,gan2_noeog")]),
-        "s1": dict(user=USERS["b"], slug="sf1g-train-seed1", title="SF1G Train Seed1", gpu=True, **base,
+        "s1": dict(user=USERS["c"], slug="sf1g-train-seed1", title="SF1G Train Seed1", gpu=True, **base,
                    cells=[prep_cell("3_500"), train_cell("gan2,cnnlstm2").replace('"--arms"', '"--seed", "1", "--arms"')]),
         "sf21": dict(user=USERS["a"], slug="sf1g-sf21-cpu", title="SF1G SF21 CPU", gpu=False, **base,
                      cells=[prep_cell("3_500,3_2000"),
