@@ -184,6 +184,8 @@ def stages():
                    cells=[prep_cell("3_500"), train_cell("gan2,cnnlstm2").replace('"--arms"', '"--seed", "1", "--arms"')]),
         "v3c": dict(user=USERS["c"], slug="sf3-train-c", title="SF3 Train C", gpu=True, datasets=[DATASET], kernels=[],
                     cells=[prep_cell("3_500"), v3_cell([("gan3", "0"), ("gan3", "1")], epochs=50)]),
+        "v3c150": dict(user=USERS["c"], slug="sf3-train-c150", title="SF3 Train C150", gpu=True, datasets=[DATASET], kernels=[],
+                       cells=[prep_cell("3_500"), v3_cell([("gan3", "0"), ("gan3", "1")])]),
         "v3b": dict(user=USERS["b"], slug="sf3-train-b", title="SF3 Train B", gpu=True, datasets=[DATASET], kernels=[],
                     cells=[prep_cell("3_500"), v3_cell([("gan3", "2"), ("gan3", "3")])]),
         "v3a": dict(user=USERS["a"], slug="sf3-train-a", title="SF3 Train A", gpu=True, datasets=[DATASET], kernels=[],
