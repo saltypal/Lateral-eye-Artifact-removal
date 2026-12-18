@@ -159,6 +159,8 @@ def stages():
         "sf21": dict(user=USERS["a"], slug="sf1g-sf21-cpu", title="SF1G SF21 CPU", gpu=False, **base,
                      cells=[prep_cell("3_500,3_2000"),
                             train_cell("sf21_k3a2000,sf21_k3a500").replace('"--arms"', '"--epochs", "25", "--arms"')]),
+        "sf21g": dict(user=USERS["c"], slug="sf1g-sf21-gpu", title="SF1G SF21 GPU", gpu=True, **base,
+                      cells=[prep_cell("3_500,3_2000"), train_cell("sf21_k3a2000,sf21_k3a500")]),
         "base": dict(user=USERS["a"], slug="sf1g-baselines", title="SF1G Baselines", gpu=False, **base,
                      cells=[prep_cell("", no_vmd=True),
                             'run([sys.executable, "-u", "-W", "ignore", "baselines_v1g.py", "--prep", "/kaggle/tmp/prep",\n'
