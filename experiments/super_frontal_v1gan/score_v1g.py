@@ -79,6 +79,7 @@ def osf(clean, x, eev, cond, mask, part):
     ab = lambda P: P["alpha"] * 5 + P["beta"] * 17      # noqa: E731  (8-30 Hz power, width weighted)
     abd = np.abs(10 * np.log10((ab(Pc) + 1e-20) / (ab(Px) + 1e-20)))
     hfd = np.abs(higuchi(clean) - higuchi(x))
+    rc = {a: (np.abs(_corr(clean, eev[:, i][:, None])), np.abs(_corr(x, eev[:, i][:, None]))) for i, a in enumerate("HV")}
     rows = {}
     for w in range(len(x)):
         c = int(cond[w]); mm = m[w]
@@ -87,6 +88,11 @@ def osf(clean, x, eev, cond, mask, part):
             r.setdefault("rest_change", []).append(float(np.sqrt((((clean[w] - x[w]) ** 2)[mm]).sum() / ((x[w] ** 2)[mm].sum() + 1e-20))))
             r.setdefault("rest_ab_db", []).append(float(abd[w][mm].mean()))
             r.setdefault("rest_hfd", []).append(float(hfd[w][mm].mean()))
+            for a, (co, ci) in rc.items():                  # rest-trial EOG correlation (eye drift at rest)
+                r.setdefault(f"rest_corr_{a}", []).append(float(co[w][mm].mean()))
+                r.setdefault(f"rest_raw_{a}", []).append(float(ci[w][mm].mean()))
+            r.setdefault("rest_corr_max", []).append(float(np.maximum(rc["H"][0][w], rc["V"][0][w])[mm].mean()))
+            r.setdefault("rest_raw_max", []).append(float(np.maximum(rc["H"][1][w], rc["V"][1][w])[mm].mean()))
         else:
             name = {2: "H", 3: "V", 4: "B"}[c]
             r.setdefault(f"corr_{name}", []).append(float(c_out[w][mm].mean()))

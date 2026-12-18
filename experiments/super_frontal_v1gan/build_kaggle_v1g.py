@@ -21,7 +21,7 @@ DATASET = f"{USERS['a']}/lateral-eye-complete-dataset"
 REPO = "https://github.com/saltypal/Lateral-eye-Artifact-removal.git"
 FILES = ["common_v1g.py", "prep_v1g.py", "models_v1g.py", "score_v1g.py", "train_v1g.py", "train_v2.py", "baselines_v1g.py",
          "klados_folds.py", "tv.py", "osf_split.json", "sfdata/__init__.py", "sfdata/data.py", "sfdata/osf_reader.py",
-         "sfdata/vme_gmetv.py", "sfdata/sf21_model.py", "posteval_v1g.py"]
+         "sfdata/vme_gmetv.py", "sfdata/sf21_model.py", "posteval_v1g.py", "posteval_v2.py", "models_v3.py", "train_v3.py"]
 
 SETUP = r'''import base64, hashlib, io, json, os, platform, subprocess, sys, time, zipfile
 from pathlib import Path
@@ -144,6 +144,32 @@ def train_cell(arms, folds=(0, 1, 2, 3, 4), script="train_v2.py"):
     return "\n".join(lines)
 
 
+def v3_cell(jobs, budget=640):
+    """Run one training process per GPU in parallel. jobs: list of (arms, folds) strings, one per GPU."""
+    return (
+        'import torch\n'
+        'n_gpu = max(torch.cuda.device_count(), 1); print("GPUs:", n_gpu)\n'
+        f'jobs = {jobs!r}\n'
+        'procs = []\n'
+        'Path("/kaggle/working/logs").mkdir(exist_ok=True)\n'
+        'for g, (arms, folds) in enumerate(jobs):\n'
+        '    env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(g % n_gpu), OMP_NUM_THREADS="2")\n'
+        '    log = open(f"/kaggle/working/logs/train_gpu{g}.log", "w")\n'
+        '    cmd = [sys.executable, "-u", "-W", "ignore", "train_v3.py", "--prep", "/kaggle/tmp/prep", "--out", "/kaggle/working/runs",\n'
+        f'           "--folds", folds, "--arms", arms, "--budget_min", "{budget}"]\n'
+        '    procs.append(subprocess.Popen(cmd, cwd=CODE, stdout=log, stderr=subprocess.STDOUT))\n'
+        'for p in procs:\n'
+        '    print("exit", p.wait())\n'
+        'import glob\n'
+        'for f in sorted(glob.glob("/kaggle/working/runs/fold*/train.log")):\n'
+        '    print(f); print("".join(l for l in open(f) if l.startswith(("TEST", "FOLD FAILED", "eognet {"))))\n')
+
+
+def pe_cell(arms, base=False):
+    return ('run([sys.executable, "-u", "-W", "ignore", "posteval_v2.py", "--prep", "/kaggle/tmp/prep", "--runs", "/kaggle/input",\n'
+            f'     "--arms", "{arms}", "--out", "/kaggle/working/posteval.json"' + (', "--baselines"' if base else "") + '], "posteval.log")')
+
+
 def stages():
     """v2 (18 Dec, 15:00): EOG-optional SF-GAN, clean-reference judge, identity + Higuchi losses, physics mixtures."""
     base = dict(datasets=[DATASET], kernels=[])
@@ -156,6 +182,18 @@ def stages():
                   cells=[prep_cell("3_500,3_2000"), train_cell("mlp2,mlp2_k3a2000,gan2_noeog")]),
         "s1": dict(user=USERS["c"], slug="sf1g-train-seed1", title="SF1G Train Seed1", gpu=True, **base,
                    cells=[prep_cell("3_500"), train_cell("gan2,cnnlstm2").replace('"--arms"', '"--seed", "1", "--arms"')]),
+        "v3c": dict(user=USERS["c"], slug="sf3-train-c", title="SF3 Train C", gpu=True, datasets=[DATASET], kernels=[],
+                    cells=[prep_cell("3_500"), v3_cell([("gan3", "0"), ("gan3", "1")])]),
+        "v3b": dict(user=USERS["b"], slug="sf3-train-b", title="SF3 Train B", gpu=True, datasets=[DATASET], kernels=[],
+                    cells=[prep_cell("3_500"), v3_cell([("gan3", "2"), ("gan3", "3")])]),
+        "v3a": dict(user=USERS["a"], slug="sf3-train-a", title="SF3 Train A", gpu=True, datasets=[DATASET], kernels=[],
+                    cells=[prep_cell("3_500"), v3_cell([("gan3", "4"), ("gan3_noeogpath", "0")])]),
+        "pe_b": dict(user=USERS["b"], slug="sf1g-posteval-b", title="SF1G Posteval B", gpu=True, datasets=[DATASET],
+                     kernels=[f'{USERS["b"]}/sf1g-train-main100', f'{USERS["b"]}/sf1g-train-b'],
+                     cells=[prep_cell("3_500,3_2000"), pe_cell("gan2,cnnlstm2,gan2_k3a2000,gan2_nopair", base=True)]),
+        "pe_c": dict(user=USERS["c"], slug="sf1g-posteval-c", title="SF1G Posteval C", gpu=True, datasets=[DATASET],
+                     kernels=[f'{USERS["c"]}/sf1g-train-c', f'{USERS["c"]}/sf1g-sf21-gpu'],
+                     cells=[prep_cell("3_500,3_2000"), pe_cell("mlp2,mlp2_k3a2000,gan2_noeog,sf21_k3a2000,sf21_k3a500")]),
         "sf21": dict(user=USERS["a"], slug="sf1g-sf21-cpu", title="SF1G SF21 CPU", gpu=False, **base,
                      cells=[prep_cell("3_500,3_2000"),
                             train_cell("sf21_k3a2000,sf21_k3a500").replace('"--arms"', '"--epochs", "25", "--arms"')]),

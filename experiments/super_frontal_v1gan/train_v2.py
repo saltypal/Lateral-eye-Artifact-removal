@@ -168,6 +168,10 @@ class Data:
                    raw_x=d["x"][idx], e=d["e"][idx].astype(np.float32))
         for c in cfgs:
             out[f"vmd_{c}"] = d[f"vmd_{c}"][idx].astype(np.float32) / sc_[..., None]
+        if "xb" in d:                                           # v3: 12 non-frontal channels as context
+            out.update(xb=d["xb"][idx] / sc_, mask_b=d["mask_b"][idx].astype(bool))
+            if gt:
+                out["sb"] = d["sb"][idx] / sc_
         if gt:
             out.update(s=d["s"][idx] / sc_, rec=d["rec"][idx], raw_s=d["s"][idx])
             for c in cfgs:
@@ -189,7 +193,7 @@ def est_for(D, i, mask, clean=False):
 def batch(D, n, rng, cfg, where=None):
     pool = np.arange(len(D["x"])) if where is None else where
     i = torch.from_numpy(rng.choice(pool, n, replace=len(pool) < n)).to(D["x"].device)
-    b = {k: D[k][i] for k in ("x", "mask", "s", "e_n", "cond") if k in D}
+    b = {k: D[k][i] for k in ("x", "mask", "s", "e_n", "cond", "xb", "sb", "mask_b") if k in D}
     b["vmd"] = D[f"vmd_{cfg}"][i]
     if f"svmd_{cfg}" in D:
         b["svmd"] = D[f"svmd_{cfg}"][i]
@@ -200,7 +204,7 @@ def batch(D, n, rng, cfg, where=None):
 def augment(b, rng, drop_fp):
     B = b["x"].shape[0]
     a = torch.from_numpy(rng.uniform(0.7, 1.4, B).astype(np.float32)).to(b["x"].device)
-    for k in ("x", "s", "vmd", "svmd"):
+    for k in ("x", "s", "vmd", "svmd", "xb", "sb"):
         if k in b:
             b[k] = b[k] * (a.view(-1, 1, 1, 1) if b[k].dim() == 4 else a.view(-1, 1, 1))
     if drop_fp:
@@ -261,7 +265,10 @@ def run_model(G, D, spec, mode, clean=False, bs=32):
         b = dict(x=(D["s"] if clean else D["x"])[i], mask=D["mask"][i], e_n=D["e_n"][i], _i=i)
         vm = D[f"svmd_{cfg}" if clean else f"vmd_{cfg}"][i]
         eyes, src = refs(D, b, spec, rng, clean, mode)
-        y, g = G(b["x"], vm, b["mask"], eyes, src)
+        if getattr(G, "uses_back", False):
+            y, g = G(b["x"], vm, b["mask"], eyes, src, xb=D["sb" if clean else "xb"][i], mb=D["mask_b"][i])
+        else:
+            y, g = G(b["x"], vm, b["mask"], eyes, src)
         outs.append(y); gates.append(g.mean(-1))
     return torch.cat(outs), torch.cat(gates)
 

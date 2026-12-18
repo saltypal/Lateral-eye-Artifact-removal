@@ -16,6 +16,7 @@ NAMES19 = ["FP1", "FP2", "F3", "F4", "C3", "C4", "P3", "P4", "O1", "O2",
 ALIASES = {"T3": "T7", "T4": "T8", "T5": "P7", "T6": "P8"}
 FRONT = [0, 1, 2, 3, 10, 11, 16]            # FP1 FP2 F3 F4 F7 F8 Fz (Klados row order)
 FRONT_NAMES = [NAMES19[i] for i in FRONT]
+BACK = [i for i in range(19) if i not in FRONT]   # 12 non-frontal channels: context only (v3), never corrected
 F7, F8 = FRONT.index(10), FRONT.index(11)   # positions inside the 7 frontal slots
 COND = {1: "rest", 2: "horizontal", 3: "vertical", 4: "blink"}
 

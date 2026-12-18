@@ -1,0 +1,48 @@
+{
+ "source": "ASRFinalpakka_12ch.ipynb (companion ASR study, 19 Dec 2026). Klados, 1-40 Hz zero-phase Butterworth (order 4); recording split 31/11/11 (train/validation/test, random, seed 42); metrics per recording x channel.",
+ "part1_19ch": {
+  "note": "All 19 channels, 11 held-out test recordings (209 recording-channel pairs). ASR = asrpy 0.0.8, cutoff chosen on validation (k = 20, from 2.5/5/10/20). Residual CNN: 25,395 parameters, 19-channel input, 512-sample windows, 15 epochs.",
+  "test": {
+   "Contaminated input": {"snr": 12.53, "rmse": 3.310, "rrmse": 0.360, "cc": 0.925, "improved": null},
+   "Traditional ASR (k = 20)": {"snr": 13.11, "rmse": 2.469, "rrmse": 0.266, "cc": 0.954, "improved": "124/209"},
+   "Residual EEG CNN (EEG only)": {"snr": 22.45, "rmse": 1.011, "rrmse": 0.108, "cc": 0.990, "improved": "209/209"}
+  },
+  "all53": {
+   "Contaminated input": {"snr": 5.90, "rmse": 9.052, "cc": 0.817},
+   "Traditional ASR (k = 20)": {"snr": 5.45, "rmse": 7.547, "cc": 0.788},
+   "Residual EEG CNN (EEG only)": {"snr": 14.55, "rmse": 3.209, "cc": 0.948}
+  },
+  "covariance_rel_distance_pct": {"Contaminated input": 48.06, "Traditional ASR (k = 20)": 8.16, "Residual EEG CNN (EEG only)": 3.94},
+  "frontal_rmse_uV": {"channels": ["Fp1", "Fp2", "F3", "F4", "F7", "F8", "Fz"],
+                       "Contaminated input": [12.07, 12.07, 4.45, 4.45, 4.52, 4.52, 4.71],
+                       "Traditional ASR (k = 20)": [5.85, 5.85, 2.68, 2.62, 3.29, 3.22, 2.76],
+                       "Residual EEG CNN (EEG only)": [3.30, 3.30, 1.34, 1.34, 1.72, 1.72, 1.26]}
+ },
+ "part2_12ch": {
+  "note": "12 non-frontal channels (C3 C4 Cz T3 T4 T5 T6 P3 P4 Pz O1 O2), 11 test recordings x 12 channels = 132 pairs, metrics on 1-26 s; one shared ASR reconstruction engine; cutoffs at each paper's setting; nASR thresholds learned on training recordings.",
+  "eog_to_eeg_db": -17.1,
+  "test_paper_setting": [
+   ["Contaminated input", "-", 17.14, 0.00, 0.0, 12.30, 1.345, 0.9830],
+   ["ASR (standard)", "k = 20", 17.18, 0.04, 9.1, 12.35, 1.337, 0.9833],
+   ["rASR", "k = 20", 17.17, 0.03, 9.1, 12.34, 1.339, 0.9833],
+   ["nASR (learned K = 1.5, L = 0.9)", "-", 17.08, -0.06, 0.0, 12.28, 1.363, 0.9820],
+   ["E-ASR", "k = 17", 16.66, -0.48, 15.2, 12.43, 1.437, 0.9808],
+   ["Init-ASR", "k = 20", 16.48, -0.65, 5.3, 11.97, 1.476, 0.9810],
+   ["PSP-ASR", "k = 20", 16.44, -0.70, 11.4, 11.93, 1.476, 0.9809],
+   ["MW-ASR", "k = 20", 16.31, -0.83, 13.6, 12.00, 1.499, 0.9810],
+   ["ASR-DBSCAN", "k = 20", 15.31, -1.83, 31.1, 11.81, 1.708, 0.9763],
+   ["PSW-ASR", "k = 20", 15.27, -1.87, 6.1, 11.29, 1.754, 0.9731],
+   ["ASR-GEV", "k = 20", 3.39, -13.75, 0.0, 3.35, 6.787, 0.7057]
+  ],
+  "columns": ["Method", "Cutoff", "SNR dB", "dSNR dB", "Pairs improved %", "Artifact-epoch SNR dB", "RMSE uV", "CC"],
+  "region_snr": {"regions": ["Central", "Temporal", "Parietal", "Occipital", "All 12"],
+   "Contaminated input": [13.97, 14.99, 19.39, 22.81, 17.14],
+   "ASR (standard)": [14.01, 15.04, 19.44, 22.85, 17.18],
+   "rASR": [14.00, 15.03, 19.42, 22.83, 17.17],
+   "nASR": [13.97, 14.81, 19.39, 22.81, 17.08],
+   "E-ASR": [14.18, 14.58, 18.85, 21.27, 16.66],
+   "ASR-DBSCAN": [12.76, 13.75, 17.21, 19.42, 15.31]},
+  "validation_tuned": "With cutoffs tuned on validation every method chose k = 80-120, i.e. no correction (best 17.14 dB = input).",
+  "band_power_abs_dev": {"Contaminated input": 0.027, "ASR (standard)": 0.027, "E-ASR": 0.019, "ASR-DBSCAN": 0.009, "ASR-GEV": 0.093}
+ }
+}

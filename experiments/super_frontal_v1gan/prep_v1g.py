@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-from common_v1g import FRONT, WIN, map_to_19, osf_split
+from common_v1g import BACK, FRONT, WIN, map_to_19, osf_split
 from klados_folds import subject_groups, grouped_folds, check
 
 TOL = 1e-6
@@ -76,7 +76,7 @@ def klados(d, smoke, n_phys=2):
     E = np.concatenate([np.load(Path(d) / "klados_heog.npy"), np.load(Path(d) / "klados_veog.npy")], 1).astype(np.float32)
     groups, _ = subject_groups(S.astype(np.float64)); folds = grouped_folds(groups); check(folds, groups)
     recs = range(4) if smoke else range(len(X))
-    w = dict(x=[], s=[], e=[], rec=[], scale=[], phys=[])
+    w = dict(x=[], s=[], e=[], rec=[], scale=[], phys=[], xb=[], sb=[])
     rng = np.random.default_rng(2026)
     for r in recs:
         m = np.ones(7, bool); sc = robust_scale(X[r][FRONT], m)
@@ -85,8 +85,9 @@ def klados(d, smoke, n_phys=2):
             for p in range(1 + n_phys):
                 w["x"].append(X[r][FRONT, t0:t0 + WIN] if p == 0 else phys_mix(sw, ew, rng)); w["s"].append(sw)
                 w["e"].append(ew); w["rec"].append(r); w["scale"].append(sc); w["phys"].append(p > 0)
+                w["xb"].append(X[r][BACK, t0:t0 + WIN]); w["sb"].append(S[r][BACK, t0:t0 + WIN])
     out = {k: np.array(v) for k, v in w.items()}
-    out["mask"] = np.ones((len(out["x"]), 7), bool)
+    out["mask"] = np.ones((len(out["x"]), 7), bool); out["mask_b"] = np.ones((len(out["x"]), 12), bool)
     return out, folds
 
 
@@ -96,7 +97,7 @@ def osf(d, smoke):
     sets = sorted(Path(d).glob("study*/*.set"))
     if smoke:
         sets = [p for p in sets if split.get(p.stem.split("_")[1]) in ("train", "val", "test")][:2]
-    w = dict(x=[], mask=[], e=[], eev=[], cond=[], sess=[], part=[], split=[], scale=[], trial=[])
+    w = dict(x=[], mask=[], e=[], eev=[], cond=[], sess=[], part=[], split=[], scale=[], trial=[], xb=[], mask_b=[])
     sessions = []
     for p in sets:
         try:
@@ -111,7 +112,15 @@ def osf(d, smoke):
                 if r is not None:
                     o[c] = a[r]
             return o
+        bk = [rows[i] for i in BACK]; mask_b = np.array([r is not None for r in bk])
+        def back(a):
+            o = np.zeros((12, a.shape[-1]), np.float32)
+            for c, r in enumerate(bk):
+                if r is not None:
+                    o[c] = a[r]
+            return o
         xs = [front(t["eeg"]) for t in trials]
+        xbs = [back(t["eeg"]) for t in trials]
         sc = robust_scale(np.concatenate(xs, -1), mask)
         part = meta["participant"]; sp = split.get(part, "none")
         if smoke:
@@ -122,6 +131,7 @@ def osf(d, smoke):
             ev = t["evaluation_eyes"]
             for t0 in starts(T):
                 w["x"].append(xs[i][:, t0:t0 + WIN]); w["mask"].append(mask)
+                w["xb"].append(xbs[i][:, t0:t0 + WIN]); w["mask_b"].append(mask_b)
                 w["e"].append(t["eyes"][:, t0:t0 + WIN]); w["eev"].append(ev[:, t0:t0 + WIN])
                 w["cond"].append(t["condition"]); w["sess"].append(len(sessions) - 1); w["part"].append(part)
                 w["split"].append(sp); w["scale"].append(sc); w["trial"].append(i)
