@@ -138,7 +138,7 @@ def train_cell(arms, folds=(0, 1, 2, 3, 4), script="train_v2.py"):
     for f in folds:
         lines.append('try:\n'
                      f'    run([sys.executable, "-u", "-W", "ignore", "{script}", "--prep", "/kaggle/tmp/prep", "--out", "/kaggle/working/runs",\n'
-                     f'         "--fold", "{f}", "--arms", "{arms}"], "train_fold{f}.log")\n'
+                     f'         "--fold", "{f}", "--epochs", "100", "--min_epochs", "30", "--patience", "20", "--budget_min", "55", "--arms", "{arms}"], "train_fold{f}.log")\n'
                      'except RuntimeError as err:\n'
                      f'    print("FOLD {f} FAILED", err)')
     return "\n".join(lines)
