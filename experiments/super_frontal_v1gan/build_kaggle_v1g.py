@@ -148,7 +148,7 @@ def stages():
     """v2 (18 Dec, 15:00): EOG-optional SF-GAN, clean-reference judge, identity + Higuchi losses, physics mixtures."""
     base = dict(datasets=[DATASET], kernels=[])
     return {
-        "a": dict(user=USERS["b"], slug="sf1g-train-main", title="SF1G Train Main", gpu=True, **base,
+        "a": dict(user=USERS["c"], slug="sf1g-train-main", title="SF1G Train Main", gpu=True, **base,
                   cells=[prep_cell("3_500"), train_cell("gan2,cnnlstm2")]),
         "b": dict(user=USERS["b"], slug="sf1g-train-b", title="SF1G Train B", gpu=True, **base,
                   cells=[prep_cell("3_500,3_2000"), train_cell("gan2_k3a2000,gan2_nopair")]),
