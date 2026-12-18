@@ -4,7 +4,7 @@
   KAGGLE_API_TOKEN=$(cat ~/.config/kaggle/a/access_token) kaggle kernels push -p kaggle/a
 
 Stages (each GPU account preps its own data, then trains its arms on Klados folds 0-4):
-  a    (A GPU)  gan (main), cnnlstm
+  a    (B GPU, A's weekly GPU quota is used up)  gan (main), cnnlstm -> sf1g-train-main
   b    (B GPU)  gan_k3a2000, mlp
   c    (C GPU)  mlp_k3a2000, gan_noeog
   base (A CPU)  raw, VME-GMETV, EOG regression (oracle) on the same test windows
@@ -147,7 +147,7 @@ def train_cell(arms, folds=(0, 1, 2, 3, 4)):
 def stages():
     base = dict(datasets=[DATASET], kernels=[])
     return {
-        "a": dict(user=USERS["a"], slug="sf1g-train-a", title="SF1G Train A", gpu=True, **base,
+        "a": dict(user=USERS["b"], slug="sf1g-train-main", title="SF1G Train Main", gpu=True, **base,
                   cells=[prep_cell("3_500"), train_cell("gan,cnnlstm")]),
         "b": dict(user=USERS["b"], slug="sf1g-train-b", title="SF1G Train B", gpu=True, **base,
                   cells=[prep_cell("3_500,3_2000"), train_cell("gan_k3a2000,mlp")]),
