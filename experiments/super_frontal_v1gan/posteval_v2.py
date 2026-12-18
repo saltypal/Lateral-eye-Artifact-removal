@@ -43,13 +43,12 @@ def main():
             for m, y in outs.items():
                 res.setdefault(m, {})["base"] = sc.osf(y, OT["raw_x"], OT["eev"], cond, mo, OT["part"])
                 print(m, {k: round(v, 3) for k, v in res[m]["base"].items() if k.startswith("rest_")}, flush=True)
-        dj = find(a.runs, f"fold{f}/detector.json"); dp = find(a.runs, f"fold{f}/detector.pt")
-        det = Detector().to(dev); det.load_state_dict(torch.load(dp, map_location=dev)); det.eval()
-        theta = json.loads(dj.read_text())["theta"]; po = detect(det, OT)
         for name in arms:
             pt = find(a.runs, f"fold{f}/{name}.pt")
             if pt is None:
                 print("missing", name, f); continue
+            det = Detector().to(dev); det.load_state_dict(torch.load(pt.parent / "detector.pt", map_location=dev)); det.eval()
+            theta = json.loads((pt.parent / "detector.json").read_text())["theta"]; po = detect(det, OT)
             spec = ARMS[name]; S = OT[f"vmd_{spec['cfg']}"].shape[2]
             G = {"gen": lambda: Generator(S, n_ref=2 if spec["ref"] else 0), "mlp": lambda: MLPGate(S),
                  "sf21": lambda: SF21(S)}[spec["model"]]().to(dev)
