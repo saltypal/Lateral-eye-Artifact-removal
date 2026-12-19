@@ -21,7 +21,7 @@ DATASET = f"{USERS['a']}/lateral-eye-complete-dataset"
 REPO = "https://github.com/saltypal/Lateral-eye-Artifact-removal.git"
 FILES = ["common_v1g.py", "prep_v1g.py", "models_v1g.py", "score_v1g.py", "train_v1g.py", "train_v2.py", "baselines_v1g.py",
          "klados_folds.py", "tv.py", "osf_split.json", "sfdata/__init__.py", "sfdata/data.py", "sfdata/osf_reader.py",
-         "sfdata/vme_gmetv.py", "sfdata/sf21_model.py", "posteval_v1g.py", "posteval_v2.py", "models_v3.py", "train_v3.py"]
+         "sfdata/vme_gmetv.py", "sfdata/sf21_model.py", "posteval_v1g.py", "posteval_v2.py", "models_v3.py", "train_v3.py", "wholehead_v3.py"]
 
 SETUP = r'''import base64, hashlib, io, json, os, platform, subprocess, sys, time, zipfile
 from pathlib import Path
