@@ -1,4 +1,4 @@
-"""Figures for the final report "Regional approach for Lateral Eye Artifact Removal".
+"""Figures for the final report "Regional approach for EOG Artifact Removal".
 
   python make_figures_final.py [--final DIR] [--wholehead wholehead.json] [--klados DIR]
 
@@ -71,13 +71,13 @@ def fig_regional():
     card(f, 10, 105, 170, 150, "Scalp EEG", "(19 channels)", ["200 Hz", "0.5–40 Hz band-pass", "5.12 s windows"])
     card(f, 230, 15, 210, 150, "Frontal region", "(7 channels)", ["Fp1 Fp2 F3 F4 F7 F8 Fz", "eye artifact ≥ EEG", "(input SNR ≈ −4 to 0 dB)"])
     card(f, 230, 195, 210, 150, "Non-frontal region", "(12 channels)", ["C3 C4 Cz T3 T4 T5 T6", "P3 P4 Pz O1 O2", "eye artifact ≈ −17 dB"])
-    card(f, 490, 15, 290, 150, "SF-GAN", "(VMD + GAN generator)", ["Detector gate, VMD (K = 3, α = 500)",
+    card(f, 490, 15, 290, 150, "SuperFrontal GAN", "(VMD + GAN generator)", ["Detector gate, VMD (K = 3, α = 500)",
                                                                    "gated modes + EOG path + residual",
                                                                    "EOG optional: real / estimated / none"])
     card(f, 490, 195, 290, 150, "ASR", "(asrpy, cutoff k = 20)", ["PCA on 0.5 s sliding windows",
                                                                  "calibrated on the same recording",
                                                                  "near-identity where eyes are weak"])
-    card(f, 830, 105, 200, 150, "Clean EEG", "(19 channels)", ["front: SF-GAN output", "back: ASR output"])
+    card(f, 830, 105, 200, 150, "Clean EEG", "(19 channels)", ["front: SuperFrontal", "back: ASR output"])
     f.add(arrow((180, 180), (205, 180), (205, 90), (230, 90)), arrow((180, 180), (205, 180), (205, 270), (230, 270)))
     f.add(arrow((440, 90), (490, 90)), arrow((440, 270), (490, 270)))
     f.add(arrow((780, 90), (805, 90), (805, 180), (830, 180)), Line([(780, 270), (805, 270), (805, 180)], arrow_end=False))
@@ -308,7 +308,7 @@ def _bars(ax, groups, series, values, hatches=None, ylabel="", fmt="{:.1f}", lab
 
 def fig_klados(r):
     """Held-out comparison on folds 0-1 (same 23 recordings for every method): dSNR and band error."""
-    meth = [("VME-GMETV", "vme_gmetv"), ("CNN-LSTM", "cnn"), ("SF-GAN", "pilot")]
+    meth = [("VME-GMETV", "vme_gmetv"), ("CNN-LSTM", "cnn"), ("SuperFrontal GAN", "pilot")]
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(WIDE, 2.3))
     for ax, key, lab in ((a1, "dsnr", "ΔSNR (dB, higher is better)"), (a2, "band_mean", "Band-power error (dB, lower is better)")):
         vals = {}
@@ -329,7 +329,7 @@ def fig_klados(r):
 
 def fig_osf(r):
     meth = [("Uncorr.", "raw", "none"), ("VME-GMETV", "vme_gmetv", "none"), ("CNN-LSTM", "cnn", "none"),
-            ("SF-GAN pilot", "pilot", "none"), (f"SF-GAN final", "final", "none"), ("EOG regr.*", "eog_reg", "none")]
+            ("SuperFrontal GAN pilot", "pilot", "none"), (f"SuperFrontal GAN final", "final", "none"), ("EOG regr.*", "eog_reg", "none")]
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(WIDE, 2.3), gridspec_kw=dict(width_ratios=[1.5, 1]))
     vals = {c: [r.osf(m, f"corr_{k}", md) for _, m, md in meth] for c, k in (("horizontal", "H"), ("vertical", "V"), ("blink", "B"))}
     _bars(a1, [n for n, _, _ in meth], list(vals), vals, ylabel="|r| with EOG (eye left, lower better)", label_rot=20,
@@ -389,8 +389,8 @@ def fig_regions(r):
     if r.wh:
         regs = ["frontal", "central", "temporal", "parietal", "occipital", "non-frontal", "whole"]
         rows = r.wh["rows"]
-        pick = [("uncorrected", "raw"), ("SF-GAN front, back unchanged", "SF-GAN [none] + back unchanged"),
-                ("SF-GAN front + ASR k = 20 back", "SF-GAN [none] + ASR k=20 back")]
+        pick = [("uncorrected", "raw"), ("SuperFrontal GAN front, back unchanged", "SF-GAN [none] + back unchanged"),
+                ("SuperFrontal GAN front + ASR k = 20 back", "SF-GAN [none] + ASR k=20 back")]
         vals = {lab: [rows[k][g]["snr"] if k in rows else None for g in regs] for lab, k in pick}
         _bars(ax, [g.capitalize() for g in regs], list(vals), vals, ylabel="SNR (dB)")
         ax.set_title("Klados fold-0 test recordings, all 19 channels (in-sample for the final model)", loc="left")
