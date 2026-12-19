@@ -689,7 +689,7 @@ def build(r, out, r3b_done, style='access'):
                         ("SuperFrontal GAN, real EOG", "pilot", "real"), ("EOG regression*", "eog_reg", "none")]:
         rows.append([name] + [f(K(m, b, md)) for b in ("band_delta", "band_theta", "band_alpha", "band_beta", "band_gamma")])
     tab("bands", "Band-power error per band, held out (dB)", ["Method", "δ", "θ", "α", "β", "γ"], rows,
-            [1.85, 0.32, 0.3, 0.3, 0.3, 0.3], note="|10 log₁₀(P_out/P_clean)|, frontal channels, same recordings as "
+            [2.4, 0.6, 0.6, 0.6, 0.6, 0.6], wide=True, note="|10 log₁₀(P_out/P_clean)|, frontal channels, same recordings as "
             "@T:heldout@. * true EOG (oracle).")
     P.para("Most of the remaining error is in δ and θ, the bands that the eye artifact shares with the EEG; α, β and γ are "
            "almost untouched by SuperFrontal GAN, which is what L_{keep} and the gating of the slow mode aim at.")
