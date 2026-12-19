@@ -1,0 +1,439 @@
+"""Figures for the final report "Regional approach for Lateral Eye Artifact Removal".
+
+  python make_figures_final.py [--final DIR] [--wholehead wholehead.json] [--klados DIR]
+
+Diagrams are drawn with figure_sources/paper_fig_lib.py (white, black lines, Liberation Sans) and written as
+figure_sources/final/<name>.drawio + .svg and figures/final/<name>.png (300 dpi).
+Result plots are matplotlib (greyscale, Liberation Sans) and written as figures/final/<name>.png and
+figure_sources/final/<name>.svg. All numbers come from final_results.Results.
+"""
+import argparse
+import sys
+from pathlib import Path
+
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+from final_results import MODES, PILOT_FOLDS, Results  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+FIG = HERE / "figures" / "final"; SRC = HERE / "figure_sources" / "final"
+sys.path.insert(0, str(HERE / "figure_sources"))
+from paper_fig_lib import Box, Fig, Line, Text, arrow, hline, write_drawio, write_png, write_svg  # noqa: E402
+
+plt.rcParams.update({"font.family": "Liberation Sans", "font.size": 8, "axes.linewidth": 0.8, "axes.edgecolor": "#222222",
+                     "xtick.major.width": 0.6, "ytick.major.width": 0.6, "axes.spines.top": False, "axes.spines.right": False,
+                     "legend.frameon": False, "savefig.dpi": 300, "savefig.bbox": "tight", "svg.fonttype": "none",
+                     "axes.titlesize": 8, "axes.labelsize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
+                     "legend.fontsize": 7})
+COL, WIDE = 3.45, 7.16
+GREY = {"none": "#4E79A7", "est": "#B07AA1", "real": "#59A14F"}   # mode colours (kept name for history)
+PAL = ["#4E79A7", "#F28E2B", "#E15759", "#76B7B2", "#59A14F", "#B07AA1", "#EDC948"]
+MODE_LABEL = {"none": "no EOG", "est": "estimated EOG", "real": "real EOG"}
+WARN = []
+
+T_SIZE, S_SIZE, B_SIZE = 16, 13.5, 13.5          # title / subtitle / body text sizes (diagram units)
+
+
+# ============================================================================================ diagram helpers
+def save_diagram(f):
+    write_drawio(f, SRC / f"{f.name}.drawio"); write_svg(f, SRC / f"{f.name}.svg")
+    write_png(f, FIG / f"{f.name}.png", WARN.append)
+
+
+def card(f, x, y, w, h, title, sub=None, body=(), dashed=False, body_size=B_SIZE, align="center"):
+    """Rounded box: bold title, optional (subtitle), thin rule, body lines."""
+    f.add(Box(x, y, w, h, dashed=dashed, sw=1.5))
+    f.add(Text(x + 6, y + 7, w - 12, 20, title, size=T_SIZE, bold=True))
+    ry = y + 32
+    if sub:
+        f.add(Text(x + 6, y + 28, w - 12, 18, sub, size=S_SIZE)); ry = y + 52
+    if body:
+        f.add(hline(x + 12, x + w - 12, ry, sw=1.0))
+        lh = body_size * 1.3
+        for k, ln in enumerate(body):
+            f.add(Text(x + 12, ry + 8 + k * lh, w - 24, lh, ln, size=body_size, align=align))
+
+
+def legend(f, x, y, items):
+    """items: [(dashed, label)] drawn left to right."""
+    for dashed, lab in items:
+        f.add(Line([(x, y), (x + 40, y)], arrow_end=True, dashed=dashed))
+        f.add(Text(x + 48, y - 9, 260, 18, lab, size=12.5, align="left"))
+        x += 60 + 7.0 * len(lab)
+
+
+# ================================================================================================ diagrams
+def fig_regional():
+    f = Fig("rf_regional", 1040, 375)
+    card(f, 10, 105, 170, 150, "Scalp EEG", "(19 channels)", ["200 Hz", "0.5–40 Hz band-pass", "5.12 s windows"])
+    card(f, 230, 15, 210, 150, "Frontal region", "(7 channels)", ["Fp1 Fp2 F3 F4 F7 F8 Fz", "eye artifact ≥ EEG", "(input SNR ≈ −4 to 0 dB)"])
+    card(f, 230, 195, 210, 150, "Non-frontal region", "(12 channels)", ["C3 C4 Cz T3 T4 T5 T6", "P3 P4 Pz O1 O2", "eye artifact ≈ −17 dB"])
+    card(f, 490, 15, 290, 150, "SF-GAN", "(VMD + GAN generator)", ["Detector gate, VMD (K = 3, α = 500)",
+                                                                   "gated modes + EOG path + residual",
+                                                                   "EOG optional: real / estimated / none"])
+    card(f, 490, 195, 290, 150, "ASR", "(asrpy, cutoff k = 20)", ["PCA on 0.5 s sliding windows",
+                                                                 "calibrated on the same recording",
+                                                                 "near-identity where eyes are weak"])
+    card(f, 830, 105, 200, 150, "Clean EEG", "(19 channels)", ["front: SF-GAN output", "back: ASR output"])
+    f.add(arrow((180, 180), (205, 180), (205, 90), (230, 90)), arrow((180, 180), (205, 180), (205, 270), (230, 270)))
+    f.add(arrow((440, 90), (490, 90)), arrow((440, 270), (490, 270)))
+    f.add(arrow((780, 90), (805, 90), (805, 180), (830, 180)), Line([(780, 270), (805, 270), (805, 180)], arrow_end=False))
+    f.add(arrow((335, 195), (335, 180), (560, 180), (560, 165), dashed=True))
+    f.add(Text(570, 170, 210, 18, "12-ch context, read only", size=12.5, italic=True, align="left"))
+    legend(f, 10, 362, [(False, "signal path"), (True, "context only (not corrected)")])
+    save_diagram(f)
+
+
+def fig_frontal():
+    f = Fig("rf_frontal", 1040, 345)
+    y, h = 150, 125
+    xs = [(10, 135), (175, 140), (345, 150), (525, 170), (725, 170), (925, 105)]
+    C = lambda i, *a, **k: card(f, xs[i][0], y, xs[i][1], h, *a, **k)  # noqa: E731
+    C(0, "Frontal x", "(7 × 1024)", ["+ 12 non-frontal", "ch. as context"])
+    C(1, "Detector", "(CNN-BiLSTM)", ["p(eye artifact)", "continue if p ≥ θ"])
+    C(2, "VMD", "(each channel)", ["K = 3, α = 500", "u{_:1}, u{_:2}, u{_:3} + rest r"])
+    C(3, "Generator", "(U-Net + BiLSTM)", ["gates m{_:k}(t) ∈ [0, 1]", "EOG gains k{_:a}(t)", "residual h{_:r}(t)"])
+    C(4, "Artifact â", "(per channel)", ["Σ{_:k} m{_:k} u{_:k}", "+ Σ{_:a} β{_:a} k{_:a} e{_:a}", "+ 0.1 rms(x) tanh h{_:r}"])
+    C(5, "Output", "(ŝ = x − â)", ["7 frontal", "channels"])
+    for (a, wa), (b, _) in zip(xs, xs[1:]):
+        f.add(arrow((a + wa, y + h / 2), (b, y + h / 2)))
+    card(f, 325, 15, 175, 100, "EOGNet", "(CNN-BiLSTM)", ["EEG → HEOG, VEOG"])
+    card(f, 525, 15, 170, 100, "Eye reference e", "(optional)", ["real · estimate · none"])
+    f.add(arrow((77, 150), (77, 65), (325, 65)), arrow((500, 65), (525, 65)))
+    f.add(arrow((610, 115), (610, 150)), arrow((695, 65), (810, 65), (810, 150)))
+    f.add(Text(615, 122, 90, 18, "+ source flag", size=12.5, italic=True, align="left"))
+    f.add(Text(818, 92, 60, 18, "e{_:a}", size=12.5, italic=True, align="left"))
+    by = 305
+    f.add(arrow((245, y + h), (245, by), (977, by), (977, y + h)))
+    f.add(Text(255, by + 6, 600, 18, "gated mode, p < θ: the window is returned unchanged", size=12.5, italic=True, align="left"))
+    save_diagram(f)
+
+
+def fig_networks():
+    f = Fig("rf_networks", 1040, 400)
+    h = 70
+
+    def row(y, label, items, gap=16):
+        f.add(Text(0, y, 120, h, label, size=14, bold=True, align="left"))
+        x = 125
+        total = sum(w for w, _ in items) + gap * (len(items) - 1)
+        sc = (1035 - 125) / total
+        prev = None
+        for w, t in items:
+            w = w * sc
+            f.add(Box(x, y, w, h, sw=1.4), Text(x + 4, y, w - 8, h, t, size=12.5))
+            if prev is not None:
+                f.add(arrow((prev, y + h / 2), (x, y + h / 2)))
+            prev = x + w; x = x + w + gap * sc
+
+    row(8, "(a) EOGNet", [(170, "frontal + mask, context,\n12 back + mask\n(40 × 1024)"), (110, "2 × Conv1d\nk 9 (64)"),
+                          (120, "↓2 Conv1d (96)\n↓2 Conv1d (128)"), (105, "BiLSTM\n(96 per side)"),
+                          (110, "↑2 + skip\n↑2 + skip"), (140, "HEOG, VEOG\nshapes (2 × 1024)\n644 k params")])
+    row(106, "(b) Generator\n(shared over\n7 channels)", [(170, "u{_:1–3}, r, x, context,\nslot, e + flag, spatial\n(27 × 1024)"),
+                                                  (110, "2 × Conv1d\nk 9 (64)"), (120, "↓2 Conv1d (96)\n↓2 Conv1d (128)"),
+                                                  (105, "BiLSTM\n(96 per side)"), (110, "↑2 + skip\n↑2 + skip"),
+                                                  (140, "gates (4), EOG\ngains (2), residual\n965 k params")])
+    row(204, "(c) Detector", [(170, "frontal + mask,\ncontext (16 × 1024)"), (170, "3 × Conv1d k 7, ↓2\n+ BatchNorm + GELU"),
+                              (120, "BiLSTM\n(64 per side)"), (130, "mean + max pool\n+ MLP"), (150, "p(eye artifact)\n130 k params")])
+    row(302, "(d) Judges\n(training only)", [(150, "one channel:\noutput or clean\n(1 × 1024)"),
+                                            (430, "D{_:wave}: SN-Conv1d at 200, 100 and 50 Hz (3 judges)\n"
+                                                  "D{_:spec}: SN-Conv2d on the log-STFT (128-point Hann)\n"
+                                                  "D{_:art}: (x, x − ŝ) against (x, x − s), Klados only"),
+                                            (150, "hinge loss +\nfeature matching\n557 k params")])
+    save_diagram(f)
+
+
+def fig_training(r):
+    hist, starts = r.history()
+    f = Fig("rf_training", 1040, 470)
+    w, g, y, h = 245, 13.33, 10, 165
+    cards = [("Supervised", "(Klados, clean known)", ["L1 + multi-res. STFT", "SNR loss (−SNR / 10)", "artifact STFT loss",
+                                                        "band power δ–γ", "Higuchi FD"]),
+             ("Preservation", "(leave clean EEG alone)", ["identity on clean EEG (×5)", "OSF rest: ŝ = x (×1.5)",
+                                                           "keep α, β, γ on eye trials", "Higuchi FD on rest"]),
+             ("Real eye removal", "(OSF, EOG in training)", ["EOG covariance ratio", "HEOG: horizontal trials",
+                                                              "VEOG: vertical, blink", "vertical trials ×2"]),
+             ("Adversarial", "(5 judges)", ["λ = 0.05, ramp ep 2–12", "hinge, spectral norm", "feature matching (×1)",
+                                            "real: clean, OSF rest"])]
+    for k, (t, s, b) in enumerate(cards):
+        card(f, 10 + k * (w + g), y, w, h, t, s, b)
+    # timeline: epochs 0..total(+r3b) mapped to x
+    total = r.final_epochs + (150 if r.final_epochs <= 250 else 0)
+    x0, x1 = 230, 1020
+    X = lambda e: x0 + (x1 - x0) * e / total  # noqa: E731
+    ay = 245
+    f.add(Text(10, ay - 12, 200, 24, "Epoch", size=14, bold=True, align="left"))
+    f.add(Line([(x0, ay), (x1 + 15, ay)], arrow_end=True, sw=1.3))
+    ticks = [s[0] for s in starts] + [r.final_epochs] + ([total] if total > r.final_epochs else [])
+    for e in ticks:
+        f.add(Line([(X(e), ay - 6), (X(e), ay + 6)], arrow_end=False, sw=1.3))
+        f.add(Text(X(e) - 25, ay - 30, 50, 18, str(e), size=12.5))
+    rows = [("Generator", 270), ("EOGNet, Detector", 320), ("Peak LR (cosine)", 370)]
+    for lab, yy in rows:
+        f.add(Text(10, yy, 215, 38, lab, size=14, bold=True, align="left"))
+    cells = []
+    for (e0, name, be, bs), (_, gj) in zip(starts, r.stages):
+        e1 = e0 + len(gj["history"])
+        lab = name if e1 - e0 < 100 else f"{name}: best score ep {be}"
+        cells.append((e0, e1, lab, False))
+    if total > r.final_epochs:
+        cells.append((r.final_epochs, total, "r3b (+150, 2 GPUs)", True))
+    for e0, e1, lab, dashed in cells:
+        f.add(Box(X(e0), 270, X(e1) - X(e0), 38, rounded=False, dashed=dashed, sw=1.3),
+              Text(X(e0) + 3, 270, X(e1) - X(e0) - 6, 38, lab, size=12.5))
+    f.add(Box(X(0), 320, X(150) - X(0), 38, rounded=False, sw=1.3),
+          Text(X(0) + 3, 320, X(150) - X(0) - 6, 38, "trained first, then frozen", size=12.5),
+          Box(X(150), 320, X(total) - X(150), 38, rounded=False, sw=1.3),
+          Text(X(150) + 3, 320, X(total) - X(150) - 6, 38, "reused unchanged in every later stage", size=12.5))
+    for e0, e1, lr in [(0, 150, "1e−3 → 1e−5")] + [(c[0], c[1], "2e−4") for c in cells[1:]]:
+        f.add(Box(X(e0), 370, X(e1) - X(e0), 38, rounded=False, sw=1.3), Text(X(e0) + 3, 370, X(e1) - X(e0) - 6, 38, lr, size=12.5))
+    f.add(Text(10, 420, 1020, 20, "Evaluation uses EMA weights (decay 0.998). Each stage keeps two checkpoints (best pre-registered "
+                                  "score, best validation SNR)", size=12.5, align="left"))
+    f.add(Text(10, 440, 1020, 20, "and the next stage resumes from the best-SNR weights. Dashed: stage still running.",
+               size=12.5, align="left"))
+    save_diagram(f)
+
+
+def fig_protocol():
+    f = Fig("rf_protocol", 1040, 300)
+    card(f, 10, 10, 330, 125, "Klados", "(semi-simulated, 53 recordings)", ["19 ch, 200 Hz, 27 s; clean EEG and EOG known",
+                                                                            "477 windows + 954 physics mixtures",
+                                                                            "grouped 5-fold split (subject pairs)"])
+    card(f, 355, 10, 330, 125, "OSF", "(real EEG, 27 participants)", ["30 sessions, Fp1 and Fp2 not recorded",
+                                                                      "rest, horizontal, vertical, blink trials",
+                                                                      "train 17 / validation 3 / test 7"])
+    card(f, 700, 10, 330, 125, "Clean-input test", "(Klados clean EEG s)", ["s passed through the whole pipeline",
+                                                                            "VMD recomputed on s",
+                                                                            "report RMS(ŝ − s) / RMS(s)"])
+    card(f, 10, 170, 160, 120, "2-fold pilot", "(held out)", ["folds 0–1, 50 ep", "23 unseen", "recordings"])
+    card(f, 180, 170, 160, 120, "Final model", "(in-sample)", ["all 53 trained", "scored on fold-0", "test (11 rec.)"])
+    card(f, 355, 170, 330, 120, "OSF test participants", "(held out for every model)", ["p01 p04 p12 p18 p21 p23 p24",
+                                                                                         "no clean truth: correlation"])
+    card(f, 700, 170, 330, 120, "Pass criterion", "(preservation)", ["change ≈ 0 for clean input", "(always and gated)"])
+    f.add(arrow((90, 135), (90, 170)), arrow((260, 135), (260, 170)), arrow((520, 135), (520, 170)), arrow((865, 135), (865, 170)))
+    save_diagram(f)
+
+
+# ================================================================================================ plots
+def savefig(fig, name):
+    fig.savefig(FIG / f"{name}.png"); fig.savefig(SRC / f"{name}.svg"); plt.close(fig)
+
+
+def fig_vmd_example(klados_dir):
+    from vmdpy import VMD
+    d = Path(klados_dir)
+    X = np.load(d / "klados_contaminated_eeg.npy"); S = np.load(d / "klados_pure_eeg.npy")
+    rec, ch, W = 8, 0, 1024
+    art = X[rec, ch] - S[rec, ch]
+    starts = range(0, X.shape[-1] - W + 1, W // 2)
+    t0 = max(starts, key=lambda t: np.sum(art[t:t + W] ** 2))
+    x = X[rec, ch, t0:t0 + W].astype(np.float64); s = S[rec, ch, t0:t0 + W]
+    rms = np.sqrt(np.mean(x ** 2))
+    u, _, om = VMD(x / rms, 500, 0.0, 3, 0, 1, 1e-6)
+    o = np.argsort(om[-1]); u = u[o] * rms; r = x - u.sum(0); fc = om[-1][o] * 200
+    t = np.arange(W) / 200
+    tr = [("x (input)", x, s), ("x − s (artifact)", x - s, None)] + \
+         [(f"u{k + 1} ({fc[k]:.1f} Hz)", u[k], None) for k in range(3)] + [("r (rest)", r, None)]
+    fig, ax = plt.subplots(len(tr), 1, figsize=(COL, 3.6), sharex=True)
+    cols = ["#E15759", "#E15759", "#4E79A7", "#B07AA1", "#59A14F", "#9C9C9C"]
+    for a, (lab, y, ref), cl in zip(ax, tr, cols):
+        if ref is not None:
+            a.plot(t, ref, color="#222222", lw=0.6, alpha=0.6)
+        a.plot(t, y, color=cl, lw=0.7)
+        a.set_ylabel(lab, rotation=0, ha="right", va="center", fontsize=7)
+        a.set_yticks([]); a.spines["left"].set_visible(False)
+        a.set_ylim(-np.abs(x).max() * 1.05, np.abs(x).max() * 1.05)
+    ax[0].text(1.0, 0.95, "red: contaminated, black: clean s", transform=ax[0].transAxes, ha="right", va="top", fontsize=6.5)
+    ax[-1].set_xlabel("Time (s)")
+    fig.subplots_adjust(hspace=0.15)
+    savefig(fig, "rf_vmd_example")
+    return dict(rec=rec, t0=int(t0), fc=[float(v) for v in fc])
+
+
+def fig_autovmd(r):
+    tab = r.av["table"]; win = r.av["winner"]
+    Ks = sorted({v["K"] for v in tab.values()}); al = sorted({v["alpha"] for v in tab.values()})
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(WIDE, 2.2))
+    marks = ["o", "s", "^", "D", "v", "P", "*"]
+    lone = []
+    for i, K in enumerate(Ks):
+        pts = sorted((v["alpha"], v["J"], v["cap_rate"] <= .05 and v["residual"] <= .05) for v in tab.values() if v["K"] == K)
+        col = plt.cm.viridis(i / max(len(Ks) - 1, 1))
+        a1.plot([p[0] for p in pts], [p[1] for p in pts], color=col, lw=0.9)
+        for a_, j, ok in pts:
+            a1.plot(a_, j, marks[i % 7], ms=4, mfc=col if ok else "white", mec=col, mew=0.9)
+        if len(pts) > 1 and pts[-1][0] == max(al):
+            a1.text(pts[-1][0] * 1.12, pts[-1][1], f"K = {K}", va="center", fontsize=6.5, color=col)
+        else:
+            lone.append(K)
+    a1.annotate("selected: K = 3, α = 500", (win["alpha"], win["J"]), (win["alpha"] * 1.25, 0.8),
+                fontsize=6.5, arrowprops=dict(arrowstyle="-", lw=0.6))
+    a1.set_xscale("log"); a1.set_xlabel("Bandwidth penalty α"); a1.set_ylabel("Score J = capture − false")
+    if lone:
+        a1.text(2000, 0.06, "K = " + ", ".join(map(str, lone)), ha="center", fontsize=6.5)
+    a1.set_ylim(-0.08, 0.88); a1.set_xlim(None, max(al) * 1.6); a1.set_title("(a) Score per setting (open: excluded)", loc="left")
+    for v in tab.values():
+        ok = v["cap_rate"] <= .05 and v["residual"] <= .05
+        a2.plot(v["false_rest"], v["capture"], "o" if ok else "x", ms=4, mfc="#4E79A7" if ok else "none",
+                mec="#4E79A7" if ok else "#E15759", mew=0.8, color="#E15759")
+    a2.plot(win["false_rest"], win["capture"], "o", ms=9, mfc="none", mec="#E15759", mew=1.4)
+    a2.set_xlabel("False: calm EEG energy flagged (rest trials)"); a2.set_ylabel("Capture: eye energy in eye modes")
+    a2.set_title("(b) Eye capture against brain cost (x: excluded)", loc="left")
+    fig.tight_layout(w_pad=2)
+    savefig(fig, "rf_autovmd")
+
+
+def _bars(ax, groups, series, values, hatches=None, ylabel="", fmt="{:.1f}", label_rot=0, colors=None):
+    """groups on x; series as side-by-side bars. values[s][g] may be None (drawn as 'n/a')."""
+    n = len(series); wdt = 0.8 / n; xs = np.arange(len(groups))
+    fills = colors or PAL
+    hat = [""] * 8
+    seen = set()
+    for i, s in enumerate(series):
+        for j, g in enumerate(groups):
+            v = values[s][j]
+            xx = xs[j] - 0.4 + wdt * (i + 0.5)
+            if v is None:
+                ax.text(xx, 0, "n/a", ha="center", va="bottom", fontsize=5.5, rotation=90)
+                continue
+            ax.bar(xx, v, wdt * 0.92, color=fills[i % len(fills)], edgecolor="white", lw=0.4,
+                   hatch=(hatches or {}).get(s, hat[i % len(hat)]), label=s if s not in seen else None)
+            seen.add(s)
+    ax.set_xticks(xs); ax.set_xticklabels(groups, rotation=label_rot); ax.set_ylabel(ylabel)
+    ax.axhline(0, color="black", lw=0.6)
+
+
+def fig_klados(r):
+    """Held-out comparison on folds 0-1 (same 23 recordings for every method): dSNR and band error."""
+    meth = [("VME-GMETV", "vme_gmetv"), ("CNN-LSTM", "cnn"), ("SF-GAN", "pilot")]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(WIDE, 2.3))
+    for ax, key, lab in ((a1, "dsnr", "ΔSNR (dB, higher is better)"), (a2, "band_mean", "Band-power error (dB, lower is better)")):
+        vals = {}
+        for md in MODES:
+            vals[MODE_LABEL[md]] = [None if (m == "vme_gmetv" and md != "none") else r.kl(m, key, md) for _, m in meth]
+        _bars(ax, [n for n, _ in meth], [MODE_LABEL[m] for m in MODES], vals, ylabel=lab, colors=[GREY[m] for m in MODES])
+        ref = r.kl("eog_reg", key)
+        ax.axhline(ref, color="#333333", lw=0.8, ls="--", label="EOG regression (oracle)")
+        if key == "band_mean":
+            raw = r.kl("raw", key); ax.axhline(raw, color="#E15759", lw=0.9, ls=":", label="uncorrected")
+            ax.legend(loc="upper right", bbox_to_anchor=(1.0, 0.93))
+    a1.set_ylim(0, r.kl("eog_reg", "dsnr") * 1.25)
+    a1.legend(loc="upper left", ncol=2)
+    a1.set_title("(a) SNR improvement", loc="left"); a2.set_title("(b) Neural preservation (δ–γ)", loc="left")
+    fig.tight_layout(w_pad=2)
+    savefig(fig, "rf_klados")
+
+
+def fig_osf(r):
+    meth = [("Uncorr.", "raw", "none"), ("VME-GMETV", "vme_gmetv", "none"), ("CNN-LSTM", "cnn", "none"),
+            ("SF-GAN pilot", "pilot", "none"), (f"SF-GAN final", "final", "none"), ("EOG regr.*", "eog_reg", "none")]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(WIDE, 2.3), gridspec_kw=dict(width_ratios=[1.5, 1]))
+    vals = {c: [r.osf(m, f"corr_{k}", md) for _, m, md in meth] for c, k in (("horizontal", "H"), ("vertical", "V"), ("blink", "B"))}
+    _bars(a1, [n for n, _, _ in meth], list(vals), vals, ylabel="|r| with EOG (eye left, lower better)", label_rot=20,
+          colors=["#4E79A7", "#F28E2B", "#E15759"])
+    a1.legend(loc="upper right"); a1.set_title("(a) Eye signal left on eye trials (no EOG at inference)", loc="left")
+    vals = {"rest change": [r.osf(m, "rest_change", md) for _, m, md in meth],
+            "rest |r| with EOG": [r.osf(m, "rest_corr_max", md) for _, m, md in meth]}
+    _bars(a2, [n for n, _, _ in meth], list(vals), vals, ylabel="Rest trials", label_rot=20, colors=["#76B7B2", "#B07AA1"])
+    a2.legend(loc="upper left"); a2.set_title("(b) Rest trials (preservation)", loc="left")
+    fig.tight_layout(w_pad=1.5)
+    savefig(fig, "rf_osf")
+
+
+def fig_gating(r):
+    fig, ax = plt.subplots(figsize=(COL, 2.4))
+    mk = {"none": "o", "est": "s", "real": "^"}
+    for md in MODES:
+        xa, ya = r.osf("final", "rest_change", md), r.osf("final", "rf", md)
+        xg, yg = r.osf("final", "rest_change", md, "gated"), r.osf("final", "rf", md, "gated")
+        ax.annotate("", (xg, yg), (xa, ya), arrowprops=dict(arrowstyle="->", lw=0.7, color="#444444"))
+        ax.plot(xa, ya, mk[md], ms=5, mfc=GREY[md], mec=GREY[md], label=f"{MODE_LABEL[md]}, always")
+        ax.plot(xg, yg, mk[md], ms=5, mfc="white", mec=GREY[md], mew=1.2, label=f"{MODE_LABEL[md]}, gated")
+    xc, yc = r.osf("cnn", "rest_change"), r.osf("cnn", "rf")
+    ax.plot(xc, yc, "x", ms=5, color="#F28E2B", mew=1.4, label="CNN-LSTM, no EOG")
+    xv, yv = r.osf("vme_gmetv", "rest_change"), r.osf("vme_gmetv", "rf")
+    ax.plot(xv, yv, "+", ms=7, color="#E15759", mew=1.4, label="VME-GMETV")
+    ax.set_xlabel("Rest-trial change (lower = better preservation)"); ax.set_ylabel("Eye covariance left, RF (lower better)")
+    ax.legend(fontsize=5.8, loc="upper right", ncol=1)
+    ax.set_xlim(0, max(xv, 0.3) * 1.08)
+    savefig(fig, "rf_gating")
+
+
+def fig_curves(r):
+    hist, starts = r.history()
+    ep = np.array([h["ep"] for h in hist])
+    ls = {"real": ":", "est": "--", "none": "-"}
+    fig, ax = plt.subplots(1, 3, figsize=(WIDE, 2.1))
+    for md in ("real", "est", "none"):
+        ax[0].plot(ep, [h[f"{md}_snr"] for h in hist], color=GREY[md], lw=1.0, label=MODE_LABEL[md])
+        ax[1].plot(ep, [h[f"{md}_rf"] for h in hist], "-", color=GREY[md], lw=1.0)
+        ax[1].plot(ep, [h[f"{md}_rest"] for h in hist], ":", color=GREY[md], lw=1.0)
+    ax[2].plot(ep, [h["lr"] for h in hist], color="#4E79A7", lw=1.0); ax[2].set_yscale("log")
+    for a in ax:
+        for e0, name, _, _ in starts[1:]:
+            a.axvline(e0, color="#9A9A9A", lw=0.6, ls="-.")
+        a.set_xlabel("Epoch")
+    ax[0].set_ylabel("Klados validation SNR (dB)"); ax[0].legend(loc="lower right", fontsize=6.3)
+    ax[0].set_title("(a) Klados validation (in-sample)", loc="left")
+    ax[1].set_ylabel("OSF validation"); ax[1].set_title("(b) RF (solid), rest change (dotted)", loc="left")
+    ax[2].set_ylabel("Generator learning rate"); ax[2].set_title("(c) Learning rate", loc="left")
+    fig.tight_layout(w_pad=1.5)
+    savefig(fig, "rf_curves")
+
+
+def fig_regions(r):
+    fig, ax = plt.subplots(figsize=(WIDE, 2.2))
+    if r.wh:
+        regs = ["frontal", "central", "temporal", "parietal", "occipital", "non-frontal", "whole"]
+        rows = r.wh["rows"]
+        pick = [("uncorrected", "raw"), ("SF-GAN front, back unchanged", "SF-GAN [none] + back unchanged"),
+                ("SF-GAN front + ASR k = 20 back", "SF-GAN [none] + ASR k=20 back")]
+        vals = {lab: [rows[k][g]["snr"] if k in rows else None for g in regs] for lab, k in pick}
+        _bars(ax, [g.capitalize() for g in regs], list(vals), vals, ylabel="SNR (dB)")
+        ax.set_title("Klados fold-0 test recordings, all 19 channels (in-sample for the final model)", loc="left")
+    else:
+        rs = r.asr["part2_12ch"]["region_snr"]
+        keep = ["Contaminated input", "ASR (standard)", "rASR", "E-ASR", "ASR-DBSCAN"]
+        vals = {k: rs[k] for k in keep}
+        _bars(ax, rs["regions"], keep, vals, ylabel="SNR (dB)")
+        lo = min(min(v) for v in vals.values()); ax.set_ylim(lo - 3, None)
+        ax.set_title("Non-frontal regions, companion ASR study (11 Klados test recordings)", loc="left")
+    ax.legend(ncol=3, loc="upper left", fontsize=6.5)
+    savefig(fig, "rf_regions")
+
+
+def fig_gates(r):
+    g = r.gates("none")
+    conds = [("rest", "rest"), ("H", "horizontal"), ("V", "vertical"), ("B", "blink")]
+    fig, ax = plt.subplots(figsize=(COL, 1.9))
+    vals = {s: [g[c][i] for c, _ in conds] for i, s in enumerate(["u1 (slowest)", "u2", "u3", "rest r"])}
+    _bars(ax, [n for _, n in conds], list(vals), vals, ylabel="Mean gate $m_k$")
+    ax.legend(ncol=2, loc="upper left", fontsize=6.3); ax.set_ylim(0, max(max(v) for v in vals.values()) * 1.35)
+    savefig(fig, "rf_gates")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--final", default=None); ap.add_argument("--wholehead", default=None)
+    ap.add_argument("--klados", default=str(Path(HERE).parents[2] / "complete_dataset" / "klados"))
+    a = ap.parse_args()
+    FIG.mkdir(parents=True, exist_ok=True); SRC.mkdir(parents=True, exist_ok=True)
+    r = Results(a.final, wholehead=a.wholehead)
+    fig_regional(); fig_frontal(); fig_networks(); fig_training(r); fig_protocol()
+    fig_autovmd(r); fig_klados(r); fig_osf(r); fig_gating(r); fig_curves(r); fig_regions(r); fig_gates(r)
+    import make_signal_figures
+    make_signal_figures.main(r)
+    if Path(a.klados).exists():
+        print("vmd example", fig_vmd_example(a.klados))
+    else:
+        print("Klados folder not found; VMD example figure skipped")
+    for w in WARN:
+        print("WARNING", w)
+    print("figures written to", FIG)
+
+
+if __name__ == "__main__":
+    main()
