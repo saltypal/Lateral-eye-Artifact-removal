@@ -122,10 +122,13 @@ def train_arm(name, data, args, rng, log):
     spec = {**ARMS[name], "name": name}; cfg = spec["cfg"]; dev = data.dev
     S = data.k["train"][f"vmd_{cfg}"].shape[2]
     G = GeneratorV3(S, eog_path=spec["eog_path"]).to(dev)
+    if args.resume:  # continue from a previous run's latest (best-SNR) EMA weights
+        G.load_state_dict(torch.load(Path(args.resume) / f"{name}_snrbest.pt", map_location=dev))
+        log(f"{name} resumed from {args.resume}")
     E = copy.deepcopy(G).eval()
     for p in E.parameters():
         p.requires_grad_(False)
-    optG = torch.optim.Adam(G.parameters(), 1e-3, betas=(0.5, 0.9))
+    optG = torch.optim.Adam(G.parameters(), args.lr, betas=(0.5, 0.9))
     total = args.epochs * args.steps
     sched = torch.optim.lr_scheduler.LambdaLR(optG, lambda i: 0.01 + 0.99 * 0.5 * (1 + np.cos(np.pi * min(i, total) / total)))
     J = judges3().to(dev); JA = JArt().to(dev)
@@ -189,7 +192,8 @@ def train_arm(name, data, args, rng, log):
             ykv, _ = run_model(E, data.k["val"], spec, mode); yov, _ = run_model(E, data.o["val"], spec, mode)
             snr = kl_snr(ykv, data.k["val"]); rf, rest = osf_val(yov, data.o["val"])
             sc_m.append((mode, snr, rf, rest, snr / 10 + (1 - rf) - 2 * rest))
-        score = float(np.mean([s[-1] for s in sc_m])); msnr = float(np.mean([s[1] for s in sc_m]))
+        score = float(np.mean([s[-1] for s in sc_m]))
+        msnr = float(np.mean([s[1] for s in sc_m if args.snr_mode in ("mean", s[0])]))
         h = dict(ep=ep, score=score, **{f"{m}_{k}": v for m, *vals in sc_m for k, v in zip(("snr", "rf", "rest"), vals[:3])},
                  lr=sched.get_last_lr()[0], **{k: round(v, 4) for k, v in agg.items()})
         hist.append(h)
@@ -202,6 +206,7 @@ def train_arm(name, data, args, rng, log):
             best["snr"] = (msnr, copy.deepcopy(E.state_dict()), ep)
         if (bad >= args.patience and ep + 1 >= args.min_epochs) or time.time() - t0 > args.budget_min * 60:
             break
+    best["last"] = (None, copy.deepcopy(E.state_dict()), ep)
     out = {}
     for tag, (_, state, ep_) in best.items():
         M = GeneratorV3(S, eog_path=spec["eog_path"]).to(dev); M.load_state_dict(state); M.eval()
@@ -222,6 +227,9 @@ def main():
     ap.add_argument("--eog_steps", type=int, default=100)
     ap.add_argument("--budget_min", type=float, default=270); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--resume", default="", help="run dir with gan3_snrbest.pt, eognet.pt, detector.pt to continue from")
+    ap.add_argument("--lr", type=float, default=1e-3, help="peak generator learning rate (cosine)")
+    ap.add_argument("--snr_mode", default="mean", help="SNR checkpoint picks on: mean | real | est | none")
     a = ap.parse_args()
     arms = a.arms.split(",")
     a.cfgs = sorted({ARMS[n]["cfg"] for n in arms}); a.cfg0 = a.cfgs[0]
@@ -239,23 +247,33 @@ def main():
         try:
             data = Data(a.prep, fold, dev, a.cfgs)
             log(f"fold {fold} data {json.dumps(data.meta)} device {dev}")
-            net, eq = train_eognet(data, a, rng, log)
+            if a.resume:  # reuse the frozen EOGNet and Detector of the run we continue
+                R = Path(a.resume)
+                net = EOGNet().to(dev); net.load_state_dict(torch.load(R / "eognet.pt", map_location=dev)); net.eval()
+                eq = json.loads((R / "eognet.json").read_text())
+            else:
+                net, eq = train_eognet(data, a, rng, log)
             install_estimates(data, net)
             (out / "eognet.json").write_text(json.dumps(eq)); torch.save(net.state_dict(), out / "eognet.pt")
-            det, theta, det_res, _ = train_detector(data, a, rng, log)
+            if a.resume:
+                from models_v1g import Detector
+                det = Detector().to(dev); det.load_state_dict(torch.load(R / "detector.pt", map_location=dev)); det.eval()
+                det_res = json.loads((R / "detector.json").read_text()); theta = det_res["theta"]
+            else:
+                det, theta, det_res, _ = train_detector(data, a, rng, log)
             det_res["fire_klados_phys"] = float((detect(det, data.k["test_phys"]) >= theta).mean())
             (out / "detector.json").write_text(json.dumps(det_res, indent=1)); torch.save(det.state_dict(), out / "detector.pt")
             for name in arms:
                 models, res = train_arm(name, data, a, rng, log)
                 spec = {**ARMS[name], "name": name}
                 for tag, (M, ep_) in models.items():
-                    key = "modes" if tag == "score" else "modes_snrbest"
+                    key = {"score": "modes", "snr": "modes_snrbest", "last": "modes_last"}[tag]
                     res[key] = test_arm(M, spec, data, det, theta, fold)
-                    torch.save(M.state_dict(), out / f"{name}{'' if tag == 'score' else '_snrbest'}.pt")
+                    torch.save(M.state_dict(), out / f"{name}{dict(score='', snr='_snrbest', last='_last')[tag]}.pt")
                 res["main_mode"] = "none"; res["test"] = res["modes"]["none"]
                 res["detector_theta"] = theta; res["est_quality"] = eq
                 (out / f"{name}.json").write_text(json.dumps(res))
-                for key in ("modes", "modes_snrbest"):
+                for key in ("modes", "modes_snrbest", "modes_last"):
                     for mode in modes_of(spec):
                         t = res[key][mode]; o = t["osf_always"]
                         log(f"TEST {name} {key} [{mode}] klados {t['klados_always']['snr']:.2f} dB (gated "

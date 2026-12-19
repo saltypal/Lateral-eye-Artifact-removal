@@ -165,6 +165,27 @@ def v3_cell(jobs, budget=640, epochs=150, extra=()):
         '    print(f); print("".join(l for l in open(f) if l.startswith(("TEST", "FOLD FAILED", "eognet {"))))\n')
 
 
+def resume_cell(src, epochs=50, lr=2e-4, budget=640):
+    """Continue gan3 from a finished run attached as kernel input; print each epoch line live in the Kaggle log."""
+    return (
+        'import glob\n'
+        f'src = sorted(glob.glob("/kaggle/input/**/{src}/gan3_snrbest.pt", recursive=True))[0].rsplit("/", 1)[0]; print("resume from", src)\n'
+        'Path("/kaggle/working/logs").mkdir(exist_ok=True)\n'
+        'cmd = [sys.executable, "-u", "-W", "ignore", "train_v3.py", "--prep", "/kaggle/tmp/prep", "--out", "/kaggle/working/runs",\n'
+        f'       "--folds", "-1", "--arms", "gan3", "--resume", src, "--epochs", "{epochs}", "--min_epochs", "{epochs}",\n'
+        f'       "--patience", "999", "--lr", "{lr}", "--snr_mode", "real", "--budget_min", "{budget}"]\n'
+        'p = subprocess.Popen(cmd, cwd=CODE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)\n'
+        'log = open("/kaggle/working/logs/train.log", "w")\n'
+        'for line in p.stdout:\n'
+        '    log.write(line); log.flush()\n'
+        '    if " ep " in line:\n'
+        '        f = line.split(); d = dict(zip(f[3::2], f[4::2]))\n'
+        '        print(f"ep {f[2]}  real {d.get(\'real_snr\')}  est {d.get(\'est_snr\')}  none {d.get(\'none_snr\')} dB  lr {d.get(\'lr\')}", flush=True)\n'
+        '    elif line.startswith(("TEST", "FOLD FAILED", "Traceback", "gan3 resumed")):\n'
+        '        print(line, end="", flush=True)\n'
+        'print("exit", p.wait())\n')
+
+
 def pe_cell(arms, base=False):
     return ('run([sys.executable, "-u", "-W", "ignore", "posteval_v2.py", "--prep", "/kaggle/tmp/prep", "--runs", "/kaggle/input",\n'
             f'     "--arms", "{arms}", "--out", "/kaggle/working/posteval.json"' + (', "--baselines"' if base else "") + '], "posteval.log")')
@@ -190,6 +211,8 @@ def stages():
                     cells=[prep_cell("3_500"), v3_cell([("gan3", "2"), ("gan3", "3")])]),
         "v3final": dict(user=USERS["a"], slug="sf3-final", title="SF3 Final", gpu=True, datasets=[DATASET], kernels=[],
                         cells=[prep_cell("3_500"), v3_cell([("gan3", "-1")], extra=("--patience", "999"))]),
+        "v3r1": dict(user=USERS["a"], slug="sf3-final-r1", title="SF3 Final R1", gpu=True, datasets=[DATASET],
+                     kernels=[f'{USERS["a"]}/sf3-final'], cells=[prep_cell("3_500"), resume_cell("final")]),
         "v3a": dict(user=USERS["a"], slug="sf3-train-a", title="SF3 Train A", gpu=True, datasets=[DATASET], kernels=[],
                     cells=[prep_cell("3_500"), v3_cell([("gan3", "4"), ("gan3_noeogpath", "0")])]),
         "pe_b": dict(user=USERS["b"], slug="sf1g-posteval-b", title="SF1G Posteval B", gpu=False, datasets=[DATASET],
