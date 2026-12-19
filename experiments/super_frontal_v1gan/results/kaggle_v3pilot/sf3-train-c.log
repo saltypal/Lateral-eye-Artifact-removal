@@ -1,0 +1,79 @@
+[{"stream_name":"stderr","time":7.209006143,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.209059711,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.186142502,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.186173955,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.18617728,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.186179948,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.799390228,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.799422956,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.799428062,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.799435461,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":16.942804115,"data":"git 1d385ae0d34e3f18ac59e67fc600cbfff7f94134 build 20261218T220345Z\n"}
+,{"stream_name":"stdout","time":16.942840038,"data":"python 3.13.16 Linux-6.18.55+-x86_64-with-glibc2.39 cpus 4\n"}
+,{"stream_name":"stdout","time":21.518376025,"data":"torch 2.11.0+cu130 cuda True gpus ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":23.026749517,"data":"extracted klados 5 files\n"}
+,{"stream_name":"stdout","time":34.135903362,"data":"extracted Dataset1_OSF 101 files\n"}
+,{"stream_name":"stdout","time":247.763342031,"data":"klados windows 1431 vmd seconds 154.5 {'3_500': {'cap_rate': 0.09294199860237597, 'median_iterations': 68.0}}\n"}
+,{"stream_name":"stdout","time":251.115885176,"data":"OSF external data study01_p01_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p01_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":253.277721596,"data":"OSF external data study01_p02_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p02_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":255.327882597,"data":"OSF external data study01_p03_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p03_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":257.412282681,"data":"OSF external data study01_p04_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p04_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":259.489020251,"data":"OSF external data study01_p05_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p05_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":261.498130041,"data":"OSF external data study02_p02_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p02_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":263.492692565,"data":"OSF external data study02_p03_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p03_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":265.502254741,"data":"OSF external data study02_p06_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p06_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":267.407571745,"data":"OSF external data study02_p07_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p07_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":269.363609529,"data":"OSF external data study02_p08_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p08_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":271.682259006,"data":"OSF external data study02_p09_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p09_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":273.987368126,"data":"OSF external data study02_p10_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p10_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":276.180566775,"data":"OSF external data study02_p11_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p11_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":278.2996982,"data":"OSF external data study02_p12_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p12_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":280.421493043,"data":"OSF external data study02_p13_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p13_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":282.596679827,"data":"OSF external data study02_p14_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p14_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":284.68364757,"data":"OSF external data study02_p15_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p15_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":286.800927648,"data":"OSF external data study02_p16_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p16_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":288.898990677,"data":"OSF external data study02_p17_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p17_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":291.138443714,"data":"OSF external data study02_p18_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p18_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":293.148418716,"data":"OSF external data study03_p03_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p03_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":295.361631867,"data":"OSF external data study03_p19_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p19_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":297.344383459,"data":"OSF external data study03_p20_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p20_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":299.251126328,"data":"OSF external data study03_p21_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p21_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":301.116627573,"data":"OSF external data study03_p22_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p22_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":302.891499819,"data":"OSF external data study03_p23_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p23_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":304.659587782,"data":"OSF external data study03_p24_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p24_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":306.610713606,"data":"OSF external data study03_p25_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p25_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":308.465852086,"data":"OSF external data study03_p26_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p26_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":310.422278144,"data":"OSF external data study03_p27_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p27_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":312.108682329,"data":"skip study04_p08_prep FileNotFoundError(\"FDT absent: declared='ebs_prep.fdt'; companion='study04_p08_prep.fdt'\")\n"}
+,{"stream_name":"stdout","time":313.406898678,"data":"skip study04_p28_prep FileNotFoundError(\"FDT absent: declared='ebs_prep.fdt'; companion='study04_p28_prep.fdt'\")\n"}
+,{"stream_name":"stdout","time":826.732025334,"data":"osf windows 2822 sessions 30 vmd seconds 512.8 {'3_500': {'cap_rate': 0.16583982990786675, 'median_iterations': 151.0}}\n"}
+,{"stream_name":"stdout","time":826.963131696,"data":"GPUs: 2\n"}
+,{"stream_name":"stdout","time":8958.591303216,"data":"exit 0\n"}
+,{"stream_name":"stdout","time":8958.591353501,"data":"exit 0\n"}
+,{"stream_name":"stdout","time":8958.591357302,"data":"/kaggle/working/runs/fold0/train.log\n"}
+,{"stream_name":"stdout","time":8958.591360592,"data":"eognet {\"osf_val\": [0.5442932844161987, 0.7424471378326416], \"klados_val\": [0.8517669439315796, 0.9286810159683228], \"osf_test\": [0.7997514009475708, 0.7792673707008362], \"klados_test\": [0.9158403873443604, 0.9452105164527893], \"params\": 644002, \"seconds\": 301.9}\n"}
+,{"stream_name":"stdout","time":8958.591365328,"data":"TEST gan3 modes [real] klados 12.48 dB (gated 12.19, phys 12.55) | OSF H/V/B 0.057/0.114/0.059 rest 0.066 rest|r| 0.418 (raw 0.459) | clean-input 0.007\n"}
+,{"stream_name":"stdout","time":8958.591368518,"data":"TEST gan3 modes [est] klados 7.31 dB (gated 7.24, phys 7.70) | OSF H/V/B 0.062/0.183/0.092 rest 0.124 rest|r| 0.407 (raw 0.459) | clean-input 0.022\n"}
+,{"stream_name":"stdout","time":8958.591371896,"data":"TEST gan3 modes [none] klados 6.72 dB (gated 6.66, phys 6.79) | OSF H/V/B 0.052/0.187/0.233 rest 0.123 rest|r| 0.389 (raw 0.459) | clean-input 0.009\n"}
+,{"stream_name":"stdout","time":8958.591374824,"data":"TEST gan3 modes_snrbest [real] klados 12.48 dB (gated 12.19, phys 12.55) | OSF H/V/B 0.057/0.114/0.059 rest 0.066 rest|r| 0.418 (raw 0.459) | clean-input 0.007\n"}
+,{"stream_name":"stdout","time":8958.591377794,"data":"TEST gan3 modes_snrbest [est] klados 7.31 dB (gated 7.24, phys 7.70) | OSF H/V/B 0.062/0.183/0.092 rest 0.124 rest|r| 0.407 (raw 0.459) | clean-input 0.022\n"}
+,{"stream_name":"stdout","time":8958.591381118,"data":"TEST gan3 modes_snrbest [none] klados 6.72 dB (gated 6.66, phys 6.79) | OSF H/V/B 0.052/0.187/0.233 rest 0.123 rest|r| 0.389 (raw 0.459) | clean-input 0.009\n"}
+,{"stream_name":"stdout","time":8958.591384219,"data":"\n"}
+,{"stream_name":"stdout","time":8958.591386875,"data":"/kaggle/working/runs/fold1/train.log\n"}
+,{"stream_name":"stdout","time":8958.591389765,"data":"eognet {\"osf_val\": [0.5339776873588562, 0.741590678691864], \"klados_val\": [0.9168509840965271, 0.9154863953590393], \"osf_test\": [0.8042641282081604, 0.7815839052200317], \"klados_test\": [0.8243898749351501, 0.8658615350723267], \"params\": 644002, \"seconds\": 301.9}\n"}
+,{"stream_name":"stdout","time":8958.591393616,"data":"TEST gan3 modes [real] klados 13.89 dB (gated 13.23, phys 12.87) | OSF H/V/B 0.058/0.116/0.063 rest 0.057 rest|r| 0.425 (raw 0.459) | clean-input 0.022\n"}
+,{"stream_name":"stdout","time":8958.591396508,"data":"TEST gan3 modes [est] klados 8.81 dB (gated 8.81, phys 7.86) | OSF H/V/B 0.074/0.209/0.092 rest 0.130 rest|r| 0.394 (raw 0.459) | clean-input 0.086\n"}
+,{"stream_name":"stdout","time":8958.591406446,"data":"TEST gan3 modes [none] klados 8.44 dB (gated 8.41, phys 7.24) | OSF H/V/B 0.056/0.209/0.248 rest 0.122 rest|r| 0.382 (raw 0.459) | clean-input 0.068\n"}
+,{"stream_name":"stdout","time":8958.591412556,"data":"TEST gan3 modes_snrbest [real] klados 13.86 dB (gated 13.20, phys 12.84) | OSF H/V/B 0.057/0.114/0.061 rest 0.057 rest|r| 0.423 (raw 0.459) | clean-input 0.022\n"}
+,{"stream_name":"stdout","time":8958.591415193,"data":"TEST gan3 modes_snrbest [est] klados 8.89 dB (gated 8.89, phys 7.93) | OSF H/V/B 0.072/0.200/0.089 rest 0.147 rest|r| 0.387 (raw 0.459) | clean-input 0.087\n"}
+,{"stream_name":"stdout","time":8958.591417557,"data":"TEST gan3 modes_snrbest [none] klados 8.47 dB (gated 8.45, phys 7.27) | OSF H/V/B 0.056/0.195/0.247 rest 0.138 rest|r| 0.373 (raw 0.459) | clean-input 0.070\n"}
+,{"stream_name":"stdout","time":8958.591419951,"data":"\n"}
+,{"stream_name":"stderr","time":8961.747090015,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":8961.747135378,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":8961.915773525,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":8961.915796563,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":8962.712675004,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":8962.789685219,"data":"[NbConvertApp] Writing 17891 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":8965.298342266,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8965.826665036,"data":"[NbConvertApp] Writing 312967 bytes to __results__.html\n"}
+]
