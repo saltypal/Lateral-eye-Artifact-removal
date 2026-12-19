@@ -67,18 +67,26 @@ Also report: parameter count (if any), runtime per window, EOG used at runtime (
 One JSON per method: `{"method": ..., "paper": ..., "settings": ..., "klados": {fold: rk, ...}, "osf": ro, "runtime_ms": ...}`.
 Tables are built from these with the raw-input row always included.
 
-## 5. Methods and owners (3 : 7)
-| Owner | Method | Paper | Type |
-|---|---|---|---|
-| Satya | ICA + ICLabel | Pion-Tonachini et al., NeuroImage 2019 | training-free (+ pretrained ICLabel) |
-| Satya | ART | Chuang et al., arXiv:2409.07326 | pretrained (drop if no weights; swap in SOBI) |
-| Satya | IC-U-Net | Chuang et al., NeuroImage 2022 | pretrained (drop if no weights) |
-| Teammate | ASR | Mullen et al., IEEE TBME 2015 | training-free (`asrpy`) |
-| Teammate | wICA | Castellanos & Makarov, J Neurosci Methods 2006 | training-free |
-| Teammate | SOBI | Belouchrani et al., IEEE TSP 1997; Joyce et al., Psychophysiology 2004 | training-free |
-| Teammate | DWT thresholding | Krishnaveni et al., J Neural Eng 2006 | training-free (`pywt`) |
-| Teammate | FSWT | frequency-slice wavelet EOG removal (PMC13519815) | training-free |
-| Teammate | EEMD-ICA | Mijović et al., IEEE TBME 2010 | training-free |
-| Teammate | k-means + SSA | Maddirala & Veluvolu 2021 (PMC8155082) | training-free |
+## 5. Methods and owners (3 : 7), papers 2021 or later only
+Rule: published 2021+ in a strong venue (NeuroImage, J Neural Eng, Sci Rep, IEEE) and either training-free or with
+downloadable pretrained weights. A pretrained model whose weights cannot be downloaded is dropped, not retrained.
+
+| Owner | Method | Paper | Type | Weights |
+|---|---|---|---|---|
+| Satya | ART (artifact removal transformer, multichannel) | Chuang et al., NeuroImage 2025 | pretrained | verify |
+| Satya | IC-U-Net (multichannel) | Chuang et al., NeuroImage 2022 | pretrained | verify |
+| Satya | EEGOAR-Net (montage-independent ocular removal) | Marcos et al., github.com/dmarcos97/EEGOAR-Net | pretrained | yes (.h5 in repo) |
+| Teammate | k-means + SSA (single-channel blinks) | Maddirala & Veluvolu, Sci Rep 2021 | training-free | — |
+| Teammate | FSWT (frequency-slice wavelet) | PMC13519815, 2025 | training-free | — |
+| Teammate | ARMBR (multivariate backward regression) | J Neural Eng 2025, doi:10.1088/1741-2552/ade566 | training-free (EEG-derived blink reference) | — |
+| Teammate | DeepSeparator | Yu et al., J Neural Eng 2022 | pretrained | verify |
+| Teammate | EDGeNet | EMBC 2025, doi:10.1109/embc58623.2025.11253564 | pretrained | verify |
+| Teammate | D4PM (diffusion) | arXiv:2509.14302, 2025 | pretrained | verify |
+| Teammate | ICA + ICLabel via mne-icalabel | Li et al., JOSS 2022 (ICLabel: Pion-Tonachini 2019) | training-free + pretrained classifier | yes |
+
+ICA + ICLabel is kept as the field-standard reference even though the classifier dates from 2019; mark it as such.
+If a "verify" model has no downloadable weights, drop it and report that it was excluded and why.
 
 Already done in this repo (not reassigned): raw, VME-GMETV, EOG regression, the 21/10 model, SF-GAN v2/v3.
+Older methods (ASR 2015, wICA 2006, SOBI 1997, DWT 2006, EEMD-ICA 2010) are out of scope; ASR stays only as the
+teammate's existing non-frontal analysis.
