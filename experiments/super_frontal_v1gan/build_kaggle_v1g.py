@@ -213,6 +213,8 @@ def stages():
                         cells=[prep_cell("3_500"), v3_cell([("gan3", "-1")], extra=("--patience", "999"))]),
         "v3r1": dict(user=USERS["a"], slug="sf3-final-r1", title="SF3 Final R1", gpu=True, datasets=[DATASET],
                      kernels=[f'{USERS["a"]}/sf3-final'], cells=[prep_cell("3_500"), resume_cell("final")]),
+        "v3r2": dict(user=USERS["a"], slug="sf3-final-r2", title="SF3 Final R2", gpu=True, datasets=[DATASET],
+                     kernels=[f'{USERS["a"]}/sf3-final-r1'], cells=[prep_cell("3_500"), resume_cell("final")]),
         "v3a": dict(user=USERS["a"], slug="sf3-train-a", title="SF3 Train A", gpu=True, datasets=[DATASET], kernels=[],
                     cells=[prep_cell("3_500"), v3_cell([("gan3", "4"), ("gan3_noeogpath", "0")])]),
         "pe_b": dict(user=USERS["b"], slug="sf1g-posteval-b", title="SF1G Posteval B", gpu=False, datasets=[DATASET],
