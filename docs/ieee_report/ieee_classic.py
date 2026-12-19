@@ -71,6 +71,7 @@ class Classic(IEEE):
                 q = c.add_paragraph(); q.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 _font(q.add_run(line), 9, italic=it)
         sp = self.doc.add_paragraph(); sp.paragraph_format.space_after = Pt(6)
+        self.two_col()                            # abstract sits in a single column
         # abstract
         p = self.doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
         _font(p.add_run("Abstract—"), 9, bold=True, italic=True); self._rich(p, abstract, 9)
@@ -82,7 +83,6 @@ class Classic(IEEE):
         p.paragraph_format.space_after = Pt(4)
         if note:
             n = self.doc.add_paragraph(); n.paragraph_format.space_after = Pt(4); _font(n.add_run(note), 8, italic=True)
-        self.two_col()
 
     # ------------------------------------------------------------------ body
     def h1(self, text):

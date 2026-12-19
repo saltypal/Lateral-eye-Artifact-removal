@@ -665,7 +665,7 @@ def build(r, out, r3b_done, style='access'):
                      f(K(m, md=md, tag="gated")), pf(p)])
     tab("heldout", f"Klados test, frontal channels, held out ({n_rec} recordings of folds 0–1)",
             ["Method", "SNR dB", "ΔSNR", "RRMSE", "CC", "Band dB", "HFD dev.", "Phys. SNR", "Gated SNR", "p"], rows,
-            [1.75, 0.5, 0.5, 0.52, 0.48, 0.52, 0.6, 0.6, 0.6, 0.5], wide=True,
+            [1.52, 0.58, 0.5, 0.6, 0.48, 0.6, 0.6, 0.6, 0.6, 0.5], wide=True,
             note="Mean over the same recordings for every method. * uses the true EOG; circular on Klados, shown as an "
                  "upper reference only. ‡ not yet scored under this protocol (gap). Phys.: physics-mixture copies of the "
                  "test recordings. Gated: Detector decides per window. p: Wilcoxon signed-rank test of SNR against SF-GAN "
@@ -718,7 +718,7 @@ def build(r, out, r3b_done, style='access'):
                      f(K(m, md=md, tag="gated", **fo)), f(ca, 2, True) + " / " + f(cw, 1, True)])
     tab("final", f"Klados fold-0 test recordings (11): final model {FN}, in-sample",
             ["Method", "SNR dB", "ΔSNR", "RRMSE", "CC", "Band dB", "Phys. SNR", "Gated SNR", "Clean-input % mean / worst"],
-            rows, [1.9, 0.5, 0.5, 0.52, 0.48, 0.52, 0.6, 0.6, 0.98], wide=True,
+            rows, [1.68, 0.58, 0.5, 0.6, 0.48, 0.6, 0.6, 0.6, 0.98], wide=True,
             note="† in-sample: the final model was trained on all 53 Klados recordings, including these 11; the rows "
                  "marked held out are models that never saw them. * true EOG (oracle). Clean-input: relative change of "
                  "clean EEG passed through the pipeline (always mode).")
