@@ -3,6 +3,33 @@
 Read this whole file before starting. Implement **only** the methods assigned to you in section 6, and score
 them **only** the way described here. Any number produced another way cannot go in the paper.
 
+## 0. Read this first: do not break the paper
+The paper ("Regional approach for Lateral Eye Artifact Removal", `docs/ieee_report/`) is finished and consistent:
+every number in it is read by a script from saved JSON files. Your work **extends** it (baselines, ASR, whole-head
+result). It must not damage what is already there. Seriously: one wrong number, one invented citation or one
+leaked test set and a reviewer will reject the whole paper, not just your section. So:
+
+1. **Never type a number into the paper by hand.** Numbers come only from JSON files through
+   `docs/ieee_report/final_results.py` and `build_final_report.py`. If a number is not in a JSON, it is not in the paper.
+2. **Never edit the `.docx`/`.pdf` in Word.** They are rebuilt from `build_final_report.py`; hand edits are lost and
+   break consistency. Change text only in the builder script.
+3. **Do not touch SF-GAN.** Do not retrain it, change its weights, its code (`train_v3.py`, `models_v3.py`), the scorer
+   (`score_v1g.py`), the folds, or its numbers and method sections. You only *add* rows, sections and figures.
+4. **No test leakage.** Never choose k, thresholds or any setting by looking at test recordings or test participants.
+   Never use a random window split. Never calibrate anything on Klados clean EEG (`s`, `sb`): it is the answer key.
+5. **Klados numbers of the final SF-GAN are in-sample** (it was trained on all Klados). Keep that label everywhere it
+   appears. Never present them as held-out.
+6. **No "we tried X, then Y" story.** The paper presents our method and baselines, nothing else.
+7. **Citations must be real.** Every reference needs a DOI or URL that you opened yourself. If ChatGPT gives you a
+   reference, check it exists and says what we cite it for. Invented references end the paper.
+8. **Do not let ChatGPT rewrite results, claims or limitations.** It may help with code. Text that states a result
+   must match the JSON exactly; claims must not become stronger than the numbers.
+9. **Figures** keep the paper style (white, greyscale, Liberation Sans, built by script, sources in
+   `docs/ieee_report/figure_sources/`). No screenshots, no colour unless it carries meaning.
+10. **Work on your own branch** (e.g. `baselines-asr`) and open a pull request. Never push to `super-frontal-v1-gan`.
+    Satya reviews and merges. Authors and title are decided by Satya; do not change them.
+11. **When in doubt, stop and ask Satya.** A missing row is fine. A wrong row is not.
+
 ## 1. What we are comparing against
 Super Frontal (SF-GAN v3) removes eye artifacts (blinks, horizontal and vertical eye movements) from the
 **7 frontal channels** (Fp1, Fp2, F3, F4, F7, F8, Fz). The 12 other channels are not corrected (eye artifact
@@ -15,8 +42,13 @@ Our current reference numbers (your methods go in the same tables):
 | raw input | – | -0.4 | .40 / .49 / .91 | 0 |
 | VME-GMETV | no | 3.5 | .07 / .15 / .40 | .51 |
 | 21/10 model (estimated EOG) | no | 4.8 | .18 / .35 / .29 | .20 |
-| SF-GAN v3 (no EOG) | no | 7.6 | .05 / .20 / .24 | .12 |
-| SF-GAN v3 (estimated EOG) | no | 8.1 | .07 / .20 / .09 | .13 |
+| SF-GAN v3, 2-fold held-out (no EOG) | no | 7.6 | .05 / .20 / .24 | .12 |
+| SF-GAN v3, 2-fold held-out (estimated EOG) | no | 8.1 | .07 / .20 / .09 | .13 |
+| SF-GAN final model (no EOG), Klados in-sample | no | 10.1* | .07 / .19 / .06 | .21 |
+| SF-GAN final model (estimated EOG), Klados in-sample | no | 12.0* | .07 / .20 / .07 | .20 |
+
+\* in-sample on Klados (final model trained on all recordings); OSF columns are held-out participants. The final-model
+rows may be updated once the last training run finishes; always take them from the weights package (section 11).
 | EOG regression (upper bound) | **yes** | 16.3 | .05 / .08 / .03 | .70 |
 
 ## 2. Data: use our windows and splits, never your own
@@ -220,3 +252,57 @@ use the authors' default number of sampling steps.
 - [ ] JSON + note per method; excluded methods listed with the reason
 - [ ] ASR study redone from scratch: 3 algorithms, k chosen on val, frontal + back + regions + clean-input + OSF
 - [ ] Identity check passed (raw SNR ≈ −0.4 dB)
+
+## 11. Weights package and combining everything into the paper
+Satya will send you a zip with the trained SF-GAN. Unzip it so you have:
+```
+sfgan_weights/
+  final/
+    gan3_snrbest.pt   generator weights (the checkpoint used in the paper)
+    gan3_last.pt      generator at the last epoch (not used in the paper)
+    eognet.pt         EOG estimator (lets SF-GAN run without EOG)
+    detector.pt       eye-artifact detector (for the gated mode)
+    gan3.json, eognet.json, detector.json   the saved scores and the detector threshold theta
+  COMMIT.txt          the git commit the weights belong to: check it out, do not use other code
+```
+These are frozen. Do not fine-tune or retrain them.
+
+### 11.1 Run SF-GAN + your ASR on the whole head
+`wholehead_v3.py` already does the combination: SF-GAN cleans the 7 frontal channels, ASR (asrpy, whole 19-channel
+recording, calibrated on that recording) cleans the 12 back channels, and all 19 channels are scored by region.
+```bash
+git checkout $(cat sfgan_weights/COMMIT.txt)
+cd experiments/super_frontal_v1gan
+python prep_v1g.py --klados <klados_dir> --osf <osf_dir>/Dataset1_OSF --out prep --configs 3_500 --workers 4
+python wholehead_v3.py --prep prep --klados <klados_dir> --run ../../sfgan_weights/final \
+       --cutoffs <your chosen k> --out results/wholehead.json
+```
+- `<your chosen k>` is the k you picked on the **validation** data in section 7.2. Not on test.
+- If your final ASR variant is rASR or another variant, add it as a new function next to `asr_recording()` in a copy
+  of the script (`wholehead_asr2.py`), keep everything else identical, and say so in your note.
+- Prep is heavy (VMD on every window): run it on Kaggle, not on a laptop.
+- Sanity check: the `raw` row must equal raw Klados, and ASR on the back must change non-frontal SNR by only about
+  ±0.5 dB (section 7.4). If not, stop and ask.
+
+### 11.2 Put your results into the paper
+1. Copy your baseline JSONs (section 5 format) to `experiments/super_frontal_v1gan/results/baselines_out/`.
+   The report builder picks them up automatically.
+2. Copy `wholehead.json` to `docs/ieee_report/wholehead.json`.
+3. Rebuild figures and report (same arguments for both):
+```bash
+cd docs/ieee_report
+python make_figures_final.py --final ../../sfgan_weights/final --wholehead wholehead.json
+python build_final_report.py --final ../../sfgan_weights/final --wholehead wholehead.json
+```
+4. Open the PDF and check: every table has your rows, no "TODO"/missing tokens, SF-GAN numbers unchanged from
+   before your change (compare with the PDF on `super-frontal-v1-gan`).
+5. To add text (your baselines' description, the ASR study), edit the section text inside `build_final_report.py`,
+   short and factual, numbers only through the results object. Then open the pull request (rule 10).
+
+### 11.3 Before you open the pull request
+- [ ] Section 0 rules followed, one by one
+- [ ] SF-GAN numbers in the rebuilt PDF are identical to the current paper
+- [ ] Every new number traceable to a JSON file in the PR
+- [ ] Every new reference opened and checked
+- [ ] k and every other setting chosen on validation only, written in the note
+
