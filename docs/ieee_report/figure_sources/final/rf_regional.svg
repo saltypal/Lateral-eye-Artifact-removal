@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="375" viewBox="0 0 1040 375" font-family="Arial">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<rect x="0" y="0" width="1040" height="375" fill="#FFFFFF"/>
+<rect x="10" y="105" width="170" height="150" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="54.5" y="127.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Scalp EEG</text>
+<text x="54.1" y="146.7" font-family="Liberation Sans, Arial" font-size="13.5">(19 channels)</text>
+<polyline points="22,157 168,157" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="73.6" y="178.5" font-family="Liberation Sans, Arial" font-size="13.5">200 Hz</text>
+<text x="30.8" y="196.1" font-family="Liberation Sans, Arial" font-size="13.5">0.5–40 Hz band-pass</text>
+<text x="48.9" y="213.6" font-family="Liberation Sans, Arial" font-size="13.5">5.12 s windows</text>
+<rect x="230" y="15" width="210" height="150" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="281.2" y="37.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Frontal region</text>
+<text x="297.9" y="56.7" font-family="Liberation Sans, Arial" font-size="13.5">(7 channels)</text>
+<polyline points="242,67 428,67" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="261.5" y="88.5" font-family="Liberation Sans, Arial" font-size="13.5">Fp1 Fp2 F3 F4 F7 F8 Fz</text>
+<text x="280.3" y="106.0" font-family="Liberation Sans, Arial" font-size="13.5">eye artifact ≥ EEG</text>
+<text x="261.3" y="123.6" font-family="Liberation Sans, Arial" font-size="13.5">(input SNR ≈ −4 to 0 dB)</text>
+<rect x="230" y="195" width="210" height="150" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="265.2" y="217.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Non-frontal region</text>
+<text x="294.1" y="236.7" font-family="Liberation Sans, Arial" font-size="13.5">(12 channels)</text>
+<polyline points="242,247 428,247" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="267.2" y="268.5" font-family="Liberation Sans, Arial" font-size="13.5">C3 C4 Cz T3 T4 T5 T6</text>
+<text x="285.1" y="286.1" font-family="Liberation Sans, Arial" font-size="13.5">P3 P4 Pz O1 O2</text>
+<text x="273.0" y="303.6" font-family="Liberation Sans, Arial" font-size="13.5">eye artifact ≈ −17 dB</text>
+<rect x="490" y="15" width="290" height="150" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="565.2" y="37.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">SuperFrontal GAN</text>
+<text x="562.4" y="56.7" font-family="Liberation Sans, Arial" font-size="13.5">(VMD + GAN generator)</text>
+<polyline points="502,67 768,67" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="526.8" y="88.5" font-family="Liberation Sans, Arial" font-size="13.5">Detector gate, VMD (K = 3, α = 500)</text>
+<text x="526.9" y="106.0" font-family="Liberation Sans, Arial" font-size="13.5">gated modes + EOG path + residual</text>
+<text x="523.9" y="123.6" font-family="Liberation Sans, Arial" font-size="13.5">EOG optional: real / estimated / none</text>
+<rect x="490" y="195" width="290" height="150" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="618.1" y="217.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">ASR</text>
+<text x="573.9" y="236.7" font-family="Liberation Sans, Arial" font-size="13.5">(asrpy, cutoff k = 20)</text>
+<polyline points="502,247 768,247" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="546.8" y="268.5" font-family="Liberation Sans, Arial" font-size="13.5">PCA on 0.5 s sliding windows</text>
+<text x="536.7" y="286.1" font-family="Liberation Sans, Arial" font-size="13.5">calibrated on the same recording</text>
+<text x="532.2" y="303.6" font-family="Liberation Sans, Arial" font-size="13.5">near-identity where eyes are weak</text>
+<rect x="830" y="105" width="200" height="150" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="889.1" y="127.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Clean EEG</text>
+<text x="889.1" y="146.7" font-family="Liberation Sans, Arial" font-size="13.5">(19 channels)</text>
+<polyline points="842,157 1018,157" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="873.7" y="178.5" font-family="Liberation Sans, Arial" font-size="13.5">front: SuperFrontal</text>
+<text x="877.8" y="196.1" font-family="Liberation Sans, Arial" font-size="13.5">back: ASR output</text>
+<polyline points="180,180 205,180 205,90 230,90" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="180,180 205,180 205,270 230,270" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="440,90 490,90" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="440,270 490,270" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="780,90 805,90 805,180 830,180" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="780,270 805,270 805,180" fill="none" stroke="#000" stroke-width="1.5"/>
+<polyline points="335,195 335,180 560,180 560,165" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="570.0" y="183.4" font-family="Liberation Sans, Arial" font-size="12.5" font-style="italic">12-ch context, read only</text>
+<polyline points="10,362 50,362" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="58.0" y="366.4" font-family="Liberation Sans, Arial" font-size="12.5">signal path</text>
+<polyline points="147.0,362 187.0,362" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="195.0" y="366.4" font-family="Liberation Sans, Arial" font-size="12.5">context only (not corrected)</text>
+</svg>

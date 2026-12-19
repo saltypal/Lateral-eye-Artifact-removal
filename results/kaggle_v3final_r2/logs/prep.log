@@ -1,0 +1,34 @@
+klados windows 1431 vmd seconds 142.7 {'3_500': {'cap_rate': 0.09294199860237597, 'median_iterations': 68.0}}
+OSF external data study01_p01_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p01_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study01_p02_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p02_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study01_p03_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p03_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study01_p04_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p04_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study01_p05_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p05_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study02_p02_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p02_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study02_p03_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p03_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study02_p06_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p06_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study02_p07_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p07_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study02_p08_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p08_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study02_p09_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p09_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study02_p10_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p10_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study02_p11_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p11_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study02_p12_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p12_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study02_p13_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p13_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study02_p14_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p14_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study02_p15_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p15_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study02_p16_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p16_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study02_p17_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p17_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study02_p18_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p18_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study03_p03_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p03_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study03_p19_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p19_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study03_p20_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p20_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study03_p21_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p21_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study03_p22_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p22_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study03_p23_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p23_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study03_p24_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p24_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study03_p25_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p25_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study03_p26_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p26_prep.fdt', 'same_session_companion_fallback': True}
+OSF external data study03_p27_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p27_prep.fdt', 'same_session_companion_fallback': True}
+skip study04_p08_prep FileNotFoundError("FDT absent: declared='ebs_prep.fdt'; companion='study04_p08_prep.fdt'")
+skip study04_p28_prep FileNotFoundError("FDT absent: declared='ebs_prep.fdt'; companion='study04_p28_prep.fdt'")
+osf windows 2822 sessions 30 vmd seconds 480.5 {'3_500': {'cap_rate': 0.16583982990786675, 'median_iterations': 151.0}}

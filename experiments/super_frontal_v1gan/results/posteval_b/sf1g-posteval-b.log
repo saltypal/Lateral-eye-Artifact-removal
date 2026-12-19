@@ -1,0 +1,121 @@
+[{"stream_name":"stderr","time":7.7448531,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.745012654,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.856001784,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.856058164,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.856063048,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.856065958,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.625076511,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.625116503,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.625139973,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.625145071,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":19.797825563,"data":"git 82be42544617d20a0c281a228eb97c1038b9ea83 build 20261218T220625Z\n"}
+,{"stream_name":"stdout","time":19.797866498,"data":"python 3.13.18 Linux-6.18.55+-x86_64-with-glibc2.39 cpus 4\n"}
+,{"stream_name":"stdout","time":22.055595508,"data":"torch 2.11.0+cpu cuda False gpus []\n"}
+,{"stream_name":"stdout","time":25.477370627,"data":"extracted klados 5 files\n"}
+,{"stream_name":"stdout","time":37.795378976,"data":"extracted Dataset1_OSF 101 files\n"}
+,{"stream_name":"stdout","time":440.913672414,"data":"klados windows 1431 vmd seconds 301.9 {'3_500': {'cap_rate': 0.09294199860237597, 'median_iterations': 68.0}, '3_2000': {'cap_rate': 0.03563941299790356, 'median_iterations': 86.0}}\n"}
+,{"stream_name":"stdout","time":444.952296239,"data":"OSF external data study01_p01_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p01_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":447.42749221,"data":"OSF external data study01_p02_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p02_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":449.93916976,"data":"OSF external data study01_p03_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p03_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":452.314684861,"data":"OSF external data study01_p04_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p04_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":454.76881462,"data":"OSF external data study01_p05_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p05_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":457.071669874,"data":"OSF external data study02_p02_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p02_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":459.400879407,"data":"OSF external data study02_p03_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p03_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":461.74163256,"data":"OSF external data study02_p06_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p06_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":464.034079944,"data":"OSF external data study02_p07_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p07_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":466.3087875,"data":"OSF external data study02_p08_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p08_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":468.764148017,"data":"OSF external data study02_p09_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p09_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":471.310305979,"data":"OSF external data study02_p10_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p10_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":473.927982179,"data":"OSF external data study02_p11_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p11_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":476.39996004,"data":"OSF external data study02_p12_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p12_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":478.813536819,"data":"OSF external data study02_p13_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p13_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":481.19254353,"data":"OSF external data study02_p14_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p14_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":483.789793514,"data":"OSF external data study02_p15_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p15_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":486.224195867,"data":"OSF external data study02_p16_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p16_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":488.647807733,"data":"OSF external data study02_p17_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p17_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":491.253761932,"data":"OSF external data study02_p18_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p18_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":493.631197996,"data":"OSF external data study03_p03_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p03_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":496.042910897,"data":"OSF external data study03_p19_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p19_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":498.341966623,"data":"OSF external data study03_p20_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p20_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":500.593591056,"data":"OSF external data study03_p21_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p21_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":502.829094137,"data":"OSF external data study03_p22_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p22_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":505.016189202,"data":"OSF external data study03_p23_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p23_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":507.092148387,"data":"OSF external data study03_p24_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p24_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":509.397040965,"data":"OSF external data study03_p25_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p25_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":511.691696654,"data":"OSF external data study03_p26_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p26_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":514.037172028,"data":"OSF external data study03_p27_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p27_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":515.983714362,"data":"skip study04_p08_prep FileNotFoundError(\"FDT absent: declared='ebs_prep.fdt'; companion='study04_p08_prep.fdt'\")\n"}
+,{"stream_name":"stdout","time":517.529342161,"data":"skip study04_p28_prep FileNotFoundError(\"FDT absent: declared='ebs_prep.fdt'; companion='study04_p28_prep.fdt'\")\n"}
+,{"stream_name":"stdout","time":1524.369788181,"data":"osf windows 2822 sessions 30 vmd seconds 1006.0 {'3_500': {'cap_rate': 0.16583982990786675, 'median_iterations': 151.0}, '3_2000': {'cap_rate': 0.08894401133947555, 'median_iterations': 165.0}}\n"}
+,{"stream_name":"stdout","time":1549.491141103,"data":"raw {'rest_ab_db': 0.0, 'rest_change': 0.0, 'rest_corr_H': 0.213, 'rest_corr_V': 0.44, 'rest_corr_max': 0.459, 'rest_hfd': 0.0, 'rest_raw_H': 0.213, 'rest_raw_V': 0.44, 'rest_raw_max': 0.459, 'rest_change_median_window': 0.0}\n"}
+,{"stream_name":"stdout","time":1552.062971149,"data":"vme_gmetv {'rest_ab_db': 0.0, 'rest_change': 0.0, 'rest_corr_H': 0.213, 'rest_corr_V': 0.44, 'rest_corr_max': 0.459, 'rest_hfd': 0.0, 'rest_raw_H': 0.213, 'rest_raw_V': 0.44, 'rest_raw_max': 0.459, 'rest_change_median_window': 0.0}\n"}
+,{"stream_name":"stdout","time":1554.328473458,"data":"eog_reg {'rest_ab_db': 0.134, 'rest_change': 0.504, 'rest_corr_H': 0.0, 'rest_corr_V': 0.0, 'rest_corr_max': 0.0, 'rest_hfd': 0.032, 'rest_raw_H': 0.213, 'rest_raw_V': 0.44, 'rest_raw_max': 0.459, 'rest_change_median_window': 0.474}\n"}
+,{"stream_name":"stdout","time":1627.501750051,"data":"fold 0 gan2 [real] rest |r| H 0.209 V 0.417 (raw 0.213/0.440) gated H 0.210 V 0.422\n"}
+,{"stream_name":"stdout","time":1699.357519047,"data":"fold 0 gan2 [est] rest |r| H 0.193 V 0.381 (raw 0.213/0.440) gated H 0.196 V 0.388\n"}
+,{"stream_name":"stdout","time":1772.859596048,"data":"fold 0 gan2 [none] rest |r| H 0.194 V 0.384 (raw 0.213/0.440) gated H 0.198 V 0.392\n"}
+,{"stream_name":"stdout","time":1846.713720147,"data":"fold 0 cnnlstm2 [real] rest |r| H 0.207 V 0.419 (raw 0.213/0.440) gated H 0.209 V 0.424\n"}
+,{"stream_name":"stdout","time":1920.350239677,"data":"fold 0 cnnlstm2 [est] rest |r| H 0.202 V 0.404 (raw 0.213/0.440) gated H 0.204 V 0.410\n"}
+,{"stream_name":"stdout","time":1992.247676163,"data":"fold 0 cnnlstm2 [none] rest |r| H 0.202 V 0.407 (raw 0.213/0.440) gated H 0.204 V 0.411\n"}
+,{"stream_name":"stdout","time":2066.614300143,"data":"fold 0 gan2_k3a2000 [real] rest |r| H 0.197 V 0.400 (raw 0.213/0.440) gated H 0.206 V 0.418\n"}
+,{"stream_name":"stdout","time":2139.394859299,"data":"fold 0 gan2_k3a2000 [est] rest |r| H 0.198 V 0.394 (raw 0.213/0.440) gated H 0.202 V 0.409\n"}
+,{"stream_name":"stdout","time":2212.504271668,"data":"fold 0 gan2_k3a2000 [none] rest |r| H 0.199 V 0.401 (raw 0.213/0.440) gated H 0.203 V 0.413\n"}
+,{"stream_name":"stdout","time":2285.935744271,"data":"fold 0 gan2_nopair [real] rest |r| H 0.185 V 0.362 (raw 0.213/0.440) gated H 0.202 V 0.405\n"}
+,{"stream_name":"stdout","time":2358.985464009,"data":"fold 0 gan2_nopair [est] rest |r| H 0.184 V 0.366 (raw 0.213/0.440) gated H 0.197 V 0.396\n"}
+,{"stream_name":"stdout","time":2431.050689774,"data":"fold 0 gan2_nopair [none] rest |r| H 0.185 V 0.365 (raw 0.213/0.440) gated H 0.200 V 0.401\n"}
+,{"stream_name":"stdout","time":2505.156875845,"data":"fold 1 gan2 [real] rest |r| H 0.188 V 0.383 (raw 0.213/0.440) gated H 0.189 V 0.385\n"}
+,{"stream_name":"stdout","time":2562.679959941,"data":"fold 1 gan2 [est] rest |r| H 0.178 V 0.360 (raw 0.213/0.440) gated H 0.179 V 0.362\n"}
+,{"stream_name":"stdout","time":2620.338553634,"data":"fold 1 gan2 [none] rest |r| H 0.172 V 0.348 (raw 0.213/0.440) gated H 0.173 V 0.349\n"}
+,{"stream_name":"stdout","time":2679.377983631,"data":"fold 1 cnnlstm2 [real] rest |r| H 0.193 V 0.394 (raw 0.213/0.440) gated H 0.194 V 0.396\n"}
+,{"stream_name":"stdout","time":2737.590430096,"data":"fold 1 cnnlstm2 [est] rest |r| H 0.191 V 0.390 (raw 0.213/0.440) gated H 0.193 V 0.393\n"}
+,{"stream_name":"stdout","time":2795.855453719,"data":"fold 1 cnnlstm2 [none] rest |r| H 0.192 V 0.391 (raw 0.213/0.440) gated H 0.193 V 0.393\n"}
+,{"stream_name":"stdout","time":2854.464901626,"data":"fold 1 gan2_k3a2000 [real] rest |r| H 0.207 V 0.419 (raw 0.213/0.440) gated H 0.209 V 0.428\n"}
+,{"stream_name":"stdout","time":2911.524915094,"data":"fold 1 gan2_k3a2000 [est] rest |r| H 0.194 V 0.384 (raw 0.213/0.440) gated H 0.202 V 0.406\n"}
+,{"stream_name":"stdout","time":2968.7678626,"data":"fold 1 gan2_k3a2000 [none] rest |r| H 0.192 V 0.380 (raw 0.213/0.440) gated H 0.200 V 0.401\n"}
+,{"stream_name":"stdout","time":3027.138434852,"data":"fold 1 gan2_nopair [real] rest |r| H 0.199 V 0.407 (raw 0.213/0.440) gated H 0.202 V 0.416\n"}
+,{"stream_name":"stdout","time":3084.237875968,"data":"fold 1 gan2_nopair [est] rest |r| H 0.187 V 0.375 (raw 0.213/0.440) gated H 0.196 V 0.394\n"}
+,{"stream_name":"stdout","time":3141.354919162,"data":"fold 1 gan2_nopair [none] rest |r| H 0.184 V 0.369 (raw 0.213/0.440) gated H 0.194 V 0.392\n"}
+,{"stream_name":"stdout","time":3212.552714768,"data":"fold 2 gan2 [real] rest |r| H 0.205 V 0.417 (raw 0.213/0.440) gated H 0.206 V 0.419\n"}
+,{"stream_name":"stdout","time":3268.357080584,"data":"fold 2 gan2 [est] rest |r| H 0.194 V 0.381 (raw 0.213/0.440) gated H 0.194 V 0.383\n"}
+,{"stream_name":"stdout","time":3324.19377488,"data":"fold 2 gan2 [none] rest |r| H 0.188 V 0.374 (raw 0.213/0.440) gated H 0.188 V 0.375\n"}
+,{"stream_name":"stdout","time":3381.604187922,"data":"fold 2 cnnlstm2 [real] rest |r| H 0.204 V 0.408 (raw 0.213/0.440) gated H 0.205 V 0.410\n"}
+,{"stream_name":"stdout","time":3437.734578017,"data":"fold 2 cnnlstm2 [est] rest |r| H 0.189 V 0.367 (raw 0.213/0.440) gated H 0.192 V 0.378\n"}
+,{"stream_name":"stdout","time":3493.826275805,"data":"fold 2 cnnlstm2 [none] rest |r| H 0.178 V 0.346 (raw 0.213/0.440) gated H 0.183 V 0.362\n"}
+,{"stream_name":"stdout","time":3551.3644927,"data":"fold 2 gan2_k3a2000 [real] rest |r| H 0.197 V 0.402 (raw 0.213/0.440) gated H 0.199 V 0.406\n"}
+,{"stream_name":"stdout","time":3607.890876224,"data":"fold 2 gan2_k3a2000 [est] rest |r| H 0.195 V 0.398 (raw 0.213/0.440) gated H 0.196 V 0.398\n"}
+,{"stream_name":"stdout","time":3665.505385164,"data":"fold 2 gan2_k3a2000 [none] rest |r| H 0.187 V 0.378 (raw 0.213/0.440) gated H 0.188 V 0.379\n"}
+,{"stream_name":"stdout","time":3723.508425297,"data":"fold 2 gan2_nopair [real] rest |r| H 0.207 V 0.421 (raw 0.213/0.440) gated H 0.207 V 0.421\n"}
+,{"stream_name":"stdout","time":3784.459840577,"data":"fold 2 gan2_nopair [est] rest |r| H 0.202 V 0.409 (raw 0.213/0.440) gated H 0.202 V 0.410\n"}
+,{"stream_name":"stdout","time":3849.611042794,"data":"fold 2 gan2_nopair [none] rest |r| H 0.200 V 0.406 (raw 0.213/0.440) gated H 0.200 V 0.406\n"}
+,{"stream_name":"stdout","time":3924.474853108,"data":"fold 3 gan2 [real] rest |r| H 0.193 V 0.388 (raw 0.213/0.440) gated H 0.202 V 0.408\n"}
+,{"stream_name":"stdout","time":3981.522044202,"data":"fold 3 gan2 [est] rest |r| H 0.175 V 0.344 (raw 0.213/0.440) gated H 0.197 V 0.396\n"}
+,{"stream_name":"stdout","time":4038.665969707,"data":"fold 3 gan2 [none] rest |r| H 0.175 V 0.356 (raw 0.213/0.440) gated H 0.197 V 0.400\n"}
+,{"stream_name":"stdout","time":4096.618328997,"data":"fold 3 cnnlstm2 [real] rest |r| H 0.204 V 0.417 (raw 0.213/0.440) gated H 0.210 V 0.428\n"}
+,{"stream_name":"stdout","time":4153.471430443,"data":"fold 3 cnnlstm2 [est] rest |r| H 0.193 V 0.391 (raw 0.213/0.440) gated H 0.206 V 0.417\n"}
+,{"stream_name":"stdout","time":4210.360526177,"data":"fold 3 cnnlstm2 [none] rest |r| H 0.194 V 0.393 (raw 0.213/0.440) gated H 0.206 V 0.418\n"}
+,{"stream_name":"stdout","time":4268.287215155,"data":"fold 3 gan2_k3a2000 [real] rest |r| H 0.203 V 0.411 (raw 0.213/0.440) gated H 0.208 V 0.429\n"}
+,{"stream_name":"stdout","time":4325.134829731,"data":"fold 3 gan2_k3a2000 [est] rest |r| H 0.176 V 0.349 (raw 0.213/0.440) gated H 0.198 V 0.406\n"}
+,{"stream_name":"stdout","time":4381.800347239,"data":"fold 3 gan2_k3a2000 [none] rest |r| H 0.172 V 0.342 (raw 0.213/0.440) gated H 0.198 V 0.406\n"}
+,{"stream_name":"stdout","time":4439.462433286,"data":"fold 3 gan2_nopair [real] rest |r| H 0.210 V 0.430 (raw 0.213/0.440) gated H 0.212 V 0.437\n"}
+,{"stream_name":"stdout","time":4496.163572637,"data":"fold 3 gan2_nopair [est] rest |r| H 0.196 V 0.400 (raw 0.213/0.440) gated H 0.207 V 0.428\n"}
+,{"stream_name":"stdout","time":4552.845135627,"data":"fold 3 gan2_nopair [none] rest |r| H 0.200 V 0.405 (raw 0.213/0.440) gated H 0.209 V 0.430\n"}
+,{"stream_name":"stdout","time":4623.900354482,"data":"fold 4 gan2 [real] rest |r| H 0.204 V 0.412 (raw 0.213/0.440) gated H 0.211 V 0.430\n"}
+,{"stream_name":"stdout","time":4679.775695833,"data":"fold 4 gan2 [est] rest |r| H 0.188 V 0.375 (raw 0.213/0.440) gated H 0.207 V 0.422\n"}
+,{"stream_name":"stdout","time":4735.313330494,"data":"fold 4 gan2 [none] rest |r| H 0.191 V 0.385 (raw 0.213/0.440) gated H 0.206 V 0.423\n"}
+,{"stream_name":"stdout","time":4792.064471712,"data":"fold 4 cnnlstm2 [real] rest |r| H 0.199 V 0.403 (raw 0.213/0.440) gated H 0.210 V 0.428\n"}
+,{"stream_name":"stdout","time":4848.175487537,"data":"fold 4 cnnlstm2 [est] rest |r| H 0.189 V 0.374 (raw 0.213/0.440) gated H 0.204 V 0.415\n"}
+,{"stream_name":"stdout","time":4903.873086302,"data":"fold 4 cnnlstm2 [none] rest |r| H 0.194 V 0.378 (raw 0.213/0.440) gated H 0.204 V 0.415\n"}
+,{"stream_name":"stdout","time":4960.620367472,"data":"fold 4 gan2_k3a2000 [real] rest |r| H 0.196 V 0.404 (raw 0.213/0.440) gated H 0.204 V 0.419\n"}
+,{"stream_name":"stdout","time":5016.529978568,"data":"fold 4 gan2_k3a2000 [est] rest |r| H 0.179 V 0.367 (raw 0.213/0.440) gated H 0.193 V 0.396\n"}
+,{"stream_name":"stdout","time":5072.1838182,"data":"fold 4 gan2_k3a2000 [none] rest |r| H 0.175 V 0.358 (raw 0.213/0.440) gated H 0.192 V 0.392\n"}
+,{"stream_name":"stdout","time":5129.171295457,"data":"fold 4 gan2_nopair [real] rest |r| H 0.209 V 0.425 (raw 0.213/0.440) gated H 0.210 V 0.428\n"}
+,{"stream_name":"stdout","time":5185.012785281,"data":"fold 4 gan2_nopair [est] rest |r| H 0.199 V 0.398 (raw 0.213/0.440) gated H 0.203 V 0.408\n"}
+,{"stream_name":"stdout","time":5240.88089875,"data":"fold 4 gan2_nopair [none] rest |r| H 0.198 V 0.395 (raw 0.213/0.440) gated H 0.202 V 0.409\n"}
+,{"stream_name":"stderr","time":5247.111640986,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5247.111678678,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5247.319552795,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5247.319601495,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5248.271984145,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":5248.380713757,"data":"[NbConvertApp] Writing 21168 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":5251.778252864,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5252.554069864,"data":"[NbConvertApp] Writing 311907 bytes to __results__.html\n"}
+]

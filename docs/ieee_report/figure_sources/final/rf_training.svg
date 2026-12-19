@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="470" viewBox="0 0 1040 470" font-family="Arial">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<rect x="0" y="0" width="1040" height="470" fill="#FFFFFF"/>
+<rect x="10.0" y="10" width="245" height="165" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="89.4" y="32.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Supervised</text>
+<text x="66.1" y="51.7" font-family="Liberation Sans, Arial" font-size="13.5">(Klados, clean known)</text>
+<polyline points="22.0,62 243.0,62" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="70.8" y="83.5" font-family="Liberation Sans, Arial" font-size="13.5">L1 + multi-res. STFT</text>
+<text x="66.7" y="101.0" font-family="Liberation Sans, Arial" font-size="13.5">SNR loss (−SNR / 10)</text>
+<text x="79.7" y="118.6" font-family="Liberation Sans, Arial" font-size="13.5">artifact STFT loss</text>
+<text x="84.5" y="136.2" font-family="Liberation Sans, Arial" font-size="13.5">band power δ–γ</text>
+<text x="99.1" y="153.7" font-family="Liberation Sans, Arial" font-size="13.5">Higuchi FD</text>
+<rect x="268.33" y="10" width="245" height="165" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="342.4" y="32.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Preservation</text>
+<text x="317.7" y="51.7" font-family="Liberation Sans, Arial" font-size="13.5">(leave clean EEG alone)</text>
+<polyline points="280.33,62 501.3299999999999,62" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="311.9" y="83.5" font-family="Liberation Sans, Arial" font-size="13.5">identity on clean EEG (×5)</text>
+<text x="325.9" y="101.0" font-family="Liberation Sans, Arial" font-size="13.5">OSF rest: ŝ = x (×1.5)</text>
+<text x="317.4" y="118.6" font-family="Liberation Sans, Arial" font-size="13.5">keep α, β, γ on eye trials</text>
+<text x="334.9" y="136.2" font-family="Liberation Sans, Arial" font-size="13.5">Higuchi FD on rest</text>
+<rect x="526.66" y="10" width="245" height="165" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="583.8" y="32.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Real eye removal</text>
+<text x="581.6" y="51.7" font-family="Liberation Sans, Arial" font-size="13.5">(OSF, EOG in training)</text>
+<polyline points="538.66,62 759.66,62" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="584.6" y="83.5" font-family="Liberation Sans, Arial" font-size="13.5">EOG covariance ratio</text>
+<text x="580.1" y="101.0" font-family="Liberation Sans, Arial" font-size="13.5">HEOG: horizontal trials</text>
+<text x="586.9" y="118.6" font-family="Liberation Sans, Arial" font-size="13.5">VEOG: vertical, blink</text>
+<text x="602.1" y="136.2" font-family="Liberation Sans, Arial" font-size="13.5">vertical trials ×2</text>
+<rect x="784.99" y="10" width="245" height="165" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="863.9" y="32.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Adversarial</text>
+<text x="877.5" y="51.7" font-family="Liberation Sans, Arial" font-size="13.5">(5 judges)</text>
+<polyline points="796.99,62 1017.99,62" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="837.9" y="83.5" font-family="Liberation Sans, Arial" font-size="13.5">λ = 0.05, ramp ep 2–12</text>
+<text x="846.3" y="101.0" font-family="Liberation Sans, Arial" font-size="13.5">hinge, spectral norm</text>
+<text x="843.1" y="118.6" font-family="Liberation Sans, Arial" font-size="13.5">feature matching (×1)</text>
+<text x="845.6" y="136.2" font-family="Liberation Sans, Arial" font-size="13.5">real: clean, OSF rest</text>
+<text x="10.0" y="249.9" font-family="Liberation Sans, Arial" font-size="14.0" font-weight="bold">Epoch</text>
+<polyline points="230,245 1035,245" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<polyline points="230.0,239 230.0,251" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="226.5" y="228.4" font-family="Liberation Sans, Arial" font-size="12.5">0</text>
+<polyline points="526.25,239 526.25,251" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="515.8" y="228.4" font-family="Liberation Sans, Arial" font-size="12.5">150</text>
+<polyline points="625.0,239 625.0,251" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="614.6" y="228.4" font-family="Liberation Sans, Arial" font-size="12.5">200</text>
+<polyline points="723.75,239 723.75,251" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="713.3" y="228.4" font-family="Liberation Sans, Arial" font-size="12.5">250</text>
+<polyline points="1020.0,239 1020.0,251" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="1009.6" y="228.4" font-family="Liberation Sans, Arial" font-size="12.5">400</text>
+<text x="10.0" y="293.9" font-family="Liberation Sans, Arial" font-size="14.0" font-weight="bold">Generator</text>
+<text x="10.0" y="343.9" font-family="Liberation Sans, Arial" font-size="14.0" font-weight="bold">EOGNet, Detector</text>
+<text x="10.0" y="393.9" font-family="Liberation Sans, Arial" font-size="14.0" font-weight="bold">Peak LR (cosine)</text>
+<rect x="230.0" y="270" width="296.25" height="38" rx="0" ry="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.3"/>
+<text x="278.9" y="293.4" font-family="Liberation Sans, Arial" font-size="12.5">Stage 1 (150 ep): best score ep 117</text>
+<rect x="526.25" y="270" width="98.75" height="38" rx="0" ry="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.3"/>
+<text x="553.6" y="293.4" font-family="Liberation Sans, Arial" font-size="12.5">r1 (+50)</text>
+<rect x="625.0" y="270" width="98.75" height="38" rx="0" ry="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.3"/>
+<text x="652.3" y="293.4" font-family="Liberation Sans, Arial" font-size="12.5">r2 (+50)</text>
+<rect x="723.75" y="270" width="296.25" height="38" rx="0" ry="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="817.5" y="293.4" font-family="Liberation Sans, Arial" font-size="12.5">r3b (+150, 2 GPUs)</text>
+<rect x="230.0" y="320" width="296.25" height="38" rx="0" ry="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.3"/>
+<text x="312.5" y="343.4" font-family="Liberation Sans, Arial" font-size="12.5">trained first, then frozen</text>
+<rect x="526.25" y="320" width="493.75" height="38" rx="0" ry="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.3"/>
+<text x="666.8" y="343.4" font-family="Liberation Sans, Arial" font-size="12.5">reused unchanged in every later stage</text>
+<rect x="230.0" y="370" width="296.25" height="38" rx="0" ry="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.3"/>
+<text x="340.2" y="393.4" font-family="Liberation Sans, Arial" font-size="12.5">1e−3 → 1e−5</text>
+<rect x="526.25" y="370" width="98.75" height="38" rx="0" ry="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.3"/>
+<text x="561.5" y="393.4" font-family="Liberation Sans, Arial" font-size="12.5">2e−4</text>
+<rect x="625.0" y="370" width="98.75" height="38" rx="0" ry="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.3"/>
+<text x="660.3" y="393.4" font-family="Liberation Sans, Arial" font-size="12.5">2e−4</text>
+<rect x="723.75" y="370" width="296.25" height="38" rx="0" ry="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.3"/>
+<text x="857.8" y="393.4" font-family="Liberation Sans, Arial" font-size="12.5">2e−4</text>
+<text x="10.0" y="434.4" font-family="Liberation Sans, Arial" font-size="12.5">Evaluation uses EMA weights (decay 0.998). Each stage keeps two checkpoints (best pre-registered score, best validation SNR)</text>
+<text x="10.0" y="454.4" font-family="Liberation Sans, Arial" font-size="12.5">and the next stage resumes from the best-SNR weights. Dashed: stage still running.</text>
+</svg>

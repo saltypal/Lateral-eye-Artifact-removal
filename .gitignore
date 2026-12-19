@@ -2,3 +2,16 @@ complete_dataset/
 .venv/
 .vscode/
 __pycache__/
+*.pyc
+.kaggle-work/
+.kaggle-config/
+results/
+notebooks/executed/
+data/
+*.eogbundle
+*.fdt
+*.npy
+*.npz
+*.pt
+docs/literature_sources/
+docs/research/word_qa/

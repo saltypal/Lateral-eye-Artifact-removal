@@ -1,0 +1,101 @@
+fold 0 data {"klados": {"train": 972, "val": 54, "test": 99, "test_phys": 198}, "osf": {"train": 1914, "val": 276, "test": 632}, "klados_test_recs": [8, 9, 12, 13, 36, 37, 44, 45, 50, 51, 52], "est_quality": {"osf_val": [0.4217642843723297, 0.6073352098464966], "klados_val": [0.7066534757614136, 0.9445152878761292]}} device cuda
+eognet ep 0 loss 0.988 OSF-val H/V 0.435/0.627 Klados-val H/V 0.681/0.930
+eognet ep 1 loss 0.951 OSF-val H/V 0.473/0.695 Klados-val H/V 0.782/0.936
+eognet ep 2 loss 0.805 OSF-val H/V 0.546/0.701 Klados-val H/V 0.846/0.938
+eognet ep 3 loss 0.805 OSF-val H/V 0.490/0.679 Klados-val H/V 0.866/0.948
+eognet ep 4 loss 0.754 OSF-val H/V 0.512/0.687 Klados-val H/V 0.861/0.948
+eognet ep 5 loss 0.877 OSF-val H/V 0.476/0.716 Klados-val H/V 0.850/0.939
+eognet ep 6 loss 0.637 OSF-val H/V 0.499/0.725 Klados-val H/V 0.869/0.946
+eognet ep 7 loss 0.679 OSF-val H/V 0.513/0.678 Klados-val H/V 0.862/0.948
+eognet ep 8 loss 0.846 OSF-val H/V 0.521/0.715 Klados-val H/V 0.886/0.938
+eognet ep 9 loss 0.708 OSF-val H/V 0.508/0.725 Klados-val H/V 0.860/0.948
+eognet ep 10 loss 0.653 OSF-val H/V 0.444/0.731 Klados-val H/V 0.845/0.944
+eognet ep 11 loss 0.632 OSF-val H/V 0.517/0.706 Klados-val H/V 0.847/0.949
+eognet ep 12 loss 0.617 OSF-val H/V 0.504/0.705 Klados-val H/V 0.860/0.950
+eognet ep 13 loss 0.701 OSF-val H/V 0.482/0.733 Klados-val H/V 0.838/0.947
+eognet ep 14 loss 0.594 OSF-val H/V 0.476/0.699 Klados-val H/V 0.851/0.941
+eognet ep 15 loss 0.609 OSF-val H/V 0.499/0.732 Klados-val H/V 0.866/0.935
+eognet ep 16 loss 0.667 OSF-val H/V 0.473/0.736 Klados-val H/V 0.850/0.937
+eognet ep 17 loss 0.561 OSF-val H/V 0.506/0.730 Klados-val H/V 0.836/0.932
+eognet ep 18 loss 0.642 OSF-val H/V 0.494/0.712 Klados-val H/V 0.860/0.928
+eognet ep 19 loss 0.512 OSF-val H/V 0.538/0.728 Klados-val H/V 0.831/0.927
+eognet ep 20 loss 0.500 OSF-val H/V 0.532/0.739 Klados-val H/V 0.843/0.932
+eognet ep 21 loss 0.457 OSF-val H/V 0.484/0.729 Klados-val H/V 0.839/0.923
+eognet ep 22 loss 0.527 OSF-val H/V 0.544/0.742 Klados-val H/V 0.852/0.929
+eognet ep 23 loss 0.470 OSF-val H/V 0.483/0.743 Klados-val H/V 0.847/0.924
+eognet ep 24 loss 0.529 OSF-val H/V 0.560/0.732 Klados-val H/V 0.838/0.916
+eognet ep 25 loss 0.514 OSF-val H/V 0.526/0.723 Klados-val H/V 0.844/0.928
+eognet ep 26 loss 0.478 OSF-val H/V 0.554/0.736 Klados-val H/V 0.847/0.923
+eognet ep 27 loss 0.457 OSF-val H/V 0.567/0.732 Klados-val H/V 0.838/0.922
+eognet ep 28 loss 0.441 OSF-val H/V 0.518/0.718 Klados-val H/V 0.847/0.919
+eognet ep 29 loss 0.444 OSF-val H/V 0.521/0.725 Klados-val H/V 0.837/0.916
+eognet {"osf_val": [0.5442932844161987, 0.7424471378326416], "klados_val": [0.8517669439315796, 0.9286810159683228], "osf_test": [0.7997514009475708, 0.7792673707008362], "klados_test": [0.9158403873443604, 0.9452105164527893], "params": 644002, "seconds": 301.9}
+detector ep 0 loss 0.561 val AUROC 0.973
+detector ep 1 loss 0.420 val AUROC 0.969
+detector ep 2 loss 0.382 val AUROC 0.975
+detector ep 3 loss 0.295 val AUROC 0.971
+detector ep 4 loss 0.213 val AUROC 0.968
+detector ep 5 loss 0.263 val AUROC 0.974
+detector ep 6 loss 0.217 val AUROC 0.976
+detector ep 7 loss 0.352 val AUROC 0.977
+detector ep 8 loss 0.212 val AUROC 0.959
+detector ep 9 loss 0.180 val AUROC 0.968
+detector ep 10 loss 0.182 val AUROC 0.965
+detector ep 11 loss 0.238 val AUROC 0.969
+detector {"params": 130145, "val_auroc": 0.9766581632653061, "theta": 0.25999999999999995, "seconds": 20.5, "osf_test": {"auroc": 0.9038072776280324, "fire_rate": {"rest": 0.2358490566037736, "H": 0.9621212121212122, "V": 0.5633802816901409, "B": 1.0}, "balanced_acc": 0.8023135669362085}, "klados_test": {"fire_contaminated": 0.9595959595959596, "fire_clean": 0.2222222222222222, "auroc": 0.9651056014692379}}
+gan3 ep 0 score 0.226 real_snr 13.017 real_rf 0.061 real_rest 0.579 est_snr 6.606 est_rf 0.073 est_rest 0.850 none_snr -2.770 none_rf 0.982 none_rest 0.017 lr 0.001 d_hinge 8.371 sup 0.763 snr -0.377 art 0.463 band 0.078 idt 0.185 hfd 0.047 rest 0.281 keep 0.036 eog 0.697
+gan3 ep 1 score 0.339 real_snr 12.818 real_rf 0.056 real_rest 0.532 est_snr 6.600 est_rf 0.083 est_rest 0.717 none_snr -2.761 none_rf 0.982 none_rest 0.014 lr 0.001 d_hinge 7.510 sup 0.610 snr -0.515 art 0.373 band 0.065 idt 0.199 hfd 0.023 rest 0.144 keep 0.029 eog 0.662
+gan3 ep 2 score 0.458 real_snr 11.906 real_rf 0.084 real_rest 0.439 est_snr 4.768 est_rf 0.283 est_rest 0.387 none_snr -2.739 none_rf 0.980 none_rest 0.010 lr 0.001 d_hinge 7.482 sup 0.533 snr -0.644 art 0.345 band 0.059 idt 0.183 hfd 0.020 rest 0.126 keep 0.030 eog 0.624
+gan3 ep 3 score 0.503 real_snr 11.273 real_rf 0.123 real_rest 0.339 est_snr 2.402 est_rf 0.489 est_rest 0.157 none_snr -2.657 none_rf 0.972 none_rest 0.008 lr 0.001 d_hinge 7.457 sup 0.518 snr -0.669 art 0.331 band 0.059 idt 0.172 hfd 0.020 rest 0.125 keep 0.031 eog 0.594 adv 0.002 fm 0.007
+gan3 ep 4 score 0.530 real_snr 11.216 real_rf 0.134 real_rest 0.270 est_snr 1.108 est_rf 0.582 est_rest 0.086 none_snr -2.446 none_rf 0.948 none_rest 0.011 lr 0.001 d_hinge 7.484 sup 0.479 snr -0.723 art 0.321 band 0.057 idt 0.143 hfd 0.019 rest 0.119 keep 0.033 eog 0.561 adv 0.005 fm 0.013
+gan3 ep 5 score 0.571 real_snr 11.153 real_rf 0.153 real_rest 0.199 est_snr 0.325 est_rf 0.609 est_rest 0.068 none_snr -2.028 none_rf 0.902 none_rest 0.016 lr 0.001 d_hinge 7.418 sup 0.480 snr -0.751 art 0.326 band 0.060 idt 0.105 hfd 0.019 rest 0.125 keep 0.033 eog 0.569 adv 0.007 fm 0.018
+gan3 ep 6 score 0.655 real_snr 11.743 real_rf 0.195 real_rest 0.136 est_snr 0.065 est_rf 0.600 est_rest 0.064 none_snr -1.337 none_rf 0.839 none_rest 0.024 lr 0.001 d_hinge 7.421 sup 0.468 snr -0.790 art 0.311 band 0.056 idt 0.115 hfd 0.018 rest 0.118 keep 0.036 eog 0.521 adv 0.009 fm 0.025
+gan3 ep 7 score 0.755 real_snr 12.298 real_rf 0.232 real_rest 0.097 est_snr 0.413 est_rf 0.573 est_rest 0.059 none_snr -0.527 none_rf 0.783 none_rest 0.027 lr 0.001 d_hinge 7.440 sup 0.456 snr -0.804 art 0.311 band 0.055 idt 0.073 hfd 0.016 rest 0.083 keep 0.033 eog 0.549 adv 0.011 fm 0.031
+gan3 ep 8 score 0.857 real_snr 12.521 real_rf 0.245 real_rest 0.078 est_snr 1.168 est_rf 0.549 est_rest 0.050 none_snr 0.352 none_rf 0.730 none_rest 0.027 lr 0.001 d_hinge 7.397 sup 0.455 snr -0.800 art 0.307 band 0.055 idt 0.072 hfd 0.018 rest 0.105 keep 0.035 eog 0.504 adv 0.013 fm 0.036
+gan3 ep 9 score 0.970 real_snr 12.569 real_rf 0.233 real_rest 0.069 est_snr 2.142 est_rf 0.503 est_rest 0.045 none_snr 1.254 none_rf 0.677 none_rest 0.023 lr 0.001 d_hinge 7.368 sup 0.446 snr -0.827 art 0.307 band 0.055 idt 0.067 hfd 0.017 rest 0.097 keep 0.040 eog 0.448 adv 0.015 fm 0.042
+gan3 ep 10 score 1.075 real_snr 12.670 real_rf 0.204 real_rest 0.066 est_snr 2.995 est_rf 0.442 est_rest 0.053 none_snr 2.060 none_rf 0.624 none_rest 0.019 lr 0.001 d_hinge 7.285 sup 0.423 snr -0.848 art 0.291 band 0.049 idt 0.075 hfd 0.014 rest 0.104 keep 0.036 eog 0.418 adv 0.018 fm 0.049
+gan3 ep 11 score 1.187 real_snr 12.753 real_rf 0.185 real_rest 0.056 est_snr 3.688 est_rf 0.404 est_rest 0.035 none_snr 2.769 none_rf 0.574 none_rest 0.007 lr 0.001 d_hinge 7.303 sup 0.440 snr -0.835 art 0.299 band 0.050 idt 0.074 hfd 0.014 rest 0.082 keep 0.042 eog 0.404 adv 0.021 fm 0.056
+gan3 ep 12 score 1.279 real_snr 12.764 real_rf 0.191 real_rest 0.032 est_snr 4.254 est_rf 0.374 est_rest 0.020 none_snr 3.342 none_rf 0.522 none_rest 0.003 lr 0.001 d_hinge 7.252 sup 0.429 snr -0.872 art 0.294 band 0.049 idt 0.055 hfd 0.014 rest 0.089 keep 0.040 eog 0.388 adv 0.024 fm 0.063
+gan3 ep 13 score 1.348 real_snr 12.790 real_rf 0.190 real_rest 0.018 est_snr 4.699 est_rf 0.343 est_rest 0.017 none_snr 3.795 none_rf 0.476 none_rest 0.003 lr 0.001 d_hinge 7.172 sup 0.423 snr -0.856 art 0.290 band 0.045 idt 0.051 hfd 0.014 rest 0.085 keep 0.041 eog 0.374 adv 0.024 fm 0.065
+gan3 ep 14 score 1.411 real_snr 12.787 real_rf 0.181 real_rest 0.007 est_snr 5.047 est_rf 0.305 est_rest 0.016 none_snr 4.167 none_rf 0.431 none_rest 0.002 lr 0.001 d_hinge 7.257 sup 0.417 snr -0.882 art 0.283 band 0.045 idt 0.050 hfd 0.013 rest 0.082 keep 0.038 eog 0.357 adv 0.023 fm 0.064
+gan3 ep 15 score 1.456 real_snr 12.726 real_rf 0.169 real_rest 0.005 est_snr 5.324 est_rf 0.280 est_rest 0.015 none_snr 4.486 none_rf 0.392 none_rest 0.002 lr 0.001 d_hinge 7.138 sup 0.429 snr -0.875 art 0.292 band 0.046 idt 0.040 hfd 0.013 rest 0.075 keep 0.036 eog 0.360 adv 0.025 fm 0.066
+gan3 ep 16 score 1.488 real_snr 12.716 real_rf 0.167 real_rest 0.003 est_snr 5.566 est_rf 0.270 est_rest 0.013 none_snr 4.761 none_rf 0.365 none_rest 0.002 lr 0.001 d_hinge 7.148 sup 0.409 snr -0.899 art 0.286 band 0.044 idt 0.037 hfd 0.013 rest 0.085 keep 0.036 eog 0.320 adv 0.024 fm 0.065
+gan3 ep 17 score 1.514 real_snr 12.758 real_rf 0.164 real_rest 0.003 est_snr 5.748 est_rf 0.265 est_rest 0.013 none_snr 5.022 none_rf 0.345 none_rest 0.002 lr 0.001 d_hinge 7.121 sup 0.414 snr -0.897 art 0.289 band 0.044 idt 0.031 hfd 0.013 rest 0.090 keep 0.035 eog 0.321 adv 0.023 fm 0.065
+gan3 ep 18 score 1.536 real_snr 12.806 real_rf 0.168 real_rest 0.001 est_snr 5.925 est_rf 0.263 est_rest 0.011 none_snr 5.257 none_rf 0.332 none_rest 0.001 lr 0.001 d_hinge 7.091 sup 0.416 snr -0.905 art 0.284 band 0.043 idt 0.034 hfd 0.011 rest 0.054 keep 0.034 eog 0.320 adv 0.023 fm 0.067
+gan3 ep 19 score 1.557 real_snr 12.837 real_rf 0.164 real_rest 0.001 est_snr 6.046 est_rf 0.249 est_rest 0.009 none_snr 5.401 none_rf 0.322 none_rest 0.001 lr 0.001 d_hinge 7.052 sup 0.402 snr -0.932 art 0.277 band 0.042 idt 0.029 hfd 0.011 rest 0.067 keep 0.033 eog 0.285 adv 0.023 fm 0.066
+gan3 ep 20 score 1.572 real_snr 12.838 real_rf 0.156 real_rest 0.001 est_snr 6.144 est_rf 0.242 est_rest 0.007 none_snr 5.512 none_rf 0.317 none_rest 0.001 lr 0.001 d_hinge 7.030 sup 0.411 snr -0.928 art 0.275 band 0.042 idt 0.024 hfd 0.012 rest 0.065 keep 0.032 eog 0.274 adv 0.023 fm 0.067
+gan3 ep 21 score 1.592 real_snr 12.873 real_rf 0.142 real_rest 0.001 est_snr 6.247 est_rf 0.234 est_rest 0.005 none_snr 5.611 none_rf 0.308 none_rest 0.001 lr 0.001 d_hinge 7.022 sup 0.395 snr -0.933 art 0.278 band 0.041 idt 0.024 hfd 0.011 rest 0.057 keep 0.033 eog 0.280 adv 0.022 fm 0.066
+gan3 ep 22 score 1.604 real_snr 12.860 real_rf 0.138 real_rest 0.001 est_snr 6.337 est_rf 0.228 est_rest 0.005 none_snr 5.709 none_rf 0.299 none_rest 0.001 lr 0.001 d_hinge 7.031 sup 0.390 snr -0.949 art 0.271 band 0.040 idt 0.024 hfd 0.010 rest 0.060 keep 0.033 eog 0.266 adv 0.023 fm 0.066
+gan3 ep 23 score 1.611 real_snr 12.832 real_rf 0.137 real_rest 0.001 est_snr 6.417 est_rf 0.229 est_rest 0.007 none_snr 5.808 none_rf 0.289 none_rest 0.001 lr 0.001 d_hinge 6.966 sup 0.391 snr -0.964 art 0.276 band 0.039 idt 0.019 hfd 0.011 rest 0.070 keep 0.030 eog 0.257 adv 0.024 fm 0.068
+gan3 ep 24 score 1.620 real_snr 12.817 real_rf 0.141 real_rest 0.001 est_snr 6.478 est_rf 0.225 est_rest 0.004 none_snr 5.910 none_rf 0.282 none_rest 0.002 lr 0.001 d_hinge 6.980 sup 0.385 snr -0.974 art 0.274 band 0.038 idt 0.021 hfd 0.010 rest 0.069 keep 0.030 eog 0.242 adv 0.022 fm 0.067
+gan3 ep 25 score 1.630 real_snr 12.835 real_rf 0.137 real_rest 0.001 est_snr 6.552 est_rf 0.223 est_rest 0.004 none_snr 6.004 none_rf 0.275 none_rest 0.002 lr 0.000 d_hinge 6.984 sup 0.389 snr -0.969 art 0.271 band 0.039 idt 0.016 hfd 0.010 rest 0.054 keep 0.029 eog 0.246 adv 0.022 fm 0.067
+gan3 ep 26 score 1.642 real_snr 12.918 real_rf 0.136 real_rest 0.002 est_snr 6.618 est_rf 0.219 est_rest 0.004 none_snr 6.077 none_rf 0.266 none_rest 0.002 lr 0.000 d_hinge 6.953 sup 0.386 snr -0.992 art 0.274 band 0.039 idt 0.016 hfd 0.009 rest 0.042 keep 0.030 eog 0.217 adv 0.022 fm 0.068
+gan3 ep 27 score 1.652 real_snr 12.921 real_rf 0.131 real_rest 0.004 est_snr 6.686 est_rf 0.218 est_rest 0.005 none_snr 6.174 none_rf 0.255 none_rest 0.001 lr 0.000 d_hinge 6.973 sup 0.391 snr -0.985 art 0.274 band 0.038 idt 0.016 hfd 0.010 rest 0.049 keep 0.029 eog 0.230 adv 0.022 fm 0.069
+gan3 ep 28 score 1.660 real_snr 12.924 real_rf 0.128 real_rest 0.004 est_snr 6.734 est_rf 0.212 est_rest 0.005 none_snr 6.246 none_rf 0.247 none_rest 0.001 lr 0.000 d_hinge 6.944 sup 0.382 snr -1.000 art 0.272 band 0.037 idt 0.014 hfd 0.010 rest 0.056 keep 0.030 eog 0.195 adv 0.022 fm 0.068
+gan3 ep 29 score 1.668 real_snr 12.940 real_rf 0.128 real_rest 0.005 est_snr 6.786 est_rf 0.209 est_rest 0.005 none_snr 6.278 none_rf 0.238 none_rest 0.002 lr 0.000 d_hinge 6.939 sup 0.381 snr -1.004 art 0.267 band 0.037 idt 0.013 hfd 0.010 rest 0.055 keep 0.029 eog 0.198 adv 0.022 fm 0.069
+gan3 ep 30 score 1.670 real_snr 12.962 real_rf 0.127 real_rest 0.005 est_snr 6.829 est_rf 0.212 est_rest 0.005 none_snr 6.301 none_rf 0.235 none_rest 0.003 lr 0.000 d_hinge 6.954 sup 0.374 snr -1.019 art 0.267 band 0.037 idt 0.011 hfd 0.009 rest 0.043 keep 0.028 eog 0.192 adv 0.021 fm 0.068
+gan3 ep 31 score 1.674 real_snr 12.978 real_rf 0.129 real_rest 0.005 est_snr 6.886 est_rf 0.209 est_rest 0.005 none_snr 6.347 none_rf 0.232 none_rest 0.005 lr 0.000 d_hinge 6.959 sup 0.368 snr -1.045 art 0.259 band 0.036 idt 0.012 hfd 0.009 rest 0.046 keep 0.027 eog 0.181 adv 0.021 fm 0.069
+gan3 ep 32 score 1.678 real_snr 12.968 real_rf 0.130 real_rest 0.006 est_snr 6.946 est_rf 0.207 est_rest 0.004 none_snr 6.412 none_rf 0.228 none_rest 0.007 lr 0.000 d_hinge 6.932 sup 0.365 snr -1.034 art 0.258 band 0.035 idt 0.011 hfd 0.008 rest 0.044 keep 0.027 eog 0.193 adv 0.021 fm 0.069
+gan3 ep 33 score 1.679 real_snr 12.964 real_rf 0.130 real_rest 0.007 est_snr 6.982 est_rf 0.197 est_rest 0.010 none_snr 6.451 none_rf 0.223 none_rest 0.010 lr 0.000 d_hinge 6.938 sup 0.371 snr -1.038 art 0.259 band 0.037 idt 0.010 hfd 0.009 rest 0.038 keep 0.028 eog 0.175 adv 0.021 fm 0.069
+gan3 ep 34 score 1.681 real_snr 12.969 real_rf 0.131 real_rest 0.008 est_snr 7.025 est_rf 0.194 est_rest 0.013 none_snr 6.500 none_rf 0.217 none_rest 0.011 lr 0.000 d_hinge 6.923 sup 0.369 snr -1.044 art 0.259 band 0.035 idt 0.008 hfd 0.008 rest 0.025 keep 0.027 eog 0.189 adv 0.021 fm 0.068
+gan3 ep 35 score 1.685 real_snr 12.992 real_rf 0.129 real_rest 0.009 est_snr 7.077 est_rf 0.190 est_rest 0.015 none_snr 6.548 none_rf 0.217 none_rest 0.012 lr 0.000 d_hinge 6.923 sup 0.363 snr -1.053 art 0.258 band 0.034 idt 0.009 hfd 0.008 rest 0.026 keep 0.026 eog 0.173 adv 0.021 fm 0.068
+gan3 ep 36 score 1.687 real_snr 12.998 real_rf 0.128 real_rest 0.011 est_snr 7.111 est_rf 0.186 est_rest 0.017 none_snr 6.581 none_rf 0.214 none_rest 0.013 lr 0.000 d_hinge 6.909 sup 0.363 snr -1.051 art 0.255 band 0.035 idt 0.007 hfd 0.008 rest 0.033 keep 0.027 eog 0.155 adv 0.021 fm 0.069
+gan3 ep 37 score 1.691 real_snr 13.019 real_rf 0.125 real_rest 0.011 est_snr 7.149 est_rf 0.181 est_rest 0.018 none_snr 6.599 none_rf 0.211 none_rest 0.014 lr 0.000 d_hinge 6.894 sup 0.367 snr -1.072 art 0.258 band 0.036 idt 0.007 hfd 0.008 rest 0.026 keep 0.027 eog 0.159 adv 0.021 fm 0.070
+gan3 ep 38 score 1.696 real_snr 13.011 real_rf 0.127 real_rest 0.011 est_snr 7.186 est_rf 0.176 est_rest 0.018 none_snr 6.631 none_rf 0.207 none_rest 0.014 lr 0.000 d_hinge 6.888 sup 0.361 snr -1.076 art 0.259 band 0.035 idt 0.007 hfd 0.008 rest 0.020 keep 0.026 eog 0.150 adv 0.020 fm 0.069
+gan3 ep 39 score 1.697 real_snr 12.990 real_rf 0.127 real_rest 0.012 est_snr 7.198 est_rf 0.175 est_rest 0.019 none_snr 6.662 none_rf 0.205 none_rest 0.012 lr 0.000 d_hinge 6.899 sup 0.363 snr -1.069 art 0.261 band 0.035 idt 0.006 hfd 0.008 rest 0.026 keep 0.026 eog 0.148 adv 0.021 fm 0.070
+gan3 ep 40 score 1.698 real_snr 12.992 real_rf 0.128 real_rest 0.012 est_snr 7.207 est_rf 0.175 est_rest 0.019 none_snr 6.684 none_rf 0.203 none_rest 0.013 lr 0.000 d_hinge 6.910 sup 0.355 snr -1.092 art 0.254 band 0.034 idt 0.006 hfd 0.007 rest 0.015 keep 0.026 eog 0.135 adv 0.019 fm 0.069
+gan3 ep 41 score 1.699 real_snr 12.973 real_rf 0.128 real_rest 0.012 est_snr 7.233 est_rf 0.178 est_rest 0.019 none_snr 6.704 none_rf 0.202 none_rest 0.013 lr 0.000 d_hinge 6.912 sup 0.354 snr -1.096 art 0.252 band 0.034 idt 0.005 hfd 0.007 rest 0.022 keep 0.026 eog 0.136 adv 0.020 fm 0.070
+gan3 ep 42 score 1.700 real_snr 12.965 real_rf 0.127 real_rest 0.013 est_snr 7.255 est_rf 0.176 est_rest 0.019 none_snr 6.715 none_rf 0.200 none_rest 0.013 lr 0.000 d_hinge 6.911 sup 0.349 snr -1.100 art 0.250 band 0.033 idt 0.005 hfd 0.007 rest 0.017 keep 0.027 eog 0.126 adv 0.020 fm 0.068
+gan3 ep 43 score 1.702 real_snr 12.958 real_rf 0.125 real_rest 0.013 est_snr 7.271 est_rf 0.174 est_rest 0.020 none_snr 6.725 none_rf 0.198 none_rest 0.013 lr 0.000 d_hinge 6.884 sup 0.356 snr -1.094 art 0.258 band 0.034 idt 0.005 hfd 0.007 rest 0.015 keep 0.026 eog 0.126 adv 0.020 fm 0.069
+gan3 ep 44 score 1.704 real_snr 12.962 real_rf 0.125 real_rest 0.013 est_snr 7.288 est_rf 0.173 est_rest 0.020 none_snr 6.742 none_rf 0.197 none_rest 0.014 lr 0.000 d_hinge 6.871 sup 0.355 snr -1.103 art 0.252 band 0.033 idt 0.005 hfd 0.007 rest 0.013 keep 0.025 eog 0.141 adv 0.021 fm 0.070
+gan3 ep 45 score 1.706 real_snr 12.970 real_rf 0.124 real_rest 0.012 est_snr 7.311 est_rf 0.171 est_rest 0.021 none_snr 6.757 none_rf 0.194 none_rest 0.015 lr 0.000 d_hinge 6.904 sup 0.347 snr -1.109 art 0.254 band 0.033 idt 0.005 hfd 0.007 rest 0.016 keep 0.026 eog 0.152 adv 0.019 fm 0.069
+gan3 ep 46 score 1.708 real_snr 12.976 real_rf 0.123 real_rest 0.013 est_snr 7.323 est_rf 0.169 est_rest 0.021 none_snr 6.763 none_rf 0.192 none_rest 0.016 lr 0.000 d_hinge 6.892 sup 0.357 snr -1.102 art 0.256 band 0.034 idt 0.004 hfd 0.008 rest 0.019 keep 0.026 eog 0.129 adv 0.020 fm 0.070
+gan3 ep 47 score 1.709 real_snr 12.962 real_rf 0.123 real_rest 0.012 est_snr 7.331 est_rf 0.168 est_rest 0.021 none_snr 6.774 none_rf 0.190 none_rest 0.016 lr 0.000 d_hinge 6.882 sup 0.354 snr -1.104 art 0.252 band 0.034 idt 0.005 hfd 0.007 rest 0.011 keep 0.025 eog 0.132 adv 0.020 fm 0.070
+gan3 ep 48 score 1.708 real_snr 12.951 real_rf 0.123 real_rest 0.013 est_snr 7.331 est_rf 0.166 est_rest 0.022 none_snr 6.776 none_rf 0.188 none_rest 0.017 lr 0.000 d_hinge 6.837 sup 0.351 snr -1.095 art 0.256 band 0.034 idt 0.005 hfd 0.007 rest 0.009 keep 0.027 eog 0.120 adv 0.021 fm 0.070
+gan3 ep 49 score 1.709 real_snr 12.951 real_rf 0.124 real_rest 0.013 est_snr 7.337 est_rf 0.164 est_rest 0.022 none_snr 6.784 none_rf 0.188 none_rest 0.018 lr 0.000 d_hinge 6.846 sup 0.352 snr -1.097 art 0.257 band 0.034 idt 0.004 hfd 0.007 rest 0.016 keep 0.026 eog 0.131 adv 0.020 fm 0.070
+TEST gan3 modes [real] klados 12.48 dB (gated 12.19, phys 12.55) | OSF H/V/B 0.057/0.114/0.059 rest 0.066 rest|r| 0.418 (raw 0.459) | clean-input 0.007
+TEST gan3 modes [est] klados 7.31 dB (gated 7.24, phys 7.70) | OSF H/V/B 0.062/0.183/0.092 rest 0.124 rest|r| 0.407 (raw 0.459) | clean-input 0.022
+TEST gan3 modes [none] klados 6.72 dB (gated 6.66, phys 6.79) | OSF H/V/B 0.052/0.187/0.233 rest 0.123 rest|r| 0.389 (raw 0.459) | clean-input 0.009
+TEST gan3 modes_snrbest [real] klados 12.48 dB (gated 12.19, phys 12.55) | OSF H/V/B 0.057/0.114/0.059 rest 0.066 rest|r| 0.418 (raw 0.459) | clean-input 0.007
+TEST gan3 modes_snrbest [est] klados 7.31 dB (gated 7.24, phys 7.70) | OSF H/V/B 0.062/0.183/0.092 rest 0.124 rest|r| 0.407 (raw 0.459) | clean-input 0.022
+TEST gan3 modes_snrbest [none] klados 6.72 dB (gated 6.66, phys 6.79) | OSF H/V/B 0.052/0.187/0.233 rest 0.123 rest|r| 0.389 (raw 0.459) | clean-input 0.009

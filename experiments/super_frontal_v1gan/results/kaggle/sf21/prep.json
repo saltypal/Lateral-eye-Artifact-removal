@@ -1,0 +1,557 @@
+{
+ "configs": [
+  "3_500",
+  "3_2000"
+ ],
+ "klados_windows": 1431,
+ "osf_windows": 2822,
+ "klados_folds": [
+  {
+   "fold": 0,
+   "train": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11,
+    14,
+    15,
+    16,
+    17,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    38,
+    39,
+    40,
+    41,
+    46,
+    47
+   ],
+   "val": [
+    18,
+    19,
+    42,
+    43,
+    48,
+    49
+   ],
+   "test": [
+    8,
+    9,
+    12,
+    13,
+    36,
+    37,
+    44,
+    45,
+    50,
+    51,
+    52
+   ]
+  },
+  {
+   "fold": 1,
+   "train": [
+    0,
+    1,
+    2,
+    3,
+    8,
+    9,
+    10,
+    11,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    34,
+    35,
+    36,
+    37,
+    42,
+    43,
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "val": [
+    12,
+    13,
+    32,
+    33,
+    44,
+    45
+   ],
+   "test": [
+    4,
+    5,
+    6,
+    7,
+    20,
+    21,
+    38,
+    39,
+    40,
+    41,
+    46,
+    47
+   ]
+  },
+  {
+   "fold": 2,
+   "train": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    12,
+    13,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "val": [
+    14,
+    15,
+    26,
+    27,
+    32,
+    33
+   ],
+   "test": [
+    10,
+    11,
+    22,
+    23,
+    24,
+    25,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "fold": 3,
+   "train": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    28,
+    29,
+    30,
+    31,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    44,
+    45,
+    46,
+    47,
+    50,
+    51,
+    52
+   ],
+   "val": [
+    8,
+    9,
+    22,
+    23,
+    24,
+    25
+   ],
+   "test": [
+    26,
+    27,
+    32,
+    33,
+    34,
+    35,
+    42,
+    43,
+    48,
+    49
+   ]
+  },
+  {
+   "fold": 4,
+   "train": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    12,
+    13,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "val": [
+    10,
+    11,
+    20,
+    21,
+    42,
+    43
+   ],
+   "test": [
+    0,
+    1,
+    2,
+    3,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ]
+  }
+ ],
+ "vmd_klados": {
+  "3_500": {
+   "cap_rate": 0.09294199860237597,
+   "median_iterations": 68.0
+  },
+  "3_2000": {
+   "cap_rate": 0.03563941299790356,
+   "median_iterations": 86.0
+  }
+ },
+ "vmd_osf": {
+  "3_500": {
+   "cap_rate": 0.16583982990786675,
+   "median_iterations": 151.0
+  },
+  "3_2000": {
+   "cap_rate": 0.08894401133947555,
+   "median_iterations": 165.0
+  }
+ },
+ "seconds": {
+  "klados": 293.6,
+  "osf": 961.6
+ },
+ "sessions": [
+  {
+   "session": "study01_p01_prep",
+   "participant": "p01",
+   "split": "test",
+   "trials": 52,
+   "present": 5
+  },
+  {
+   "session": "study01_p02_prep",
+   "participant": "p02",
+   "split": "train",
+   "trials": 51,
+   "present": 5
+  },
+  {
+   "session": "study01_p03_prep",
+   "participant": "p03",
+   "split": "train",
+   "trials": 51,
+   "present": 5
+  },
+  {
+   "session": "study01_p04_prep",
+   "participant": "p04",
+   "split": "test",
+   "trials": 47,
+   "present": 5
+  },
+  {
+   "session": "study01_p05_prep",
+   "participant": "p05",
+   "split": "train",
+   "trials": 52,
+   "present": 5
+  },
+  {
+   "session": "study02_p02_prep",
+   "participant": "p02",
+   "split": "train",
+   "trials": 45,
+   "present": 5
+  },
+  {
+   "session": "study02_p03_prep",
+   "participant": "p03",
+   "split": "train",
+   "trials": 49,
+   "present": 5
+  },
+  {
+   "session": "study02_p06_prep",
+   "participant": "p06",
+   "split": "train",
+   "trials": 46,
+   "present": 5
+  },
+  {
+   "session": "study02_p07_prep",
+   "participant": "p07",
+   "split": "train",
+   "trials": 48,
+   "present": 5
+  },
+  {
+   "session": "study02_p08_prep",
+   "participant": "p08",
+   "split": "train",
+   "trials": 45,
+   "present": 5
+  },
+  {
+   "session": "study02_p09_prep",
+   "participant": "p09",
+   "split": "train",
+   "trials": 51,
+   "present": 5
+  },
+  {
+   "session": "study02_p10_prep",
+   "participant": "p10",
+   "split": "val",
+   "trials": 49,
+   "present": 5
+  },
+  {
+   "session": "study02_p11_prep",
+   "participant": "p11",
+   "split": "train",
+   "trials": 50,
+   "present": 5
+  },
+  {
+   "session": "study02_p12_prep",
+   "participant": "p12",
+   "split": "test",
+   "trials": 49,
+   "present": 5
+  },
+  {
+   "session": "study02_p13_prep",
+   "participant": "p13",
+   "split": "train",
+   "trials": 48,
+   "present": 5
+  },
+  {
+   "session": "study02_p14_prep",
+   "participant": "p14",
+   "split": "train",
+   "trials": 49,
+   "present": 5
+  },
+  {
+   "session": "study02_p15_prep",
+   "participant": "p15",
+   "split": "train",
+   "trials": 50,
+   "present": 5
+  },
+  {
+   "session": "study02_p16_prep",
+   "participant": "p16",
+   "split": "train",
+   "trials": 50,
+   "present": 5
+  },
+  {
+   "session": "study02_p17_prep",
+   "participant": "p17",
+   "split": "train",
+   "trials": 52,
+   "present": 5
+  },
+  {
+   "session": "study02_p18_prep",
+   "participant": "p18",
+   "split": "test",
+   "trials": 50,
+   "present": 5
+  },
+  {
+   "session": "study03_p03_prep",
+   "participant": "p03",
+   "split": "train",
+   "trials": 46,
+   "present": 5
+  },
+  {
+   "session": "study03_p19_prep",
+   "participant": "p19",
+   "split": "val",
+   "trials": 47,
+   "present": 5
+  },
+  {
+   "session": "study03_p20_prep",
+   "participant": "p20",
+   "split": "train",
+   "trials": 46,
+   "present": 5
+  },
+  {
+   "session": "study03_p21_prep",
+   "participant": "p21",
+   "split": "test",
+   "trials": 43,
+   "present": 5
+  },
+  {
+   "session": "study03_p22_prep",
+   "participant": "p22",
+   "split": "train",
+   "trials": 40,
+   "present": 5
+  },
+  {
+   "session": "study03_p23_prep",
+   "participant": "p23",
+   "split": "test",
+   "trials": 34,
+   "present": 5
+  },
+  {
+   "session": "study03_p24_prep",
+   "participant": "p24",
+   "split": "test",
+   "trials": 41,
+   "present": 5
+  },
+  {
+   "session": "study03_p25_prep",
+   "participant": "p25",
+   "split": "train",
+   "trials": 40,
+   "present": 5
+  },
+  {
+   "session": "study03_p26_prep",
+   "participant": "p26",
+   "split": "val",
+   "trials": 42,
+   "present": 5
+  },
+  {
+   "session": "study03_p27_prep",
+   "participant": "p27",
+   "split": "train",
+   "trials": 48,
+   "present": 5
+  }
+ ],
+ "smoke": false
+}
