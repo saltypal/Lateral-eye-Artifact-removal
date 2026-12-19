@@ -144,7 +144,7 @@ def train_cell(arms, folds=(0, 1, 2, 3, 4), script="train_v2.py"):
     return "\n".join(lines)
 
 
-def v3_cell(jobs, budget=640, epochs=150):
+def v3_cell(jobs, budget=640, epochs=150, extra=()):
     """Run one training process per GPU in parallel. jobs: list of (arms, folds) strings, one per GPU."""
     return (
         'import torch\n'
@@ -156,12 +156,12 @@ def v3_cell(jobs, budget=640, epochs=150):
         '    env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(g % n_gpu), OMP_NUM_THREADS="2")\n'
         '    log = open(f"/kaggle/working/logs/train_gpu{g}.log", "w")\n'
         '    cmd = [sys.executable, "-u", "-W", "ignore", "train_v3.py", "--prep", "/kaggle/tmp/prep", "--out", "/kaggle/working/runs",\n'
-        f'           "--folds", folds, "--arms", arms, "--budget_min", "{budget}", "--epochs", "{epochs}", "--min_epochs", "{min(60, epochs)}"]\n'
+        f'           "--folds", folds, "--arms", arms, "--budget_min", "{budget}", "--epochs", "{epochs}", "--min_epochs", "{min(60, epochs)}"] + {list(extra)!r}\n'
         '    procs.append(subprocess.Popen(cmd, cwd=CODE, stdout=log, stderr=subprocess.STDOUT))\n'
         'for p in procs:\n'
         '    print("exit", p.wait())\n'
         'import glob\n'
-        'for f in sorted(glob.glob("/kaggle/working/runs/fold*/train.log")):\n'
+        'for f in sorted(glob.glob("/kaggle/working/runs/*/train.log")):\n'
         '    print(f); print("".join(l for l in open(f) if l.startswith(("TEST", "FOLD FAILED", "eognet {"))))\n')
 
 
@@ -188,6 +188,8 @@ def stages():
                        cells=[prep_cell("3_500"), v3_cell([("gan3", "0"), ("gan3", "1")])]),
         "v3b": dict(user=USERS["b"], slug="sf3-train-b", title="SF3 Train B", gpu=True, datasets=[DATASET], kernels=[],
                     cells=[prep_cell("3_500"), v3_cell([("gan3", "2"), ("gan3", "3")])]),
+        "v3final": dict(user=USERS["a"], slug="sf3-final", title="SF3 Final", gpu=True, datasets=[DATASET], kernels=[],
+                        cells=[prep_cell("3_500"), v3_cell([("gan3", "-1")], extra=("--patience", "999"))]),
         "v3a": dict(user=USERS["a"], slug="sf3-train-a", title="SF3 Train A", gpu=True, datasets=[DATASET], kernels=[],
                     cells=[prep_cell("3_500"), v3_cell([("gan3", "4"), ("gan3_noeogpath", "0")])]),
         "pe_b": dict(user=USERS["b"], slug="sf1g-posteval-b", title="SF1G Posteval B", gpu=False, datasets=[DATASET],

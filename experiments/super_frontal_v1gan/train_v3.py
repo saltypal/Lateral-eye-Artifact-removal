@@ -229,8 +229,8 @@ def main():
         a.epochs, a.min_epochs, a.steps, a.det_epochs, a.eog_epochs, a.eog_steps = 2, 1, 3, 1, 2, 3
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     for fold in map(int, a.folds.split(",")):
-        torch.manual_seed(a.seed + fold); rng = np.random.default_rng(a.seed + fold)
-        out = Path(a.out) / f"fold{fold}"; out.mkdir(parents=True, exist_ok=True)
+        sd = a.seed + (fold if fold >= 0 else 100); torch.manual_seed(sd); rng = np.random.default_rng(sd)
+        out = Path(a.out) / (f"fold{fold}" if fold >= 0 else "final"); out.mkdir(parents=True, exist_ok=True)
         logf = open(out / "train.log", "a")
 
         def log(msg):

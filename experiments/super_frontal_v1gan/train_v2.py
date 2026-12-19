@@ -129,8 +129,14 @@ class EOGEstimator:
 class Data:
     def __init__(self, prep, fold, dev, cfgs):
         meta = json.loads((Path(prep) / "prep.json").read_text())
-        f = meta["klados_folds"][fold]
         kl = np.load(Path(prep) / "klados.npz"); of = np.load(Path(prep) / "osf.npz")
+        if fold < 0:
+            # final model: train on all Klados recordings. Klados val/test reuse fold 0's lists, so they are
+            # in-sample (checkpoint picking only). OSF val/test participants stay held out as usual.
+            f0 = meta["klados_folds"][0]
+            f = dict(train=sorted({int(r) for r in np.unique(kl["rec"])}), val=f0["val"], test=f0["test"])
+        else:
+            f = meta["klados_folds"][fold]
         self.dev = dev
         rec, phys = kl["rec"], kl["phys"].astype(bool)
         self.k = {}
