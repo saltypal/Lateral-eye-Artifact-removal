@@ -126,6 +126,9 @@ def train_arm(name, data, args, rng, log):
         G.load_state_dict(torch.load(Path(args.resume) / f"{name}_snrbest.pt", map_location=dev))
         log(f"{name} resumed from {args.resume}")
     E = copy.deepcopy(G).eval()
+    Gp = G  # forward wrapper: splits each batch over all visible GPUs when --multi_gpu
+    if args.multi_gpu and torch.cuda.device_count() > 1:
+        Gp = torch.nn.DataParallel(G); log(f"{name} DataParallel on {torch.cuda.device_count()} GPUs")
     for p in E.parameters():
         p.requires_grad_(False)
     optG = torch.optim.Adam(G.parameters(), args.lr, betas=(0.5, 0.9))
@@ -138,6 +141,15 @@ def train_arm(name, data, args, rng, log):
     rest_i, eye_i = np.where(ocond == 1)[0], np.where(ocond > 1)[0]
     best = dict(score=(-1e9, None, -1), snr=(-1e9, None, -1))
     bad, hist, t0 = 0, [], time.time()
+    def fwd(*a, **k):
+        nonlocal Gp
+        try:
+            return Gp(*a, **k)
+        except Exception as ex:  # any multi-GPU problem: fall back to one GPU, keep training
+            if Gp is G:
+                raise
+            log(f"DataParallel failed ({type(ex).__name__}: {ex}); single GPU from now on"); Gp = G
+            return G(*a, **k)
     for ep in range(args.epochs):
         G.train()
         ramp = float(np.clip((ep - 2) / 10, 0, 1))
@@ -146,10 +158,10 @@ def train_arm(name, data, args, rng, log):
             kb = augment(batch(K, args.bk, rng, cfg), rng, True)
             ob_e = augment(batch(O, args.be, rng, cfg, eye_i), rng, False)
             ob_r = augment(batch(O, args.br, rng, cfg, rest_i), rng, False)
-            yk, _ = G(kb["x"], kb["vmd"], kb["mask"], *refs(K, kb, spec, rng), xb=kb["xb"], mb=kb["mask_b"])
-            ye, _ = G(ob_e["x"], ob_e["vmd"], ob_e["mask"], *refs(O, ob_e, spec, rng), xb=ob_e["xb"], mb=ob_e["mask_b"])
-            yr, _ = G(ob_r["x"], ob_r["vmd"], ob_r["mask"], *refs(O, ob_r, spec, rng), xb=ob_r["xb"], mb=ob_r["mask_b"])
-            ys, _ = G(kb["s"], kb["svmd"], kb["mask"], *refs(K, kb, spec, rng, clean=True), xb=kb["sb"], mb=kb["mask_b"])
+            yk, _ = fwd(kb["x"], kb["vmd"], kb["mask"], *refs(K, kb, spec, rng), xb=kb["xb"], mb=kb["mask_b"])
+            ye, _ = fwd(ob_e["x"], ob_e["vmd"], ob_e["mask"], *refs(O, ob_e, spec, rng), xb=ob_e["xb"], mb=ob_e["mask_b"])
+            yr, _ = fwd(ob_r["x"], ob_r["vmd"], ob_r["mask"], *refs(O, ob_r, spec, rng), xb=ob_r["xb"], mb=ob_r["mask_b"])
+            ys, _ = fwd(kb["s"], kb["svmd"], kb["mask"], *refs(K, kb, spec, rng, clean=True), xb=kb["sb"], mb=kb["mask_b"])
             mk = kb["mask"]
             L = dict(sup=W["sup"] * (l1(yk, kb["s"], mk) + stft_loss(yk, kb["s"], mk)),
                      snr=W["snr"] * snr_loss(yk, kb["s"], mk),
@@ -229,6 +241,7 @@ def main():
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--resume", default="", help="run dir with gan3_snrbest.pt, eognet.pt, detector.pt to continue from")
     ap.add_argument("--lr", type=float, default=1e-3, help="peak generator learning rate (cosine)")
+    ap.add_argument("--multi_gpu", action="store_true", help="split generator batches over all GPUs")
     ap.add_argument("--snr_mode", default="mean", help="SNR checkpoint picks on: mean | real | est | none")
     a = ap.parse_args()
     arms = a.arms.split(",")
