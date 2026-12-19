@@ -6,7 +6,7 @@ them **only** the way described here. Any number produced another way cannot go 
 ## 1. What we are comparing against
 Super Frontal (SF-GAN v3) removes eye artifacts (blinks, horizontal and vertical eye movements) from the
 **7 frontal channels** (Fp1, Fp2, F3, F4, F7, F8, Fz). The 12 other channels are not corrected (eye artifact
-there is ~-17 dB, as your ASR Part 2 showed). EOG is optional for SF-GAN; the paper's main claim is **without EOG**.
+there is ~-17 dB). EOG is optional for SF-GAN; the paper's main claim is **without EOG**.
 
 Our current reference numbers (your methods go in the same tables):
 
@@ -148,8 +148,9 @@ For every Klados fold `f` (test recordings of `klados_folds[f]["test"]`) and for
    k-sweep on test as a figure (not for picking).
 3. **Frontal result:** score the frontal 7 with `klados()` and `osf()` exactly as in section 4.
 4. **Non-frontal result:** score the 12 back channels with `klados(out_b, sb, xb, mask_b, rec)` on Klados, and per region:
-   central (C3, C4, Cz), temporal (T3, T4, T5, T6), parietal (P3, P4, Pz), occipital (O1, O2). Regions are from `BACK`
-   order in `common_v1g.py`; write the indices you used.
+   central (C3, C4, Cz), temporal (T3, T4, T5, T6), parietal (P3, P4, Pz), occipital (O1, O2). Row indices inside the
+   12 back channels (`BACK` order: C3 C4 P3 P4 O1 O2 T3 T4 T5 T6 CZ PZ): central [0, 1, 10], parietal [2, 3, 11],
+   occipital [4, 5], temporal [6, 7, 8, 9].
 5. **Clean-input test:** run ASR on the clean recording (`s` + `sb`); report how much it changes clean EEG, frontal and
    back separately.
 6. **OSF rest trials:** report rest change and 8–30 Hz change on the back channels too (pass `xb`/`mask_b` to `osf()`).
