@@ -144,6 +144,17 @@ def train_cell(arms, folds=(0, 1, 2, 3, 4), script="train_v2.py"):
     return "\n".join(lines)
 
 
+def wholehead_cell(src="final"):
+    """SF-GAN (attached final run) on the front + basic asrpy ASR on the 12 non-frontal channels, scored on all 19."""
+    return (
+        'import glob\n'
+        f'src = sorted(glob.glob("/kaggle/input/**/{src}/gan3_snrbest.pt", recursive=True))[0].rsplit("/", 1)[0]; print("model", src)\n'
+        'subprocess.run([sys.executable, "-m", "pip", "install", "-q", "asrpy", "mne"], check=True)\n'
+        'run([sys.executable, "-u", "-W", "ignore", "wholehead_v3.py", "--prep", "/kaggle/tmp/prep", "--klados", str(klados),\n'
+        '     "--run", src, "--out", "/kaggle/working/wholehead.json"], "wholehead.log")\n'
+        'print(open("/kaggle/working/logs/wholehead.log").read()[-3000:])\n')
+
+
 def v3_cell(jobs, budget=640, epochs=150, extra=()):
     """Run one training process per GPU in parallel. jobs: list of (arms, folds) strings, one per GPU."""
     return (
@@ -217,6 +228,8 @@ def stages():
                      kernels=[f'{USERS["a"]}/sf3-final-r1'], cells=[prep_cell("3_500"), resume_cell("final")]),
         "v3r3": dict(user=USERS["a"], slug="sf3-final-r3", title="SF3 Final R3", gpu=True, datasets=[DATASET],
                      kernels=[f'{USERS["a"]}/sf3-final-r2'], cells=[prep_cell("3_500"), resume_cell("final", epochs=150)]),
+        "wh": dict(user=USERS["a"], slug="sf3-wholehead", title="SF3 Wholehead", gpu=False, datasets=[DATASET],
+                   kernels=[f'{USERS["a"]}/sf3-final-r2'], cells=[prep_cell("3_500"), wholehead_cell("final")]),
         "v3r3b": dict(user=USERS["a"], slug="sf3-final-r3b", title="SF3 Final R3b", gpu=True, datasets=[DATASET],
                       kernels=[f'{USERS["a"]}/sf3-final-r2'],
                       cells=[prep_cell("3_500"), resume_cell("final", epochs=150, extra=("--multi_gpu", "--bk", "32", "--be", "24", "--br", "16"))]),
