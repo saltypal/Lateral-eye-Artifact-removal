@@ -161,7 +161,7 @@ def fig_training(r):
     for k, (t, s, b) in enumerate(cards):
         card(f, 10 + k * (w + g), y, w, h, t, s, b)
     # timeline: epochs 0..total(+r3b) mapped to x
-    total = r.final_epochs + (150 if r.final_epochs <= 250 else 0)
+    total = r.final_epochs
     x0, x1 = 230, 1020
     X = lambda e: x0 + (x1 - x0) * e / total  # noqa: E731
     ay = 245

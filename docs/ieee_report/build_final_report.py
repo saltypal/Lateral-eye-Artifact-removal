@@ -623,8 +623,7 @@ def build(r, out, r3b_done, style='access'):
            f"peak learning rate of 10^{{−3}} (best score at epoch {s1['best_epoch']}). Continuations then resumed from "
            "the previous best-SNR weights at a peak rate of 2 × 10^{−4}: "
            + ", ".join(f"{n} ({len(g['history'])} epochs, best score at epoch {g['best_epoch']})" for n, g in st[1:])
-           + (". A further 150-epoch continuation (r3b) on two GPUs with doubled batches is "
-              + ("included." if r3b_done else "running and will replace the final model when it finishes.") )
+           + "."
            + f" The model reported as final ({FN}) is the best-SNR checkpoint of the last stage, {epochs} epochs in total. "
            "EOGNet and the detector are trained once, before the generator in stage 1, and reused unchanged.")
     fig("rf_training", "Losses and training schedule. Top: the four groups of generator losses. Bottom: "
@@ -633,7 +632,7 @@ def build(r, out, r3b_done, style='access'):
     W = s1["weights"]
     tab("settings", "Training settings", ["Setting", "Value"],
             [["Window / sampling rate", "1,024 samples / 200 Hz"], ["VMD", f"K = {win['K']}, α = {win['alpha']}, tol 10⁻⁶"],
-             ["Batch (Klados / OSF eye / OSF rest)", "16 / 12 / 8 (r3b: 32 / 24 / 16)"], ["Steps per epoch", "120"],
+             ["Batch (Klados / OSF eye / OSF rest)", "16 / 12 / 8"], ["Steps per epoch", "120"],
              ["Loss weights sup, SNR, art, band", f"{W['sup']}, {W['snr']}, {W['art']}, {W['band']}"],
              ["Loss weights HFD, idt, rest, keep", f"{W['hfd']}, {W['idt']}, {W['rest']}, {W['keep']}"],
              ["Loss weights eog, fm; λ_adv", f"{W['eog']}, {W['fm']}; {s1['adv']}"],
@@ -980,22 +979,44 @@ def build(r, out, r3b_done, style='access'):
            "method can do is leave the EEG alone, and standard ASR at k = 20 does that while still catching rare large "
            "bursts. @F:rf_regions@ shows the same by region.", first=True)
     if r.wh:
-        rows = []
         regs = ["frontal", "central", "temporal", "parietal", "occipital", "non-frontal", "whole"]
-        for name, rr in r.wh["rows"].items():
-            rows.append([name.replace("SuperFrontal GAN [", "SuperFrontal GAN (").replace("] +", ") +")] + [f(rr[g]["snr"]) for g in regs])
+        keep = ["raw", "raw front + ASR k=20 back", "SF-GAN [none] + back unchanged", "SF-GAN [none] + ASR k=20 back",
+                "SF-GAN [none] + ASR k=10 back", "SF-GAN [none] + ASR k=30 back", "SF-GAN [real] + back unchanged",
+                "SF-GAN [real] + ASR k=20 back"]
+        lab = {"raw": "Uncorrected", "raw front + ASR k=20 back": "Uncorrected front + ASR (k = 20) back"}
+        def nice(n):
+            if n in lab:
+                return lab[n]
+            m = re.match(r"SF-GAN \[(\w+)\] \+ (.*)", n)
+            eog = {"none": "no EOG", "real": "recorded EOG", "est": "estimated EOG"}[m.group(1)]
+            back = m.group(2).replace("back unchanged", "back unchanged").replace("ASR k=", "ASR (k = ").replace(" back", ") back") \
+                if "ASR" in m.group(2) else m.group(2)
+            return f"SuperFrontal GAN ({eog}) + {back}"
+        rows = [[nice(n)] + [f(r.wh["rows"][n][g]["snr"]) for g in regs] for n in keep]
+        ci = r.wh.get("clean_input_change_back", {})
         tab("wholehead", "Whole head on Klados fold-0 test recordings: SNR (dB) per region",
                 ["Configuration", "Frontal", "Central", "Temporal", "Parietal", "Occipital", "Non-front.", "Whole"], rows,
                 [2.6, 0.6, 0.6, 0.65, 0.65, 0.65, 0.7, 0.55], wide=True,
-                note="SuperFrontal GAN is the final model (in-sample on these recordings); ASR = asrpy on whole 19-channel recordings, "
-                     "calibrated per recording. Window-level means. Clean-input change on the non-frontal channels: "
-                     + ", ".join(f"{k} {100 * v:.2f} %" for k, v in r.wh.get("clean_input_change_back", {}).items()) + ".")
-        best = r.wh["rows"].get("SF-GAN [none] + ASR k=20 back"); rawr = r.wh["rows"]["raw"]
-        if best:
-            P.para(f"Assembled over all 19 channels, SuperFrontal GAN (no EOG) at the front and ASR (k = 20) at the back raise the "
-                   f"whole-head SNR from {f(rawr['whole']['snr'])} to {f(best['whole']['snr'])} dB, the frontal region from "
-                   f"{f(rawr['frontal']['snr'])} to {f(best['frontal']['snr'])} dB and the non-frontal region from "
-                   f"{f(rawr['non-frontal']['snr'])} to {f(best['non-frontal']['snr'])} dB.", first=True)
+                note=f"SuperFrontal GAN is the final model, in-sample on these {len(r.wh['recordings'])} "
+                     f"recordings ({r.wh['windows']} windows). ASR is asrpy run on the whole 19-channel recordings and calibrated per "
+                     "recording. Window-level means. ASR at k = 20 is the setting chosen earlier in the companion ASR study; "
+                     "k = 10 and 30 are a sensitivity check. When the input is clean EEG, ASR changes the non-frontal channels by "
+                     + ", ".join(f"{100 * v:.1f} % (k = {k.split('=')[1]})" for k, v in ci.items()) + ".")
+        W = r.wh["rows"]; rw = W["raw"]; b0 = W["SF-GAN [none] + back unchanged"]; b20 = W["SF-GAN [none] + ASR k=20 back"]
+        b10 = W["SF-GAN [none] + ASR k=10 back"]; b30 = W["SF-GAN [none] + ASR k=30 back"]; r20 = W["SF-GAN [real] + ASR k=20 back"]
+        d = lambda g: b20[g]["snr"] - b0[g]["snr"]  # noqa: E731
+        P.para(f"@T:wholehead@ scores all 19 channels by region. SuperFrontal GAN without EOG raises the frontal SNR from "
+               f"{f(rw['frontal']['snr'])} to {f(b0['frontal']['snr'])} dB and leaves the back untouched at "
+               f"{f(b0['non-frontal']['snr'])} dB, so the whole-head SNR goes from {f(rw['whole']['snr'])} to "
+               f"{f(b0['whole']['snr'])} dB. Adding ASR at k = 20 on the back raises the non-frontal SNR to "
+               f"{f(b20['non-frontal']['snr'])} dB and the whole head to {f(b20['whole']['snr'])} dB ({f(r20['whole']['snr'])} dB "
+               f"with the recorded EOG at the front). The gain is uneven across regions: central {d('central'):+.1f} dB and "
+               f"temporal {d('temporal'):+.1f} dB, but occipital {d('occipital'):+.1f} dB, so ASR does slightly harm the "
+               "back of the head where the eye signal is weakest. The cutoff matters. At k = 30 the non-frontal SNR is "
+               f"{f(b30['non-frontal']['snr'])} dB and the whole head {f(b30['whole']['snr'])} dB, and at k = 10 they are "
+               f"{f(b10['non-frontal']['snr'])} and {f(b10['whole']['snr'])} dB. ASR also changes clean back EEG by "
+               + ", ".join(f"{100 * v:.1f} % at {k.replace('=', ' = ')}" for k, v in ci.items()) +
+               ". We therefore keep k = 20 as the headline setting and treat k = 10 and 30 as a sensitivity check.", first=True)
     else:
         tab("wholehead", "Whole head on Klados fold-0 test recordings: SNR (dB) per region",
                 ["Configuration", "Frontal", "Central", "Temporal", "Parietal", "Occipital", "Non-front.", "Whole"],
@@ -1112,7 +1133,8 @@ def build(r, out, r3b_done, style='access'):
         "SVMD + FCM and plain VMD have not yet been scored under this protocol. VME-GMETV has no clean-input or rest "
         "eye-correlation score. Run time per window was not measured.",
         "The ASR evidence for the back of the head comes from a companion study with its own random split. The whole-head "
-        "evaluation on the grouped folds is " + ("reported in @T:wholehead@." if r.wh else "pending."),
+        + ("result (@T:wholehead@) uses the fold-0 recordings, which are in-sample for the final model." if r.wh else
+           "evaluation on the grouped folds is pending."),
         "Only eye artifacts are targeted. Muscle and movement artifacts are left to other methods.",
     ])
 
@@ -1126,8 +1148,8 @@ def build(r, out, r3b_done, style='access'):
            f"GAN lowers the frontal correlation with the horizontal EOG from {f(O('raw', 'corr_H'))} to "
            f"{f(O('final', 'corr_H'))} and with blinks from {f(O('raw', 'corr_B'))} to {f(O('final', 'corr_B'))}. The same "
            "weights use a recorded EOG when one exists, and the detector gate leaves clean windows exactly unchanged. "
-           "Next steps are a full cross-validation of the final schedule, the remaining VMD baselines, a whole-head "
-           "evaluation on the grouped folds, and tests on recordings with natural, unconstrained eye movements.",
+           "Next steps are a full cross-validation of the final schedule, the remaining VMD baselines, a held-out "
+           "whole-head evaluation, and tests on recordings with natural, unconstrained eye movements.",
            first=True)
     P.h1("Code and data availability")
     P.para("Code, result files and figure sources are in the public repository "
