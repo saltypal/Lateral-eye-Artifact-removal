@@ -707,6 +707,30 @@ def fig_scorecard(r):
     savefig(fig, "rf_scorecard")
     return R
 
+
+def fig_modes(r):
+    fig, ax = plt.subplots(1, 6, figsize=(WIDE, 2.1))
+    P = [("(a) Klados SNR dB", lambda md, t: r.kl("final", "snr", md, tag=t)),
+         ("(b) Clean chg %", lambda md, t: 100 * r.clean_input("final", md, t)[0]),
+         ("(c) |r| HEOG, H", lambda md, t: r.osf("final", "corr_H", md, t)),
+         ("(d) |r| VEOG, V", lambda md, t: r.osf("final", "corr_V", md, t)),
+         ("(e) |r| VEOG, B", lambda md, t: r.osf("final", "corr_B", md, t)),
+         ("(f) Rest change", lambda md, t: r.osf("final", "rest_change", md, t))]
+    raw = [None, None, r.osf("raw", "corr_H"), r.osf("raw", "corr_V"), r.osf("raw", "corr_B"), None]
+    for i, (a, (t, g)) in enumerate(zip(ax, P)):
+        for j, md in enumerate(("real", "est", "none")):
+            for k, tag in enumerate(("always", "gated")):
+                v = g(md, tag)
+                a.bar(j * 2.6 + k, v, 0.9, color=GREY[md] if tag == "always" else "white", edgecolor=GREY[md],
+                      hatch="////" if tag == "gated" else None, lw=0.8)
+        if raw[i] is not None:
+            a.axhline(raw[i], color="#E15759", lw=0.8, ls="--")
+            a.text(5.6, raw[i], "input", color="#E15759", fontsize=5.5, ha="right", va="bottom")
+        a.set_xticks([0.5, 3.1, 5.7]); a.set_xticklabels(["real", "est.", "none"], fontsize=6)
+        a.set_title(t, loc="left", fontsize=6.6); a.tick_params(axis="y", labelsize=5.8)
+    fig.tight_layout(w_pad=0.4)
+    savefig(fig, "rf_modes")
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--final", default=None); ap.add_argument("--wholehead", default=None)
@@ -715,7 +739,7 @@ def main():
     FIG.mkdir(parents=True, exist_ok=True); SRC.mkdir(parents=True, exist_ok=True)
     r = Results(a.final, wholehead=a.wholehead)
     fig_regional(); fig_frontal(); fig_networks(); fig_training(r); fig_protocol()
-    fig_autovmd(r); fig_electrodes(r); fig_generator(); fig_inference(); fig_preserve(r); fig_scorecard(r); fig_main(r); fig_recs(r); fig_bands(r); fig_cost(r); fig_detector(r); fig_asr_k(r); fig_klados(r); fig_osf(r); fig_gating(r); fig_curves(r); fig_regions(r); fig_gates(r)
+    fig_autovmd(r); fig_electrodes(r); fig_generator(); fig_inference(); fig_preserve(r); fig_scorecard(r); fig_modes(r); fig_main(r); fig_recs(r); fig_bands(r); fig_cost(r); fig_detector(r); fig_asr_k(r); fig_klados(r); fig_osf(r); fig_gating(r); fig_curves(r); fig_regions(r); fig_gates(r)
     import make_signal_figures
     make_signal_figures.main(r)
     if Path(a.klados).exists():

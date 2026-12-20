@@ -23,7 +23,7 @@ from scipy.signal import welch  # noqa: E402
 
 from final_results import EXP, REPO, Results  # noqa: E402
 
-FINAL_EX = REPO / "results" / "kaggle_examples_r3c" / "examples.json"   # final-model windows (pushed by the parent run)
+FINAL_EX = EXP / "kaggle_examples_r3c" / "examples.json"   # final-model windows
 
 
 def final_examples_available():

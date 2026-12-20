@@ -184,6 +184,10 @@ def build(r, out, r3b_done=False, style='access'):
 
     def tab(key, *a, **kw):
         assert TAB_ORDER[P.tab] == key, (P.tab, key)
+        a = list(a)
+        if len(a) >= 3:                                        # our method in bold: name and every number
+            a[2] = [[(f"**{str(c).strip('*')}**" if str(c).strip() not in ("", "–") else c) for c in row]
+                    if NAME in str(row[0]) else row for row in a[2]]
         P.table(*a, **kw)
         from docx.enum.text import WD_ALIGN_PARAGRAPH
         for row in P.doc.tables[-1].rows:                      # long text cells read better left-aligned
@@ -737,7 +741,7 @@ def build(r, out, r3b_done=False, style='access'):
         oo = lambda k: r.osf(m, k, md, "always", folds=(0,))  # noqa: E731
         rows.append([f"**{n}**" if (m == "final" and md == "none") else n, f(oo("corr_H")), f(oo("corr_V")),
                      f(oo("corr_B")), f(oo("rf")), f(oo("rest_change")), f(oo("rest_corr_max")), f(oo("rest_ab_db"))])
-    tab("osf", "OSF, seven unseen people, frontal channels",
+    tab("osf", "OSF test (seven unseen people): eye signal left and change to resting EEG, all methods",
         ["Method", "H left", "V left", "B left", "Eye cov. left", "Rest chg", "Rest |r| EOG", "Rest α+β dB"], rows,
         [1.75, 0.5, 0.5, 0.5, 0.62, 0.55, 0.62, 0.62], wide=True,
         note="* uses the true EOG. H/V/B left: correlation of the output with the EOG on sideways, vertical and blink "
@@ -758,6 +762,47 @@ def build(r, out, r3b_done=False, style='access'):
            f"{f(O('final', 'corr_B'))}, the lowest of every EEG-only method; the next best is SVMD + FCM at "
            f"{f(OB('svmd_fcm', 'corr_B'))}, and ICA + ICLabel leaves blinks almost untouched ({f(OB('ica_iclabel', 'corr_B'))}). "
            f"On resting trials the slow eye drift falls from {f(O('raw', 'rest_corr_max'))} to {f(O('final', 'rest_corr_max'))}.")
+    P.h2("Correlation with the HEOG and VEOG")
+    P.para("Correlation with the recorded EOG is the most direct test of eye signal left in real EEG. OSF has no clean "
+           "truth, so it has no SNR; the EOG correlation takes the place of SNR there. On sideways trials we correlate "
+           "each frontal channel with the HEOG, on vertical and blink trials with the VEOG, and take |r| so that the "
+           "opposite polarity at F7 and F8 does not cancel. @T:corr@ lists every method.", first=True)
+    crow = lambda lab, g: [lab] + [f(g(k)) for k in ("corr_H", "corr_V", "corr_B", "rest_corr_max", "rf")]  # noqa: E731
+    crows = [crow("Uncorrected", lambda k: O("raw", k)), crow("EOG regression *", lambda k: OB("eog_reg", k))]
+    crows += [crow(n, lambda k, m=m: OB(m, k)) for n, m in BL + [("CNN-LSTM", "cnn")]]
+    crows += [crow(f"{NAME}, {ML[md]}, {tag}", lambda k, md=md, tag=tag: O("final", k, md, tag))
+              for md in MODES for tag in ("always", "gated")]
+    tab("corr", "Correlation of the output with the EOG on OSF (7 unseen people)",
+        ["Method", "|r| HEOG, sideways", "|r| VEOG, vertical", "|r| VEOG, blink", "Rest max |r|", "Eye cov. left"],
+        crows, [1.9, 0.75, 0.75, 0.75, 0.7, 0.7], wide=True,
+        note="0 means no eye signal left. * uses the EOG at run time, so it is a reference only. Rest max |r|: the larger "
+             "of the HEOG and VEOG correlations on resting trials (slow eye drift).")
+    P.para(f"Without any EOG, {NAME} lowers the HEOG correlation on sideways trials from {f(O('raw', 'corr_H'))} to "
+           f"{f(O('final', 'corr_H'))} (an {pct(1 - O('final', 'corr_H') / O('raw', 'corr_H'))} drop), the VEOG "
+           f"correlation on vertical trials from {f(O('raw', 'corr_V'))} to {f(O('final', 'corr_V'))} and on blinks from "
+           f"{f(O('raw', 'corr_B'))} to {f(O('final', 'corr_B'))} (a {pct(1 - O('final', 'corr_B') / O('raw', 'corr_B'))} "
+           f"drop). With the estimated EOG the values are {f(O('final', 'corr_H', 'est'))}, {f(O('final', 'corr_V', 'est'))} "
+           f"and {f(O('final', 'corr_B', 'est'))}; with the recorded EOG {f(O('final', 'corr_H', 'real'))}, "
+           f"{f(O('final', 'corr_V', 'real'))} and {f(O('final', 'corr_B', 'real'))}. ICA + ICLabel leaves the VEOG "
+           f"correlation almost unchanged ({f(OB('ica_iclabel', 'corr_V'))} and {f(OB('ica_iclabel', 'corr_B'))}), and "
+           f"the CNN-LSTM leaves {f(OB('cnn', 'corr_V'))} on vertical and {f(OB('cnn', 'corr_B'))} on blink trials. "
+           "Every EEG-only method leaves more correlation on vertical than on sideways trials: the slow, small vertical "
+           "field looks like δ activity at the forehead, while the sideways field has the clear F7/F8 polarity flip.")
+    P.para("On Klados the clean truth is known, so we measure correlation with the clean EEG (CC) rather than with the "
+           f"EOG: {NAME} reaches {f(K('final', 'cc'), 3)} without EOG, against {f(K('raw', 'cc'), 3)} for the uncorrected "
+           f"input and at most {f(max(KB(m, 'cc') for _, m in BL + [('', 'cnn')]), 3)} for any other EEG-only method "
+           "(@T:klados@).")
+    fig("rf_modes", f"{NAME} with the recorded EOG, the EOG estimated by EOGNet, and no EOG, always on (solid) and gated "
+        "(hatched). (a) Klados SNR (†). (b) Change to clean EEG. (c–e) EOG correlation left on OSF for sideways, vertical "
+        "and blink trials. (f) Change to resting EEG.", width=7.0, wide=True)
+    P.para(f"@F:rf_modes@ compares the three eye references directly. The recorded EOG gives the largest gain on Klados "
+           f"({f(fin['real'])} dB), because the generator starts from the exact regression fit and then corrects it. "
+           f"The estimated EOG adds {f(fin['est'] - fin['none'])} dB over no EOG on Klados; on the unseen OSF people it "
+           f"leaves about the same eye signal as no EOG (blink |r| {f(O('final', 'corr_B', 'est'))} against "
+           f"{f(O('final', 'corr_B'))}), so EOGNet helps most on data like its training set. Without any reference the model still removes most of the eye signal, "
+           "which is the setting that matters for recordings without EOG channels. In every mode the gated version keeps "
+           "clean EEG exactly unchanged.")
+
     P.h2("Accuracy and preservation on Klados")
     rows = []
     KM = ([("Uncorrected", "raw", "none"), ("EOG regression *", "eog_reg", "none")] + [(n, m, "none") for n, m in BL]
@@ -830,20 +875,15 @@ def build(r, out, r3b_done=False, style='access'):
     P.para(f"@F:rf_sig_klados@ and @F:rf_sig_osf@ show single windows, {who}. On Klados (@F:rf_sig_klados@) the output without EOG follows the clean signal closely; "
            "the remaining error sits at the start and end of each eye movement, where the slow component changes fastest. "
            "With the recorded EOG the error shrinks further.", first=True)
-    fig("rf_sig_klados", "Klados window on Fp1 and F8. Red: input; grey: clean truth; blue: no EOG; green dashed: "
-        "recorded EOG. Bottom: remaining error.", width=7.0, wide=True)
     P.para("On OSF (@F:rf_sig_osf@) the sideways and blink artifacts on F7 and F8 are "
            "removed in the shaded spans, and the output follows the EEG elsewhere. The vertical window keeps a small "
            "vertical movement, which matches the higher vertical leftover in @T:osf@.")
-    fig("rf_sig_osf", "OSF windows on F7 and F8 for each eye event. Red: input; blue: output without EOG; shaded: where "
-        "signal was removed; bottom: the EOG.", width=7.0, wide=True)
+    fig("rf_sig_klados", "Klados window on Fp1 and F8. Red: input; grey: clean truth; blue: no EOG; green dashed: "
+        "recorded EOG. Bottom: remaining error.", width=7.0, wide=True)
     if FINAL_SIG:
         P.para(f"@F:rf_sig_more@ shows six more OSF windows, two per eye event, and two more Klados windows, so the "
                "single examples above are not hand-picked. The OSF windows sit at one quarter and three quarters of each "
                "condition in the test set, and the Klados windows are the largest artifact in the next two recordings.")
-        fig("rf_sig_more", f"More windows cleaned by {NAME} without EOG. Rows 1–3: two OSF windows per eye event on F7 "
-            "or F8. Row 4: two Klados windows on Fp1 with the clean truth (grey, †). Shaded: removal active.",
-            width=7.0, wide=True)
     b7, b8, h7, h8 = SS[("osf_B", "F7")], SS[("osf_B", "F8")], SS[("osf_H", "F7")], SS[("osf_H", "F8")]
     P.para(f"@F:rf_sig_compare@ puts {NAME} next to the CNN-LSTM on the same OSF windows, both without EOG. On the "
            f"blink window the correlation with the EOG on F8 falls from {f(b8['before'])} to {f(b8['none'])} with "
@@ -857,6 +897,12 @@ def build(r, out, r3b_done=False, style='access'):
            f"resting EEG by {pct(min(pg_.values()))} to {pct(max(pg_.values()))}, and always-on mode by "
            f"{pct(min(pa_.values()))} to {pct(max(pa_.values()))}. The people with the largest changes are those whose "
            "resting trials still contain eye drift, so part of this change is eye signal being removed.")
+    fig("rf_sig_osf", "OSF windows on F7 and F8 for each eye event. Red: input; blue: output without EOG; shaded: where "
+        "signal was removed; bottom: the EOG.", width=7.0, wide=True)
+    if FINAL_SIG:
+        fig("rf_sig_more", f"More windows cleaned by {NAME} without EOG. Rows 1–3: two OSF windows per eye event on F7 "
+            "or F8. Row 4: two Klados windows on Fp1 with the clean truth (grey, †). Shaded: removal active.",
+            width=7.0, wide=True)
     fig("rf_sig_compare", f"{NAME} and the CNN-LSTM on the same OSF test windows, both without EOG.", width=7.0, wide=True)
     fig("rf_sig_rest", "Resting EEG before and after: (a) time signal, (b) spectrum, (c) change per person.",
         width=7.0, wide=True)
