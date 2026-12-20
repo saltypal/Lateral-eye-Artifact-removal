@@ -8,6 +8,7 @@ continuation) or the whole-head ASR result is swapped in by re-running this scri
 Run make_figures_final.py with the same arguments first so the figures match.
 """
 import argparse
+import json
 from pathlib import Path
 
 import numpy as np
@@ -788,10 +789,58 @@ def build(r, out, r3b_done=False, style='access'):
            f"the CNN-LSTM leaves {f(OB('cnn', 'corr_V'))} on vertical and {f(OB('cnn', 'corr_B'))} on blink trials. "
            "Every EEG-only method leaves more correlation on vertical than on sideways trials: the slow, small vertical "
            "field looks like δ activity at the forehead, while the sideways field has the clear F7/F8 polarity flip.")
-    P.para("On Klados the clean truth is known, so we measure correlation with the clean EEG (CC) rather than with the "
-           f"EOG: {NAME} reaches {f(K('final', 'cc'), 3)} without EOG, against {f(K('raw', 'cc'), 3)} for the uncorrected "
-           f"input and at most {f(max(KB(m, 'cc') for _, m in BL + [('', 'cnn')]), 3)} for any other EEG-only method "
-           "(@T:klados@).")
+    from make_figures_final import KLCORR
+    if KLCORR.exists():
+        KC = json.loads(KLCORR.read_text())["methods"]; fl = KC["clean"]["-"]
+        gap = lambda h, v: (abs(h - fl["corr_H"]) + abs(v - fl["corr_V"])) / 2  # noqa: E731
+
+        def kcrow(lab, m, t, snr, ci):
+            h, v = KC[m][t]["corr_H"], KC[m][t]["corr_V"]
+            return [lab, f(h, 3), f(v, 3), f(gap(h, v), 3), snr, ci]
+        cif = lambda x: "–" if x is None else f(x * 100, 2 if x < 0.01 else 1, True)  # noqa: E731
+        krows = [["Clean EEG (floor)", f(fl["corr_H"], 3), f(fl["corr_V"], 3), "0", "–", "–"],
+                 kcrow("Uncorrected", "raw", "-", f(K("raw")), "–"),
+                 kcrow("EOG regression (oracle) *", "eog_reg", "real", f(KB("eog_reg")), "–")]
+        for n, m in BL:
+            krows.append(kcrow(n, m, "-", f(KB(m)), cif(r.clean_input(m, "none")[0])))
+        for md in MODES:
+            krows.append(kcrow(f"CNN-LSTM, {ML[md]}", "cnnlstm", md, f(K("cnn", md=md, folds=(0,))),
+                               cif(r.clean_input("cnn", md, folds=(0,))[0])))
+        for md in MODES:
+            for tag in ("always", "gated"):
+                krows.append(kcrow(f"{NAME}, {ML[md]}, {tag} †", "sfgan_r3c", f"{md}_{tag}", f(K("final", md=md, tag=tag)),
+                                   cif(r.clean_input("final", md, tag)[0])))
+        sn, se, sr = (KC["sfgan_r3c"][f"{md}_always"] for md in ("none", "est", "real"))
+        P.para("On Klados we can measure the same EOG correlation and also know what it should be. The clean EEG itself "
+               f"correlates with the HEOG and VEOG at {f(fl['corr_H'], 3)} and {f(fl['corr_V'], 3)}, because the eye "
+               "channels also pick up frontal brain activity. A perfect method lands on this floor, not at zero: a value "
+               "above it means eye signal is left, and a value below it means brain activity was removed together with "
+               f"the eye signal. @T:klcorr@ and @F:rf_klcorr@ give the values for the 11 "
+               "test recordings, with the gap to the floor, the SNR and the clean-input change side by side.")
+        tab("klcorr", "Klados: correlation of the output with the HEOG and VEOG (11 test recordings)",
+            ["Method", "|r| HEOG", "|r| VEOG", "Gap to floor", "SNR dB", "Clean chg %"], krows,
+            [2.1, 0.6, 0.6, 0.65, 0.6, 0.7], wide=True,
+            note="Gap to floor: mean of |r − floor| over HEOG and VEOG; lower is better. * subtracts the real EOG, so "
+                 "its correlation is zero by construction; reference only. † in-sample. CNN-LSTM: fold-0 model, which "
+                 "never saw these recordings.")
+        P.para(f"The uncorrected input correlates {f(KC['raw']['-']['corr_H'], 2)} with the HEOG and "
+               f"{f(KC['raw']['-']['corr_V'], 2)} with the VEOG. {NAME} brings this down to {f(sn['corr_H'], 2)} and "
+               f"{f(sn['corr_V'], 2)} without any EOG and to {f(se['corr_H'], 2)} and {f(se['corr_V'], 2)} with the "
+               f"estimated EOG, within {f(gap(se['corr_H'], se['corr_V']), 3)} of the clean floor: the closest of all "
+               f"methods. ICA + ICLabel ({f(KC['ica_iclabel']['-']['corr_H'], 2)}, {f(KC['ica_iclabel']['-']['corr_V'], 2)}) "
+               f"and the CNN-LSTM ({f(KC['cnnlstm']['none']['corr_H'], 2)}, {f(KC['cnnlstm']['none']['corr_V'], 2)}) "
+               "leave clear eye activity. Plain VMD and SVMD + FCM go far below the floor "
+               f"({f(KC['vmd_plain']['-']['corr_H'], 2)} and {f(KC['svmd_fcm']['-']['corr_H'], 2)} with the HEOG). That is over-removal: "
+               "they delete the whole slow band, brain activity included, which is why their SNR stays near 3 dB and they change "
+               f"clean EEG by about 70 %. With the recorded EOG, {NAME} dips slightly below the floor on the HEOG "
+               f"({f(sr['corr_H'], 3)} against {f(fl['corr_H'], 3)}): it removes a little brain activity that genuinely "
+               "correlates with the HEOG, the same effect that makes EOG regression reach exactly zero.")
+        fig("rf_klcorr", "Klados: correlation of the output with the HEOG and VEOG. Dashed: the clean-EEG floor; values "
+            f"below it (grey) mean brain activity was removed. {NAME} is in-sample (†); the CNN-LSTM never saw these "
+            "recordings.", width=7.0, wide=True)
+    else:
+        P.para("On Klados the clean truth is known, so we measure correlation with the clean EEG (CC) rather than with "
+               f"the EOG: {NAME} reaches {f(K('final', 'cc'), 3)} without EOG.")
     fig("rf_modes", f"{NAME} with the recorded EOG, the EOG estimated by EOGNet, and no EOG, always on (solid) and gated "
         "(hatched). (a) Klados SNR (†). (b) Change to clean EEG. (c–e) EOG correlation left on OSF for sideways, vertical "
         "and blink trials. (f) Change to resting EEG.", width=7.0, wide=True)

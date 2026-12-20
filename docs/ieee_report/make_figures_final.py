@@ -11,6 +11,7 @@ import argparse
 import sys
 from pathlib import Path
 
+import json
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -731,6 +732,87 @@ def fig_modes(r):
     fig.tight_layout(w_pad=0.4)
     savefig(fig, "rf_modes")
 
+
+KLCORR = Path(__file__).resolve().parents[2] / "results" / "kaggle_v3final_r3c" / "klados_eogcorr.json"
+KLC_ROWS = [("Uncorrected", "raw", "-"), ("ICA+ICLabel", "ica_iclabel", "-"), ("VME-GMETV", "vme_gmetv", "-"),
+            ("Plain VMD", "vmd_plain", "-"), ("SVMD+FCM", "svmd_fcm", "-"), ("CNN-LSTM, no EOG", "cnnlstm", "none"),
+            ("SuperFrontalGAN, no EOG", "sfgan_r3c", "none_always"), ("SuperFrontalGAN, est. EOG", "sfgan_r3c", "est_always"),
+            ("SuperFrontalGAN, real EOG", "sfgan_r3c", "real_always")]
+
+
+def fig_klcorr():
+    """(a) HEOG/VEOG map with the clean floor as the target; (b) signed distance to the floor per method."""
+    if not KLCORR.exists():
+        return
+    from matplotlib.patches import Rectangle
+    M = json.loads(KLCORR.read_text())["methods"]; fl = M["clean"]["-"]; fh, fv = fl["corr_H"], fl["corr_V"]
+    rows = KLC_ROWS + [("CNN-LSTM, est. EOG", "cnnlstm", "est"), ("CNN-LSTM, real EOG", "cnnlstm", "real")]
+    OURS, CNN, BASE, RAW = "#1F5FA8", "#F28E2B", "#8C8C8C", "#E15759"
+    col = lambda n: OURS if "SuperFrontal" in n else CNN if "CNN" in n else RAW if "Uncorr" in n else BASE  # noqa: E731
+    mk = {"no EOG": "o", "est. EOG": "s", "real EOG": "^"}
+    fig = plt.figure(figsize=(WIDE, 2.9))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1, 1.25], wspace=0.55)
+    a = fig.add_subplot(gs[0]); b = fig.add_subplot(gs[1])
+    # ---- (a) map, log axes so the floor region is readable
+    a.add_patch(Rectangle((0.005, 0.005), fh - 0.005, fv - 0.005, color="#E9E9E9", zorder=0))
+    a.text(0.0062, 0.0075, "brain signal\nremoved", fontsize=5.8, color="#666666", va="bottom")
+    a.axvline(fh, color="#444444", ls=":", lw=0.7); a.axhline(fv, color="#444444", ls=":", lw=0.7)
+    a.plot(fh, fv, "*", ms=9, color="#2CA02C", mec="white", mew=0.6, zorder=8)
+    a.annotate("clean EEG\n(target)", (fh, fv), (fh * 1.35, fv * 0.45), fontsize=6, color="#2CA02C",
+               arrowprops=dict(arrowstyle="-", color="#2CA02C", lw=0.6))
+    rx, ry = M["raw"]["-"]["corr_H"], M["raw"]["-"]["corr_V"]
+    for n, m, t in rows:
+        h, v = M[m][t]["corr_H"], M[m][t]["corr_V"]
+        shape = next((mk[k] for k in mk if k in n), "D")
+        big = "SuperFrontal" in n
+        a.plot(h, v, shape, ms=6.5 if big else 5, color=col(n), mec="white", mew=0.5, zorder=6 if big else 4)
+        if m in ("raw", "ica_iclabel", "vme_gmetv", "vmd_plain", "svmd_fcm") or (m == "cnnlstm" and t == "none"):
+            lab = n.replace(", no EOG", "")
+            off, ha = {"raw": ((-6, -2), "right"), "ica_iclabel": ((-6, -3), "right"), "vme_gmetv": ((-6, 2), "right"),
+                       "vmd_plain": ((5, 3), "left"), "svmd_fcm": ((5, -7), "left"), "cnnlstm": ((-6, 2), "right")}[m]
+            a.annotate(lab, (h, v), xytext=off, textcoords="offset points", fontsize=5.8, color=col(n), ha=ha)
+    a.annotate("SuperFrontalGAN", (M["sfgan_r3c"]["none_always"]["corr_H"], M["sfgan_r3c"]["none_always"]["corr_V"]),
+               xytext=(7, -3), textcoords="offset points", fontsize=6.2, color=OURS, fontweight="bold")
+    a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(0.005, 0.8); a.set_ylim(0.005, 0.9)
+    a.set_xlabel("|r| with HEOG"); a.set_ylabel("|r| with VEOG")
+    a.set_title("(a) Eye correlation left (log scale)", loc="left")
+    from matplotlib.lines import Line2D
+    a.legend(handles=[Line2D([], [], ls="", marker=v, color="#555555", label=k) for k, v in mk.items()],
+             fontsize=5.6, loc="lower right", handletextpad=0.2, borderaxespad=0.2)
+    # ---- (b) HEOG and VEOG gap to the floor per method (dumbbell), sorted by mean |gap|
+    d = []
+    for n, m, t in rows:
+        if m == "raw":
+            continue
+        h, v = M[m][t]["corr_H"] - fh, M[m][t]["corr_V"] - fv
+        d.append((n, (abs(h) + abs(v)) / 2, h, v))
+    d.sort(key=lambda z: z[1])
+    y = np.arange(len(d))[::-1]
+    lim = max(max(abs(z[2]), abs(z[3])) for z in d) * 1.12
+    b.axvspan(-lim, 0, color="#F1F1F1", zorder=0); b.axvline(0, color="#2CA02C", lw=1.2)
+    for yy, (n, g, gh, gv) in zip(y, d):
+        c = col(n); big = "SuperFrontal" in n
+        b.plot([gh, gv], [yy, yy], color=c, lw=1.0, alpha=0.6)
+        b.plot(gh, yy, "o", ms=5 if big else 4, color=c, mec="white", mew=0.5)
+        b.plot(gv, yy, "s", ms=4.6 if big else 3.8, mfc="white", mec=c, mew=1.1)
+        b.text(lim * 1.02, yy, f"{g:.3f}", va="center", ha="left", fontsize=5.8, color=c,
+               fontweight="bold" if big else "normal", clip_on=False)
+    b.text(lim * 1.02, y[0] + 0.8, "mean |gap|", ha="left", fontsize=5.6, color="#444444", clip_on=False)
+    b.set_yticks(y); b.set_yticklabels([z[0] for z in d], fontsize=6.2)
+    for lab in b.get_yticklabels():
+        if "SuperFrontal" in lab.get_text():
+            lab.set_fontweight("bold"); lab.set_color(OURS)
+    b.set_xlim(-lim, lim); b.tick_params(axis="x", labelsize=6)
+    b.set_xlabel("|r| minus clean floor (0 = ideal)")
+    b.text(-lim * 0.97, y[-1] - 1.0, "brain signal removed", fontsize=6, color="#666666", ha="left")
+    b.text(lim * 0.97, y[-1] - 1.0, "eye signal left", fontsize=6, color="#666666", ha="right")
+    b.set_ylim(y[-1] - 1.5, y[0] + 1.2)
+    b.legend(handles=[Line2D([], [], ls="", marker="o", color="#555555", label="HEOG"),
+                      Line2D([], [], ls="", marker="s", mfc="white", mec="#555555", label="VEOG")],
+             fontsize=5.6, loc="upper right", ncol=2, handletextpad=0.2, borderaxespad=0.1)
+    b.set_title("(b) Gap to the clean floor, closest first", loc="left")
+    savefig(fig, "rf_klcorr")
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--final", default=None); ap.add_argument("--wholehead", default=None)
@@ -739,7 +821,7 @@ def main():
     FIG.mkdir(parents=True, exist_ok=True); SRC.mkdir(parents=True, exist_ok=True)
     r = Results(a.final, wholehead=a.wholehead)
     fig_regional(); fig_frontal(); fig_networks(); fig_training(r); fig_protocol()
-    fig_autovmd(r); fig_electrodes(r); fig_generator(); fig_inference(); fig_preserve(r); fig_scorecard(r); fig_modes(r); fig_main(r); fig_recs(r); fig_bands(r); fig_cost(r); fig_detector(r); fig_asr_k(r); fig_klados(r); fig_osf(r); fig_gating(r); fig_curves(r); fig_regions(r); fig_gates(r)
+    fig_autovmd(r); fig_electrodes(r); fig_generator(); fig_inference(); fig_preserve(r); fig_scorecard(r); fig_modes(r); fig_klcorr(); fig_main(r); fig_recs(r); fig_bands(r); fig_cost(r); fig_detector(r); fig_asr_k(r); fig_klados(r); fig_osf(r); fig_gating(r); fig_curves(r); fig_regions(r); fig_gates(r)
     import make_signal_figures
     make_signal_figures.main(r)
     if Path(a.klados).exists():
