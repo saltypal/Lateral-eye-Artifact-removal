@@ -263,7 +263,7 @@ def stages():
                     kernels=[f'{USERS["a"]}/sf3-final-r3c'],
                     cells=[prep_cell("3_500"),
                            'import glob\n'
-                           'subprocess.run([sys.executable, "-m", "pip", "install", "-q", "scikit-fuzzy", "mne", "mne-icalabel"], check=True)\n'
+                           'subprocess.run([sys.executable, "-m", "pip", "install", "-q", "scikit-fuzzy", "mne", "mne-icalabel", "pysdkit==0.5.0"], check=True)\n'
                            'os.environ["OMP_NUM_THREADS"] = "1"\n'
                            'src = sorted(glob.glob("/kaggle/input/**/final/gan3_snrbest.pt", recursive=True))[0].rsplit("/", 1)[0]; print("model", src)\n'
                            'run([sys.executable, "-u", "-W", "ignore", "klados_eogcorr.py", "--prep", "/kaggle/tmp/prep", "--run", src,\n'

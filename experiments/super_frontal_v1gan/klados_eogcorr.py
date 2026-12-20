@@ -78,7 +78,10 @@ def main():
         if name == "ica_iclabel":
             Y, _, _ = ica_iclabel(X, K["xb"][i], M, K["mask_b"][i].astype(bool), K["scale"][i], rec.astype(np.int64), a.workers)
         else:
-            Y, _, _ = per_window(name, X, M, a.workers)
+            Y, fails, _ = per_window(name, X, M, a.workers)
+            res.setdefault("failures", {})[name] = int(fails)
+            if fails:
+                raise SystemExit(f"{name}: {fails} of {len(X)} windows failed (missing package?)")
         put(name, "-", Y); print("done", name, flush=True)
     for m, d in res["methods"].items():
         for tag, v in d.items():
