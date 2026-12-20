@@ -1,0 +1,19 @@
+ASR 20.0 back SNR 9.64
+ASR 10.0 back SNR 8.94
+ASR 30.0 back SNR 10.08
+raw                                      frontal -3.85 non-frontal 8.26 whole 3.80
+raw front + ASR k=20 back                frontal -3.85 non-frontal 9.64 whole 4.67
+raw front + ASR k=10 back                frontal -3.85 non-frontal 8.94 whole 4.23
+raw front + ASR k=30 back                frontal -3.85 non-frontal 10.08 whole 4.95
+SF-GAN [real] + back unchanged           frontal 18.55 non-frontal 8.26 whole 12.05
+SF-GAN [real] + ASR k=20 back            frontal 18.55 non-frontal 9.64 whole 12.92
+SF-GAN [real] + ASR k=10 back            frontal 18.55 non-frontal 8.94 whole 12.48
+SF-GAN [real] + ASR k=30 back            frontal 18.55 non-frontal 10.08 whole 13.20
+SF-GAN [est] + back unchanged            frontal 12.00 non-frontal 8.26 whole 9.64
+SF-GAN [est] + ASR k=20 back             frontal 12.00 non-frontal 9.64 whole 10.51
+SF-GAN [est] + ASR k=10 back             frontal 12.00 non-frontal 8.94 whole 10.07
+SF-GAN [est] + ASR k=30 back             frontal 12.00 non-frontal 10.08 whole 10.79
+SF-GAN [none] + back unchanged           frontal 10.14 non-frontal 8.26 whole 8.95
+SF-GAN [none] + ASR k=20 back            frontal 10.14 non-frontal 9.64 whole 9.83
+SF-GAN [none] + ASR k=10 back            frontal 10.14 non-frontal 8.94 whole 9.39
+SF-GAN [none] + ASR k=30 back            frontal 10.14 non-frontal 10.08 whole 10.10
