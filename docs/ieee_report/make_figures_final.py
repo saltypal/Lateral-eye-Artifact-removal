@@ -71,13 +71,13 @@ def fig_regional():
     card(f, 10, 105, 170, 150, "Scalp EEG", "(19 channels)", ["200 Hz", "0.5–40 Hz band-pass", "5.12 s windows"])
     card(f, 230, 15, 210, 150, "Frontal region", "(7 channels)", ["Fp1 Fp2 F3 F4 F7 F8 Fz", "eye artifact ≥ EEG", "(input SNR ≈ −4 to 0 dB)"])
     card(f, 230, 195, 210, 150, "Non-frontal region", "(12 channels)", ["C3 C4 Cz T3 T4 T5 T6", "P3 P4 Pz O1 O2", "eye artifact ≈ −17 dB"])
-    card(f, 490, 15, 290, 150, "SuperFrontal GAN", "(VMD + GAN generator)", ["Detector gate, VMD (K = 3, α = 500)",
+    card(f, 490, 15, 290, 150, "SuperFrontalGAN", "(VMD + GAN generator)", ["Detector gate, VMD (K = 3, α = 500)",
                                                                    "gated modes + EOG path + residual",
                                                                    "EOG optional: real / estimated / none"])
     card(f, 490, 195, 290, 150, "ASR", "(asrpy, cutoff k = 20)", ["PCA on 0.5 s sliding windows",
                                                                  "calibrated on the same recording",
                                                                  "near-identity where eyes are weak"])
-    card(f, 830, 105, 200, 150, "Clean EEG", "(19 channels)", ["front: SuperFrontal", "back: ASR output"])
+    card(f, 830, 105, 200, 150, "Clean EEG", "(19 channels)", ["front: SuperFrontalGAN", "back: ASR output"])
     f.add(arrow((180, 180), (205, 180), (205, 90), (230, 90)), arrow((180, 180), (205, 180), (205, 270), (230, 270)))
     f.add(arrow((440, 90), (490, 90)), arrow((440, 270), (490, 270)))
     f.add(arrow((780, 90), (805, 90), (805, 180), (830, 180)), Line([(780, 270), (805, 270), (805, 180)], arrow_end=False))
@@ -199,21 +199,20 @@ def fig_training(r):
 
 def fig_protocol():
     f = Fig("rf_protocol", 1040, 300)
-    card(f, 10, 10, 330, 125, "Klados", "(semi-simulated, 53 recordings)", ["19 ch, 200 Hz, 27 s; clean EEG and EOG known",
-                                                                            "477 windows + 954 physics mixtures",
-                                                                            "grouped 5-fold split (subject pairs)"])
-    card(f, 355, 10, 330, 125, "OSF", "(real EEG, 27 participants)", ["30 sessions, Fp1 and Fp2 not recorded",
-                                                                      "rest, horizontal, vertical, blink trials",
-                                                                      "train 17 / validation 3 / test 7"])
-    card(f, 700, 10, 330, 125, "Clean-input test", "(Klados clean EEG s)", ["s passed through the whole pipeline",
-                                                                            "VMD recomputed on s",
-                                                                            "report RMS(ŝ − s) / RMS(s)"])
-    card(f, 10, 170, 160, 120, "2-fold pilot", "(held out)", ["folds 0–1, 50 ep", "23 unseen", "recordings"])
-    card(f, 180, 170, 160, 120, "Final model", "(in-sample)", ["all 53 trained", "scored on fold-0", "test (11 rec.)"])
-    card(f, 355, 170, 330, 120, "OSF test participants", "(held out for every model)", ["p01 p04 p12 p18 p21 p23 p24",
-                                                                                         "no clean truth: correlation"])
-    card(f, 700, 170, 330, 120, "Pass criterion", "(preservation)", ["change ≈ 0 for clean input", "(always and gated)"])
-    f.add(arrow((90, 135), (90, 170)), arrow((260, 135), (260, 170)), arrow((520, 135), (520, 170)), arrow((865, 135), (865, 170)))
+    card(f, 10, 10, 330, 125, "Klados", "(semi-simulated, 53 recordings)", ["19 channels, 200 Hz, 27 s each",
+                                                                            "clean EEG and EOG known",
+                                                                            "5 groups, split by person"])
+    card(f, 355, 10, 330, 125, "OSF", "(real EEG, 27 participants)", ["sideways, vertical, blink, rest",
+                                                                      "EOG recorded; no Fp1, Fp2",
+                                                                      "train 17 / tune 3 / test 7"])
+    card(f, 700, 10, 330, 125, "Clean-input test", "(Klados clean EEG s)", ["clean Klados EEG fed in",
+                                                                            "measure how much it changes"])
+    card(f, 10, 170, 330, 120, "Klados test", "(11 recordings)", ["SNR against the clean truth",
+                                                                    "SuperFrontalGAN: in-sample †"])
+    card(f, 355, 170, 330, 120, "OSF test", "(7 unseen people)", ["eye signal left: |r| with EOG",
+                                                                  "change to resting EEG"])
+    card(f, 700, 170, 330, 120, "Pass criterion", "(protect clean EEG)", ["change ≈ 0 for clean input"])
+    f.add(arrow((175, 135), (175, 170)), arrow((520, 135), (520, 170)), arrow((865, 135), (865, 170)))
     save_diagram(f)
 
 
@@ -311,7 +310,7 @@ def _bars(ax, groups, series, values, hatches=None, ylabel="", fmt="{:.1f}", lab
 def fig_klados(r):
     """Held-out comparison on folds 0-1 (same 23 recordings for every method): dSNR and band error."""
     meth = [("ICA+ICLabel", "ica_iclabel"), ("VME-GMETV", "vme_gmetv"), ("Plain VMD", "vmd_plain"),
-            ("SVMD+FCM", "svmd_fcm"), ("CNN-LSTM", "cnn"), ("SuperFrontal GAN", "pilot")]
+            ("SVMD+FCM", "svmd_fcm"), ("CNN-LSTM", "cnn"), ("SuperFrontalGAN", "pilot")]
     free = {"ica_iclabel", "vme_gmetv", "vmd_plain", "svmd_fcm"}
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(WIDE, 2.6))
     for ax, key, lab in ((a1, "dsnr", "ΔSNR (dB, higher is better)"), (a2, "band_mean", "Band-power error (dB, lower is better)")):
@@ -336,12 +335,12 @@ def fig_klados(r):
 def fig_osf(r):
     meth = [("Uncorr.", "raw", "none"), ("ICA+ICLabel", "ica_iclabel", "none"), ("VME-GMETV", "vme_gmetv", "none"),
             ("Plain VMD", "vmd_plain", "none"), ("SVMD+FCM", "svmd_fcm", "none"), ("CNN-LSTM", "cnn", "none"),
-            ("SuperFrontal pilot", "pilot", "none"), ("SuperFrontal final", "final", "none"), ("EOG regr.*", "eog_reg", "none")]
+            ("SuperFrontalGAN", "final", "none"), ("EOG regr.*", "eog_reg", "none")]
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(WIDE, 2.6), gridspec_kw=dict(width_ratios=[1.5, 1]))
     vals = {c: [r.osf(m, f"corr_{k}", md) for _, m, md in meth] for c, k in (("horizontal", "H"), ("vertical", "V"), ("blink", "B"))}
     _bars(a1, [n for n, _, _ in meth], list(vals), vals, ylabel="|r| with EOG (eye left, lower better)", label_rot=35,
           colors=["#4E79A7", "#F28E2B", "#E15759"])
-    a1.legend(loc="upper right"); a1.set_title("(a) Eye signal left on eye trials (no EOG at inference)", loc="left")
+    a1.legend(loc="upper right"); a1.set_title("(a) Eye signal left (no EOG)", loc="left")
     vals = {"rest change": [r.osf(m, "rest_change", md) for _, m, md in meth],
             "rest |r| with EOG": [r.osf(m, "rest_corr_max", md) for _, m, md in meth]}
     _bars(a2, [n for n, _, _ in meth], list(vals), vals, ylabel="Rest trials", label_rot=50, colors=["#76B7B2", "#B07AA1"])
@@ -397,11 +396,11 @@ def fig_regions(r):
         regs = ["frontal", "central", "temporal", "parietal", "occipital", "non-frontal", "whole"]
         rows = r.wh["rows"]
         pick = [("uncorrected", "raw"), ("ASR (k = 20) on the whole head", "ASR k=20 whole head (all 19 ch)"),
-                ("SuperFrontal GAN front, back unchanged", "SF-GAN [none] + back unchanged"),
-                ("SuperFrontal GAN front + ASR k = 20 back", "SF-GAN [none] + ASR k=20 back")]
+                ("SuperFrontalGAN front, back unchanged", "SF-GAN [none] + back unchanged"),
+                ("SuperFrontalGAN front + ASR k = 20 back", "SF-GAN [none] + ASR k=20 back")]
         vals = {lab: [rows[k][g]["snr"] if k in rows else None for g in regs] for lab, k in pick}
         _bars(ax, [g.capitalize() for g in regs], list(vals), vals, ylabel="SNR (dB)")
-        ax.set_title("Klados fold-0 test recordings, all 19 channels (in-sample for the final model)", loc="left")
+        ax.set_title("Klados test recordings, all 19 channels (†)", loc="left")
     else:
         rs = r.asr["part2_12ch"]["region_snr"]
         keep = ["Contaminated input", "ASR (standard)", "rASR", "E-ASR", "ASR-DBSCAN"]
@@ -420,8 +419,8 @@ def fig_main(r):
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(WIDE, 2.5), gridspec_kw=dict(width_ratios=[1.25, 1]))
     pts = [("ICA+ICLabel", "ica_iclabel", "always", "#9C755F", "D"), ("VME-GMETV", "vme_gmetv", "always", "#E15759", "P"),
            ("Plain VMD", "vmd_plain", "always", "#F28E2B", "s"), ("SVMD+FCM", "svmd_fcm", "always", "#EDC948", "^"),
-           ("CNN-LSTM (held out)", "cnn", "always", "#76B7B2", "X"), ("SuperFrontal pilot (held out)", "pilot", "always", "#A0CBE8", "o"),
-           ("SuperFrontal final †", "final", "always", "#4E79A7", "o"), ("SuperFrontal final, gated †", "final", "gated", "#4E79A7", "o")]
+           ("CNN-LSTM", "cnn", "always", "#76B7B2", "X"),
+           ("SuperFrontalGAN †", "final", "always", "#4E79A7", "o"), ("SuperFrontalGAN, gated †", "final", "gated", "#4E79A7", "o")]
     for lab, m, tag, col, mk in pts:
         fo = {} if m == "final" else dict(folds=(0,))
         y = r.kl(m, tag=tag, **fo)
@@ -430,7 +429,7 @@ def fig_main(r):
     a1.axhline(r.kl("raw", folds=(0,)), color="#9A9A9A", lw=0.8, ls=":", label="uncorrected")
     a1.set_xlabel("Change to clean EEG (%, lower is better)"); a1.set_ylabel("Klados SNR (dB, higher is better)")
     a1.set_xlim(-4, 80); a1.set_ylim(-5, 15.5); a1.legend(fontsize=5.6, loc="upper right", ncol=2)
-    a1.set_title("(a) Removal against damage, fold-0 test recordings", loc="left")
+    a1.set_title("(a) Removal against damage (Klados test)", loc="left")
     if r.wh:
         W = r.wh["rows"]
         bars = [("Uncorrected", "raw", "#BAB0AC"), ("ASR, whole head", "ASR k=20 whole head (all 19 ch)", "#E15759"),
@@ -446,7 +445,7 @@ def fig_main(r):
         a2.set_xticks(xs); a2.set_xticklabels(["Frontal (7 ch)", "Whole head (19 ch)"]); a2.axhline(0, color="black", lw=0.6)
         a2.set_ylabel("SNR (dB)"); a2.legend(fontsize=5.6, loc="upper left", ncol=1)
         a2.set_ylim(min(-5, W["raw"]["frontal"]["snr"] - 1), max(W["SF-GAN [real] + ASR k=20 back"]["frontal"]["snr"], 1) * 1.45)
-        a2.set_title("(b) Regional design against whole-head ASR †", loc="left")
+        a2.set_title("(b) Regional design against whole-head ASR", loc="left")
     fig.tight_layout(w_pad=1.5)
     savefig(fig, "rf_main")
 

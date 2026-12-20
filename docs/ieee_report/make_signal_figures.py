@@ -6,10 +6,10 @@ trace here is held out. Per condition the saved window is the middle eye/rest wi
 
 Figures (figures/final/*.png, figure_sources/final/*.svg):
   rf_sig_osf        horizontal, vertical, blink and rest windows on F7 and F8: before, after (no EOG, estimated EOG),
-                    shaded where SuperFrontal GAN removed signal, EOG trace underneath
+                    shaded where SuperFrontalGAN removed signal, EOG trace underneath
   rf_sig_rest       resting EEG before/after on F7/F8, its spectrum, and per-participant rest change (always/gated)
   rf_sig_klados     a held-out Klados window on Fp1 and F8 with the clean truth
-  rf_sig_compare    SuperFrontal GAN against the CNN-LSTM on the same horizontal and blink windows
+  rf_sig_compare    SuperFrontalGAN against the CNN-LSTM on the same horizontal and blink windows
   rf_participants   per-participant eye signal left on OSF (uncorrected -> final model, no EOG)
 """
 import json
@@ -47,7 +47,7 @@ def load():
 
 
 def removal_spans(x, y, min_uv=5.0, frac=0.2, smooth=0.25):
-    """Sample spans where SuperFrontal GAN removed signal: smoothed |x - y| above max(min_uv, frac * its max)."""
+    """Sample spans where SuperFrontalGAN removed signal: smoothed |x - y| above max(min_uv, frac * its max)."""
     d = np.abs(np.asarray(x) - np.asarray(y))
     k = max(1, int(smooth * FS)); env = np.convolve(d, np.ones(k) / k, mode="same")
     on = env > max(min_uv, frac * env.max())
@@ -149,8 +149,8 @@ def fig_klados(ex):
         a = ax[0, col]
         a.plot(t, x[ch], color=C["before"], lw=0.8, label="contaminated x")
         a.plot(t, s[ch], color=C["clean"], lw=1.6, alpha=0.45, label="clean truth s")
-        a.plot(t, yn[ch], color=C["none"], lw=0.8, label="SuperFrontal GAN, no EOG")
-        a.plot(t, yr[ch], color=C["real"], lw=0.7, ls="--", label="SuperFrontal GAN, real EOG")
+        a.plot(t, yn[ch], color=C["none"], lw=0.8, label="SuperFrontalGAN, no EOG")
+        a.plot(t, yr[ch], color=C["real"], lw=0.7, ls="--", label="SuperFrontalGAN, real EOG")
         snr = lambda y: 10 * np.log10((s[ch] ** 2).sum() / ((y - s[ch]) ** 2).sum())  # noqa: E731
         a.set_title(f"{NAMES[ch]}: SNR {snr(x[ch]):.1f} → {snr(yn[ch]):.1f} dB (no EOG), {snr(ye[ch]):.1f} (est.), "
                     f"{snr(yr[ch]):.1f} (real)", loc="left", fontsize=7)
@@ -174,7 +174,7 @@ def fig_compare(ex, cn):
         r_ = lambda v: abs(np.corrcoef(v, eog)[0, 1])  # noqa: E731
         a.plot(t, x, color=C["before"], lw=0.8, label=f"before (|r| {r_(x):.2f})")
         a.plot(t, yc, color=C["cnn"], lw=0.8, label=f"CNN-LSTM (|r| {r_(yc):.2f})")
-        a.plot(t, y, color=C["none"], lw=0.9, label=f"SuperFrontal GAN (|r| {r_(y):.2f})")
+        a.plot(t, y, color=C["none"], lw=0.9, label=f"SuperFrontalGAN (|r| {r_(y):.2f})")
         a.set_title(f"{title}, no EOG at inference", loc="left"); a.set_xlabel("Time (s)")
         a.legend(fontsize=6.3, loc="upper right")
     ax[0].set_ylabel("µV")
@@ -192,7 +192,7 @@ def fig_participants(r):
             a.plot([raw[p], fin[p]], [yv, yv], color="#BAB0AC", lw=1.2, zorder=1)
         a.scatter([raw[p] for p in parts], ys, color=C["before"], s=16, zorder=2, label="uncorrected")
         a.scatter([cnn[p] for p in parts], ys, color=C["cnn"], s=14, marker="D", zorder=2, label="CNN-LSTM")
-        a.scatter([fin[p] for p in parts], ys, color=C["none"], s=18, zorder=3, label="SuperFrontal GAN final")
+        a.scatter([fin[p] for p in parts], ys, color=C["none"], s=18, zorder=3, label="SuperFrontalGAN")
         a.set_title(title, loc="left"); a.set_xlabel("|r| with EOG (no EOG input)"); a.set_xlim(0, 1)
         a.set_yticks(ys); a.set_yticklabels(parts, fontsize=6.5)
     ax[0].legend(fontsize=6.3, loc="lower right")
