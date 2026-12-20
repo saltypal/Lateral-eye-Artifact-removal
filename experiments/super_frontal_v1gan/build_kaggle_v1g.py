@@ -22,7 +22,7 @@ REPO = "https://github.com/saltypal/Lateral-eye-Artifact-removal.git"
 FILES = ["common_v1g.py", "prep_v1g.py", "models_v1g.py", "score_v1g.py", "train_v1g.py", "train_v2.py", "baselines_v1g.py",
          "klados_folds.py", "tv.py", "osf_split.json", "sfdata/__init__.py", "sfdata/data.py", "sfdata/osf_reader.py",
          "sfdata/vme_gmetv.py", "sfdata/sf21_model.py", "posteval_v1g.py", "posteval_v2.py", "models_v3.py", "train_v3.py", "wholehead_v3.py",
-         "asr_plugin_example.py", "baselines_v4.py"]
+         "asr_plugin_example.py", "baselines_v4.py", "examples_v3.py"]
 
 SETUP = r'''import base64, hashlib, io, json, os, platform, subprocess, sys, time, zipfile
 from pathlib import Path
@@ -252,6 +252,13 @@ def stages():
                            wholehead_folds_cell()]),
         "whr3c": dict(user=USERS["a"], slug="sf3-wholehead-r3c", title="SF3 Wholehead R3c", gpu=False, datasets=[DATASET],
                       kernels=[f'{USERS["a"]}/sf3-final-r3c'], cells=[prep_cell("3_500"), wholehead_cell("final")]),
+        "ex3": dict(user=USERS["a"], slug="sf3-examples-r3c", title="SF3 Examples R3c", gpu=False, datasets=[DATASET],
+                    kernels=[f'{USERS["a"]}/sf3-final-r3c'],
+                    cells=[prep_cell("3_500"),
+                           'import glob\n'
+                           'src = sorted(glob.glob("/kaggle/input/**/final/gan3_snrbest.pt", recursive=True))[0].rsplit("/", 1)[0]; print("model", src)\n'
+                           'run([sys.executable, "-u", "-W", "ignore", "examples_v3.py", "--prep", "/kaggle/tmp/prep", "--run", src,\n'
+                           '     "--out", "/kaggle/working/examples.json"], "examples.log")\n']),
         "base4": dict(user=USERS["c"], slug="sf3-baselines-v4", title="SF3 Baselines V4", gpu=False, datasets=[DATASET],
                       kernels=[], cells=[prep_cell("", no_vmd=True),
                                          'subprocess.run([sys.executable, "-m", "pip", "install", "-q", "scikit-fuzzy", "mne", "mne-icalabel"], check=True)\n'
