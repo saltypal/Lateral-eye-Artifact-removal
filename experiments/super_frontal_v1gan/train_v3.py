@@ -216,6 +216,12 @@ def train_arm(name, data, args, rng, log):
             bad += 1
         if msnr > best["snr"][0]:
             best["snr"] = (msnr, copy.deepcopy(E.state_dict()), ep)
+        cd = getattr(args, "ckpt_dir", None)
+        if cd is not None and (ep + 1) % 10 == 0:  # crash insurance: latest EMA + best-SNR weights every 10 epochs
+            torch.save(E.state_dict(), Path(cd) / f"{name}_last.pt")
+            if best["snr"][1] is not None:
+                torch.save(best["snr"][1], Path(cd) / f"{name}_snrbest.pt")
+            log(f"{name} checkpoint saved at epoch {ep}")
         if (bad >= args.patience and ep + 1 >= args.min_epochs) or time.time() - t0 > args.budget_min * 60:
             break
     best["last"] = (None, copy.deepcopy(E.state_dict()), ep)
@@ -277,6 +283,7 @@ def main():
             det_res["fire_klados_phys"] = float((detect(det, data.k["test_phys"]) >= theta).mean())
             (out / "detector.json").write_text(json.dumps(det_res, indent=1)); torch.save(det.state_dict(), out / "detector.pt")
             for name in arms:
+                a.ckpt_dir = out
                 models, res = train_arm(name, data, a, rng, log)
                 spec = {**ARMS[name], "name": name}
                 for tag, (M, ep_) in models.items():

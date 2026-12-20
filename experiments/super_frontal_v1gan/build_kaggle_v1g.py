@@ -230,6 +230,8 @@ def stages():
                      kernels=[f'{USERS["a"]}/sf3-final-r2'], cells=[prep_cell("3_500"), resume_cell("final", epochs=150)]),
         "wh": dict(user=USERS["a"], slug="sf3-wholehead", title="SF3 Wholehead", gpu=False, datasets=[DATASET],
                    kernels=[f'{USERS["a"]}/sf3-final-r2'], cells=[prep_cell("3_500"), wholehead_cell("final")]),
+        "v3r3c": dict(user=USERS["a"], slug="sf3-final-r3c", title="SF3 Final R3c", gpu=True, datasets=[DATASET],
+                      kernels=[f'{USERS["a"]}/sf3-final-r2'], cells=[prep_cell("3_500"), resume_cell("final", epochs=250, budget=330)]),
         "v3r3b": dict(user=USERS["a"], slug="sf3-final-r3b", title="SF3 Final R3b", gpu=True, datasets=[DATASET],
                       kernels=[f'{USERS["a"]}/sf3-final-r2'],
                       cells=[prep_cell("3_500"), resume_cell("final", epochs=150, extra=("--multi_gpu", "--bk", "32", "--be", "24", "--br", "16"))]),
