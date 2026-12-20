@@ -64,8 +64,8 @@ def removal_spans(x, y, min_uv=5.0, frac=0.2, smooth=0.25):
 
 def fig_osf(ex):
     t = np.arange(1024) / FS
-    fig = plt.figure(figsize=(7.16, 8.8))
-    gs = fig.add_gridspec(len(COND) * 3, 2, height_ratios=[3, 1, 0.62] * len(COND), hspace=0.06, wspace=0.12)
+    fig = plt.figure(figsize=(7.16, 6.0))
+    gs = fig.add_gridspec(len(COND) * 3, 2, height_ratios=[3, 1, 0.5] * len(COND), hspace=0.08, wspace=0.12)
     for r, (key, title, eog_i) in enumerate(COND):
         e0 = ex["none"][key]
         x = np.array(e0["x"]); eog = np.array(e0["eog"])[eog_i]
@@ -101,14 +101,14 @@ def fig_osf(ex):
     h, l = fig.axes[0].get_legend_handles_labels()
     h.append(plt.Rectangle((0, 0), 1, 1, color=C["shade"], alpha=0.35)); l.append("removal active (no EOG)")
     fig.legend(h, l, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 0.995), fontsize=7)
-    fig.subplots_adjust(top=0.955)
+    fig.subplots_adjust(top=0.92)
     savefig(fig, "rf_sig_osf")
 
 
 def fig_rest(ex, r):
     e = ex["none"]["osf_rest"]; x = np.array(e["x"]); y = np.array(e["y"]); m = np.array(e["mask"])
     t = np.arange(1024) / FS
-    fig = plt.figure(figsize=(7.16, 2.5))
+    fig = plt.figure(figsize=(7.16, 2.2))
     gs = fig.add_gridspec(1, 3, width_ratios=[1.6, 1, 1.15], wspace=0.35)
     ax = fig.add_subplot(gs[0])
     for k, (ch, off) in enumerate(((F7, 0), (F8, -30))):

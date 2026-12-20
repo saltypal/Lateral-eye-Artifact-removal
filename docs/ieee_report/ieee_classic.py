@@ -86,18 +86,21 @@ class Classic(IEEE):
 
     # ------------------------------------------------------------------ body
     def h1(self, text):
+        self._leave_wide()
         p = self.doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.space_before = Pt(8); p.paragraph_format.space_after = Pt(4); p.paragraph_format.keep_with_next = True
         self._n1 += 1; self._n2 = 0
         _font(p.add_run(f"{ROMAN[self._n1 - 1]}. "), 10); _font(p.add_run(text), 10, caps=True)
 
     def h2(self, text):
+        self._leave_wide()
         p = self.doc.add_paragraph()
         p.paragraph_format.space_before = Pt(4); p.paragraph_format.space_after = Pt(2); p.paragraph_format.keep_with_next = True
         _font(p.add_run(f"{chr(65 + self._n2)}. {text}"), 10, italic=True)
         self._n2 += 1
 
     def h3(self, text):
+        self._leave_wide()
         p = self.doc.add_paragraph(); p.paragraph_format.keep_with_next = True
         _font(p.add_run(text), 10, italic=True)
 
@@ -107,12 +110,15 @@ class Classic(IEEE):
         _font(p.add_run(text), 10, caps=True)
 
     def para(self, text, first=False):
+        self._leave_wide()
         return super().para(text, indent=not first)
 
     def bullets(self, items):
+        self._leave_wide()
         super().bullets(items, 10)
 
     def equation(self, text):
+        self._leave_wide()
         self.eq += 1
         p = self._p("Equation"); p.paragraph_format.space_before = Pt(3)
         self._rich(p, "\t" + text); _font(p.add_run(f"\t({self.eq})"), 10)
@@ -122,12 +128,18 @@ class Classic(IEEE):
 
     # ------------------------------------------------------------------ floats
     def _wide_on(self, wide):
-        if wide:
-            self.one_col()
+        """Back-to-back wide items share one single-column section; the two-column layout comes back lazily."""
+        if wide and not getattr(self, "_in_wide", False):
+            self.one_col(); self._in_wide = True
+        elif not wide:
+            self._leave_wide()
 
     def _wide_off(self, wide):
-        if wide:
-            self.two_col()
+        pass
+
+    def _leave_wide(self):
+        if getattr(self, "_in_wide", False):
+            self.two_col(); self._in_wide = False
 
     def figure(self, path, caption, width=3.45, wide=False):
         self._wide_on(wide)
@@ -146,4 +158,5 @@ class Classic(IEEE):
         return self.tab
 
     def references(self, refs):
+        self._leave_wide()
         super().references([re.sub(r"^\[\d+\]\s*", "", r) for r in refs])

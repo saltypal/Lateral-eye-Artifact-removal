@@ -273,7 +273,7 @@ def fig_autovmd(r):
     a1.set_xscale("log"); a1.set_xlabel("Bandwidth penalty α"); a1.set_ylabel("Score J = capture − false")
     if lone:
         a1.text(2000, 0.06, "K = " + ", ".join(map(str, lone)), ha="center", fontsize=6.5)
-    a1.set_ylim(-0.08, 0.88); a1.set_xlim(None, max(al) * 1.6); a1.set_title("(a) Score per setting (open: excluded)", loc="left")
+    a1.set_ylim(-0.08, 0.88); a1.set_xlim(None, max(al) * 1.6); a1.set_title("(a) autoVMD score per setting (open: excluded)", loc="left")
     for v in tab.values():
         ok = v["cap_rate"] <= .05 and v["residual"] <= .05
         a2.plot(v["false_rest"], v["capture"], "o" if ok else "x", ms=4, mfc="#4E79A7" if ok else "none",
@@ -460,6 +460,139 @@ def fig_gates(r):
     savefig(fig, "rf_gates")
 
 
+
+# ------------------------------------------------------------------------------------------ extra result plots
+MC = {"raw": "#BAB0AC", "ica_iclabel": "#9C755F", "vme_gmetv": "#E15759", "vmd_plain": "#F28E2B", "svmd_fcm": "#EDC948",
+      "cnn": "#76B7B2", "final": "#4E79A7"}
+MN = {"raw": "Uncorrected", "ica_iclabel": "ICA+ICLabel", "vme_gmetv": "VME-GMETV", "vmd_plain": "Plain VMD",
+      "svmd_fcm": "SVMD+FCM", "cnn": "CNN-LSTM", "final": "SuperFrontalGAN"}
+
+
+def fig_recs(r):
+    """SNR per Klados test recording for every EEG-only method (fold-0 recordings; SuperFrontalGAN in-sample)."""
+    ms = ["raw", "ica_iclabel", "vme_gmetv", "vmd_plain", "svmd_fcm", "cnn", "final"]
+    fig, ax = plt.subplots(figsize=(COL, 2.4))
+    rng = np.random.default_rng(0)
+    for i, m in enumerate(ms):
+        v = list(r.kl_rec(m, folds=(0,)).values())
+        ax.scatter(i + rng.uniform(-0.18, 0.18, len(v)), v, s=11, color=MC[m], alpha=0.85, lw=0)
+        ax.plot([i - 0.28, i + 0.28], [np.mean(v)] * 2, color="black", lw=1.2)
+    ax.set_xticks(range(len(ms))); ax.set_xticklabels([MN[m] + (" †" if m == "final" else "") for m in ms],
+                                                      rotation=35, ha="right", rotation_mode="anchor")
+    ax.set_ylabel("Klados SNR per recording (dB)"); ax.axhline(0, color="#9A9A9A", lw=0.6, ls=":")
+    savefig(fig, "rf_recs")
+
+
+def fig_bands(r):
+    """Band-power error per frequency band on the Klados test recordings."""
+    ms = ["ica_iclabel", "vme_gmetv", "vmd_plain", "svmd_fcm", "cnn", "final"]
+    bands = [("band_delta", "δ"), ("band_theta", "θ"), ("band_alpha", "α"), ("band_beta", "β"), ("band_gamma", "γ")]
+    fig, ax = plt.subplots(figsize=(COL, 2.3))
+    xs = np.arange(len(bands)); w = 0.8 / len(ms)
+    for i, m in enumerate(ms):
+        fo = {} if m == "final" else dict(folds=(0,))
+        v = [r.kl(m, b, **fo) for b, _ in bands]
+        ax.bar(xs - 0.4 + w * (i + 0.5), v, w * 0.92, color=MC[m], label=MN[m] + (" †" if m == "final" else ""))
+    ax.set_yscale("log"); ax.set_xticks(xs); ax.set_xticklabels([n for _, n in bands])
+    ax.set_ylabel("Band-power error (dB, lower better)"); ax.legend(fontsize=5.6, ncol=2, loc="upper right")
+    ax.set_ylim(None, ax.get_ylim()[1] * 8)
+    savefig(fig, "rf_bands")
+
+
+def fig_cost(r):
+    """Run time per window against change to clean EEG."""
+    rows = [(m, r.ms(m), 100 * r.clean_input(m)[0]) for m in ("ica_iclabel", "vme_gmetv", "vmd_plain", "svmd_fcm")]
+    if r.wh:
+        sf = 1000 * r.wh["seconds"]["sfgan_none_per_window"] + r.ms("vmd_plain")
+        rows.append(("final", sf, 100 * r.clean_input("final")[0]))
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(COL, 2.2), sharey=True)
+    ys = np.arange(len(rows))
+    for y, (m, t, c) in zip(ys, rows):
+        a1.barh(y, t, color=MC[m]); a2.barh(y, max(c, 0.05), color=MC[m])
+        a1.text(t * 1.08, y, f"{t:.0f}", va="center", fontsize=5.8); a2.text(max(c, 0.05) * 1.15, y, f"{c:.2g}", va="center", fontsize=5.8)
+    a1.set_yticks(ys); a1.set_yticklabels([MN[m] for m, _, _ in rows]); a1.set_xscale("log"); a2.set_xscale("log")
+    a1.set_xlim(50, 12000); a2.set_xlim(0.02, 400)
+    a1.set_xlabel("ms per window (CPU)"); a2.set_xlabel("Clean EEG change (%)")
+    a1.set_title("(a) Run time", loc="left"); a2.set_title("(b) Damage", loc="left")
+    fig.tight_layout(w_pad=0.6)
+    savefig(fig, "rf_cost")
+
+
+def fig_detector(r):
+    """Detector firing rate per condition."""
+    d = r.final_det; fr = d["osf_test"]["fire_rate"]; kt = d["klados_test"]
+    items = [("OSF rest", fr["rest"], "#76B7B2"), ("OSF sideways", fr["H"], "#4E79A7"), ("OSF vertical", fr["V"], "#F28E2B"),
+             ("OSF blink", fr["B"], "#E15759"), ("Klados clean", kt["fire_clean"], "#59A14F"),
+             ("Klados with artifact", kt["fire_contaminated"], "#B07AA1")]
+    fig, ax = plt.subplots(figsize=(COL, 2.0))
+    for i, (n, v, c) in enumerate(items):
+        ax.bar(i, 100 * v, 0.7, color=c); ax.text(i, 100 * v + 2, f"{100 * v:.0f}", ha="center", fontsize=6)
+    ax.set_xticks(range(len(items))); ax.set_xticklabels([n for n, _, _ in items], rotation=30, ha="right", rotation_mode="anchor")
+    ax.set_ylabel("Windows corrected (%)"); ax.set_ylim(0, 112)
+    savefig(fig, "rf_detector")
+
+
+def fig_asr_k(r):
+    """Whole-head SNR and clean-EEG change against the ASR cutoff k."""
+    if not r.wh:
+        return
+    W = r.wh["rows"]; ks = [10, 15, 20, 30]; ci = r.wh["clean_input_change"]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(COL, 2.1))
+    a1.plot(ks, [W[f"ASR k={k} whole head (all 19 ch)"]["whole"]["snr"] for k in ks], "o-", color="#E15759", ms=4, label="ASR, whole head")
+    for md, col, lab in (("none", "#4E79A7", "regional, no EOG"), ("est", "#B07AA1", "regional, est. EOG"), ("real", "#59A14F", "regional, real EOG")):
+        a1.plot(ks, [W[f"SF-GAN [{md}] + ASR k={k} back"]["whole"]["snr"] for k in ks], "o-", color=col, ms=4, label=lab)
+    a1.set_xlabel("ASR cutoff k"); a1.set_ylabel("Whole-head SNR (dB)"); a1.set_ylim(5, 17.8); a1.legend(fontsize=5.0, loc="upper left", ncol=2)
+    a1.set_title("(a) SNR (†)", loc="left")
+    a2.plot(ks, [100 * ci[f"ASR k={k} front"] for k in ks], "o-", color="#E15759", ms=4, label="ASR, front")
+    a2.plot(ks, [100 * ci[f"ASR k={k} back"] for k in ks], "s--", color="#F28E2B", ms=4, label="ASR, back")
+    a2.axhline(100 * r.clean_input("final")[0], color="#4E79A7", lw=1.2, label="SuperFrontalGAN, front")
+    a2.set_xlabel("ASR cutoff k"); a2.set_ylabel("Clean EEG change (%)"); a2.legend(fontsize=5.3)
+    a2.set_title("(b) Damage", loc="left")
+    fig.tight_layout(w_pad=0.8)
+    savefig(fig, "rf_asr_k")
+
+
+REGIONS = {"frontal": ["Fp1", "Fp2", "F3", "F4", "F7", "F8", "Fz"], "central": ["C3", "C4", "Cz"],
+           "temporal": ["T3", "T4", "T5", "T6"], "parietal": ["P3", "P4", "Pz"], "occipital": ["O1", "O2"]}
+RCOL = {"frontal": "#4E79A7", "central": "#59A14F", "temporal": "#F28E2B", "parietal": "#B07AA1", "occipital": "#E15759"}
+
+
+def fig_electrodes(r):
+    """10-20 layout: regions and the method used in each; input and output SNR per region (whole-head result)."""
+    import mne
+    names = [c for g in REGIONS.values() for c in g]
+    info = mne.create_info(names, 200, "eeg"); info.set_montage("standard_1020")
+    pos = np.array([info["chs"][i]["loc"][:2] for i in range(len(names))])
+    from mne.viz.topomap import _get_pos_outlines  # noqa: F401  (layout helper, used below via plot_topomap)
+    fig, ax = plt.subplots(1, 4, figsize=(WIDE, 2.3))
+    # (a) regions
+    mne.viz.plot_topomap(np.zeros(len(names)), info, axes=ax[0], show=False, cmap="Greys", vlim=(0, 1), contours=0,
+                         sensors=False)
+    xy = {n: p for n, p in zip(names, mne.viz.topomap._prepare_topomap_3d(info, "eeg")[0] if False else [None] * 0)}
+    im_pos = mne.channels.layout._find_topomap_coords(info, picks=list(range(len(names))))
+    for reg, chs in REGIONS.items():
+        for c in chs:
+            x, y = im_pos[names.index(c)]
+            ax[0].scatter(x, y, s=80, color=RCOL[reg], edgecolor="white", lw=0.8, zorder=5)
+            ax[0].text(x, y, c, ha="center", va="center", fontsize=4.0, color="white", fontweight="bold", zorder=6)
+    from matplotlib.patches import Patch
+    hd = [Patch(color=RCOL["frontal"], label="frontal: SuperFrontalGAN")] + \
+         [Patch(color=RCOL[g], label=f"{g}: ASR") for g in ("central", "temporal", "parietal", "occipital")]
+    ax[0].legend(handles=hd, fontsize=4.6, loc="upper center", bbox_to_anchor=(0.5, 0.02), ncol=2, frameon=False)
+    ax[0].set_title("(a) Regions", loc="left")
+    if r.wh:
+        W = r.wh["rows"]
+        for a, key, ttl in ((ax[1], "raw", "(b) Input"), (ax[2], "ASR k=20 whole head (all 19 ch)", "(c) ASR, whole head"),
+                            (ax[3], "SF-GAN [none] + ASR k=20 back", "(d) Regional, no EOG †")):
+            v = np.array([W[key][g]["snr"] for g, chs in REGIONS.items() for _ in chs])
+            im, _ = mne.viz.plot_topomap(v, info, axes=a, show=False, cmap="viridis", vlim=(-4, 14), contours=0,
+                                         sensors=False, names=names)
+            for t in a.texts:
+                t.set_fontsize(4.2)
+            a.set_title(ttl, loc="left")
+        cb = fig.colorbar(im, ax=list(ax[1:]), shrink=0.7, pad=0.02); cb.ax.tick_params(labelsize=6); cb.set_label("SNR (dB)", fontsize=6.5)
+    savefig(fig, "rf_electrodes")
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--final", default=None); ap.add_argument("--wholehead", default=None)
@@ -468,7 +601,7 @@ def main():
     FIG.mkdir(parents=True, exist_ok=True); SRC.mkdir(parents=True, exist_ok=True)
     r = Results(a.final, wholehead=a.wholehead)
     fig_regional(); fig_frontal(); fig_networks(); fig_training(r); fig_protocol()
-    fig_autovmd(r); fig_main(r); fig_klados(r); fig_osf(r); fig_gating(r); fig_curves(r); fig_regions(r); fig_gates(r)
+    fig_autovmd(r); fig_electrodes(r); fig_main(r); fig_recs(r); fig_bands(r); fig_cost(r); fig_detector(r); fig_asr_k(r); fig_klados(r); fig_osf(r); fig_gating(r); fig_curves(r); fig_regions(r); fig_gates(r)
     import make_signal_figures
     make_signal_figures.main(r)
     if Path(a.klados).exists():
