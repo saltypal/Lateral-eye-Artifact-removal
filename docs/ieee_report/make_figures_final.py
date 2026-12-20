@@ -192,7 +192,7 @@ def fig_training(r):
         f.add(Box(X(e0), 370, X(e1) - X(e0), 38, rounded=False, sw=1.3), Text(X(e0) + 3, 370, X(e1) - X(e0) - 6, 38, lr, size=12.5))
     f.add(Text(10, 420, 1020, 20, "Evaluation uses EMA weights (decay 0.998). Each stage keeps two checkpoints (best pre-registered "
                                   "score, best validation SNR)", size=12.5, align="left"))
-    f.add(Text(10, 440, 1020, 20, "and the next stage resumes from the best-SNR weights. Dashed: stage still running.",
+    f.add(Text(10, 440, 1020, 20, "and the next stage resumes from the best-SNR weights. The final model is the best-SNR checkpoint of r3c.",
                size=12.5, align="left"))
     save_diagram(f)
 
@@ -286,7 +286,7 @@ def fig_autovmd(r):
     savefig(fig, "rf_autovmd")
 
 
-def _bars(ax, groups, series, values, hatches=None, ylabel="", fmt="{:.1f}", label_rot=0, colors=None):
+def _bars(ax, groups, series, values, hatches=None, ylabel="", fmt="{:.1f}", label_rot=0, colors=None, show_na=True):
     """groups on x; series as side-by-side bars. values[s][g] may be None (drawn as 'n/a')."""
     n = len(series); wdt = 0.8 / n; xs = np.arange(len(groups))
     fills = colors or PAL
@@ -297,29 +297,35 @@ def _bars(ax, groups, series, values, hatches=None, ylabel="", fmt="{:.1f}", lab
             v = values[s][j]
             xx = xs[j] - 0.4 + wdt * (i + 0.5)
             if v is None:
+                if not show_na:
+                    continue
                 ax.text(xx, 0, "n/a", ha="center", va="bottom", fontsize=5.5, rotation=90)
                 continue
             ax.bar(xx, v, wdt * 0.92, color=fills[i % len(fills)], edgecolor="white", lw=0.4,
                    hatch=(hatches or {}).get(s, hat[i % len(hat)]), label=s if s not in seen else None)
             seen.add(s)
-    ax.set_xticks(xs); ax.set_xticklabels(groups, rotation=label_rot); ax.set_ylabel(ylabel)
+    ax.set_xticks(xs); ax.set_xticklabels(groups, rotation=label_rot, ha="right" if label_rot else "center", rotation_mode="anchor"); ax.set_ylabel(ylabel)
     ax.axhline(0, color="black", lw=0.6)
 
 
 def fig_klados(r):
     """Held-out comparison on folds 0-1 (same 23 recordings for every method): dSNR and band error."""
-    meth = [("VME-GMETV", "vme_gmetv"), ("CNN-LSTM", "cnn"), ("SuperFrontal GAN", "pilot")]
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(WIDE, 2.3))
+    meth = [("ICA+ICLabel", "ica_iclabel"), ("VME-GMETV", "vme_gmetv"), ("Plain VMD", "vmd_plain"),
+            ("SVMD+FCM", "svmd_fcm"), ("CNN-LSTM", "cnn"), ("SuperFrontal GAN", "pilot")]
+    free = {"ica_iclabel", "vme_gmetv", "vmd_plain", "svmd_fcm"}
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(WIDE, 2.6))
     for ax, key, lab in ((a1, "dsnr", "ΔSNR (dB, higher is better)"), (a2, "band_mean", "Band-power error (dB, lower is better)")):
         vals = {}
         for md in MODES:
-            vals[MODE_LABEL[md]] = [None if (m == "vme_gmetv" and md != "none") else r.kl(m, key, md) for _, m in meth]
-        _bars(ax, [n for n, _ in meth], [MODE_LABEL[m] for m in MODES], vals, ylabel=lab, colors=[GREY[m] for m in MODES])
+            vals[MODE_LABEL[md]] = [None if (m in free and md != "none") else r.kl(m, key, md) for _, m in meth]
+        _bars(ax, [n for n, _ in meth], [MODE_LABEL[m] for m in MODES], vals, ylabel=lab, colors=[GREY[m] for m in MODES],
+              label_rot=25, show_na=False)
         ref = r.kl("eog_reg", key)
         ax.axhline(ref, color="#333333", lw=0.8, ls="--", label="EOG regression (oracle)")
         if key == "band_mean":
             raw = r.kl("raw", key); ax.axhline(raw, color="#E15759", lw=0.9, ls=":", label="uncorrected")
-            ax.legend(loc="upper right", bbox_to_anchor=(1.0, 0.93))
+            ax.set_ylim(0, max(v for vv in vals.values() for v in vv if v is not None) * 1.75)
+            ax.legend(loc="upper right", ncol=2, fontsize=6.0)
     a1.set_ylim(0, r.kl("eog_reg", "dsnr") * 1.25)
     a1.legend(loc="upper left", ncol=2)
     a1.set_title("(a) SNR improvement", loc="left"); a2.set_title("(b) Neural preservation (δ–γ)", loc="left")
@@ -328,17 +334,18 @@ def fig_klados(r):
 
 
 def fig_osf(r):
-    meth = [("Uncorr.", "raw", "none"), ("VME-GMETV", "vme_gmetv", "none"), ("CNN-LSTM", "cnn", "none"),
-            ("SuperFrontal GAN pilot", "pilot", "none"), (f"SuperFrontal GAN final", "final", "none"), ("EOG regr.*", "eog_reg", "none")]
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(WIDE, 2.3), gridspec_kw=dict(width_ratios=[1.5, 1]))
+    meth = [("Uncorr.", "raw", "none"), ("ICA+ICLabel", "ica_iclabel", "none"), ("VME-GMETV", "vme_gmetv", "none"),
+            ("Plain VMD", "vmd_plain", "none"), ("SVMD+FCM", "svmd_fcm", "none"), ("CNN-LSTM", "cnn", "none"),
+            ("SuperFrontal pilot", "pilot", "none"), ("SuperFrontal final", "final", "none"), ("EOG regr.*", "eog_reg", "none")]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(WIDE, 2.6), gridspec_kw=dict(width_ratios=[1.5, 1]))
     vals = {c: [r.osf(m, f"corr_{k}", md) for _, m, md in meth] for c, k in (("horizontal", "H"), ("vertical", "V"), ("blink", "B"))}
-    _bars(a1, [n for n, _, _ in meth], list(vals), vals, ylabel="|r| with EOG (eye left, lower better)", label_rot=20,
+    _bars(a1, [n for n, _, _ in meth], list(vals), vals, ylabel="|r| with EOG (eye left, lower better)", label_rot=35,
           colors=["#4E79A7", "#F28E2B", "#E15759"])
     a1.legend(loc="upper right"); a1.set_title("(a) Eye signal left on eye trials (no EOG at inference)", loc="left")
     vals = {"rest change": [r.osf(m, "rest_change", md) for _, m, md in meth],
             "rest |r| with EOG": [r.osf(m, "rest_corr_max", md) for _, m, md in meth]}
-    _bars(a2, [n for n, _, _ in meth], list(vals), vals, ylabel="Rest trials", label_rot=20, colors=["#76B7B2", "#B07AA1"])
-    a2.legend(loc="upper left"); a2.set_title("(b) Rest trials (preservation)", loc="left")
+    _bars(a2, [n for n, _, _ in meth], list(vals), vals, ylabel="Rest trials", label_rot=50, colors=["#76B7B2", "#B07AA1"])
+    a2.set_ylim(0, 1.0); a2.legend(loc="upper left", ncol=2, fontsize=6.0); a2.set_title("(b) Rest trials (preservation)", loc="left")
     fig.tight_layout(w_pad=1.5)
     savefig(fig, "rf_osf")
 
@@ -389,7 +396,8 @@ def fig_regions(r):
     if r.wh:
         regs = ["frontal", "central", "temporal", "parietal", "occipital", "non-frontal", "whole"]
         rows = r.wh["rows"]
-        pick = [("uncorrected", "raw"), ("SuperFrontal GAN front, back unchanged", "SF-GAN [none] + back unchanged"),
+        pick = [("uncorrected", "raw"), ("ASR (k = 20) on the whole head", "ASR k=20 whole head (all 19 ch)"),
+                ("SuperFrontal GAN front, back unchanged", "SF-GAN [none] + back unchanged"),
                 ("SuperFrontal GAN front + ASR k = 20 back", "SF-GAN [none] + ASR k=20 back")]
         vals = {lab: [rows[k][g]["snr"] if k in rows else None for g in regs] for lab, k in pick}
         _bars(ax, [g.capitalize() for g in regs], list(vals), vals, ylabel="SNR (dB)")
@@ -401,8 +409,46 @@ def fig_regions(r):
         _bars(ax, rs["regions"], keep, vals, ylabel="SNR (dB)")
         lo = min(min(v) for v in vals.values()); ax.set_ylim(lo - 3, None)
         ax.set_title("Non-frontal regions, companion ASR study (11 Klados test recordings)", loc="left")
-    ax.legend(ncol=3, loc="upper left", fontsize=6.5)
+    ax.set_ylim(None, ax.get_ylim()[1] * 1.4)
+    ax.legend(ncol=2, loc="upper left", fontsize=6.3)
     savefig(fig, "rf_regions")
+
+
+def fig_main(r):
+    """(a) Klados SNR (fold-0 test recordings) against change to clean EEG for every EEG-only method;
+    (b) whole-head SNR of whole-head ASR against the regional pipeline."""
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(WIDE, 2.5), gridspec_kw=dict(width_ratios=[1.25, 1]))
+    pts = [("ICA+ICLabel", "ica_iclabel", "always", "#9C755F", "D"), ("VME-GMETV", "vme_gmetv", "always", "#E15759", "P"),
+           ("Plain VMD", "vmd_plain", "always", "#F28E2B", "s"), ("SVMD+FCM", "svmd_fcm", "always", "#EDC948", "^"),
+           ("CNN-LSTM (held out)", "cnn", "always", "#76B7B2", "X"), ("SuperFrontal pilot (held out)", "pilot", "always", "#A0CBE8", "o"),
+           ("SuperFrontal final †", "final", "always", "#4E79A7", "o"), ("SuperFrontal final, gated †", "final", "gated", "#4E79A7", "o")]
+    for lab, m, tag, col, mk in pts:
+        fo = {} if m == "final" else dict(folds=(0,))
+        y = r.kl(m, tag=tag, **fo)
+        x = 100 * (r.clean_input(m, "none", tag, folds=(0,)) if m in ("cnn", "pilot") else r.clean_input(m, "none", tag))[0]
+        a1.plot(x, y, mk, ms=6.5, mfc="white" if tag == "gated" else col, mec=col, mew=1.4, label=lab, ls="none")
+    a1.axhline(r.kl("raw", folds=(0,)), color="#9A9A9A", lw=0.8, ls=":", label="uncorrected")
+    a1.set_xlabel("Change to clean EEG (%, lower is better)"); a1.set_ylabel("Klados SNR (dB, higher is better)")
+    a1.set_xlim(-4, 80); a1.set_ylim(-5, 15.5); a1.legend(fontsize=5.6, loc="upper right", ncol=2)
+    a1.set_title("(a) Removal against damage, fold-0 test recordings", loc="left")
+    if r.wh:
+        W = r.wh["rows"]
+        bars = [("Uncorrected", "raw", "#BAB0AC"), ("ASR, whole head", "ASR k=20 whole head (all 19 ch)", "#E15759"),
+                ("Regional, no EOG", "SF-GAN [none] + ASR k=20 back", "#4E79A7"),
+                ("Regional, est. EOG", "SF-GAN [est] + ASR k=20 back", "#B07AA1"),
+                ("Regional, real EOG", "SF-GAN [real] + ASR k=20 back", "#59A14F")]
+        xs = np.arange(2); wd = 0.16
+        for i, (lab, k, col) in enumerate(bars):
+            v = [W[k]["frontal"]["snr"], W[k]["whole"]["snr"]]
+            a2.bar(xs - 0.4 + wd * (i + 0.5) + 0.0, v, wd * 0.92, color=col, edgecolor="white", lw=0.4, label=lab)
+            for xx, vv in zip(xs - 0.4 + wd * (i + 0.5), v):
+                a2.text(xx, max(vv, 0) + 0.3, f"{vv:.1f}", ha="center", va="bottom", fontsize=5.2)
+        a2.set_xticks(xs); a2.set_xticklabels(["Frontal (7 ch)", "Whole head (19 ch)"]); a2.axhline(0, color="black", lw=0.6)
+        a2.set_ylabel("SNR (dB)"); a2.legend(fontsize=5.6, loc="upper left", ncol=1)
+        a2.set_ylim(min(-5, W["raw"]["frontal"]["snr"] - 1), max(W["SF-GAN [real] + ASR k=20 back"]["frontal"]["snr"], 1) * 1.45)
+        a2.set_title("(b) Regional design against whole-head ASR †", loc="left")
+    fig.tight_layout(w_pad=1.5)
+    savefig(fig, "rf_main")
 
 
 def fig_gates(r):
@@ -423,7 +469,7 @@ def main():
     FIG.mkdir(parents=True, exist_ok=True); SRC.mkdir(parents=True, exist_ok=True)
     r = Results(a.final, wholehead=a.wholehead)
     fig_regional(); fig_frontal(); fig_networks(); fig_training(r); fig_protocol()
-    fig_autovmd(r); fig_klados(r); fig_osf(r); fig_gating(r); fig_curves(r); fig_regions(r); fig_gates(r)
+    fig_autovmd(r); fig_main(r); fig_klados(r); fig_osf(r); fig_gating(r); fig_curves(r); fig_regions(r); fig_gates(r)
     import make_signal_figures
     make_signal_figures.main(r)
     if Path(a.klados).exists():

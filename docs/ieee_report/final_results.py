@@ -2,8 +2,9 @@
 
 Every number in the report and its result figures comes from the saved JSON files read here:
 
-  final model     results/kaggle_v3final_r2/runs/final/{gan3,detector,eognet}.json   (swap with --final, e.g. r3b)
-  training stages experiments/.../results/kaggle_v3final (150 ep), results/kaggle_v3final_r1, _r2 (+50, +50) [+ r3b]
+  final model     results/kaggle_v3final_r3c/runs/final/{gan3,detector,eognet}.json   (swap with --final)
+  training stages experiments/.../results/kaggle_v3final (150 ep), results/kaggle_v3final_r1, _r2, _r3c (+50, +50, +250)
+  EEG-only baselines experiments/.../results/baselines_out/*.json (plain VMD, SVMD+FCM, VME-GMETV, ICA+ICLabel)
   2-fold pilot    experiments/.../results/kaggle_v3pilot/runs/fold{0,1}
   CNN-LSTM        experiments/.../results/kaggle/main/runs/fold*/cnnlstm2.json (+ posteval_b for OSF rest |r|)
   VMD baselines   experiments/.../results/kaggle/base/baselines.json  (raw, VME-GMETV, EOG regression)
@@ -50,7 +51,7 @@ def _rec_vals(block, key):
 
 class Results:
     def __init__(self, final_dir=None, final_ckpt="modes_snrbest", pilot_ckpt="modes", wholehead=None, stages=None):
-        self.final_dir = Path(final_dir or REPO / "results/kaggle_v3final_r2/runs/final")
+        self.final_dir = Path(final_dir or REPO / "results/kaggle_v3final_r3c/runs/final")
         self.final = _j(self.final_dir / "gan3.json")
         self.final_det = _j(self.final_dir / "detector.json")
         self.final_eog = _j(self.final_dir / "eognet.json")
@@ -74,17 +75,18 @@ class Results:
                 self.ext[p.stem] = _j(p)
         st = stages or [("Stage 1 (150 ep)", EXP / "kaggle_v3final/runs/final/gan3.json"),
                         ("r1 (+50)", REPO / "results/kaggle_v3final_r1/runs/final/gan3.json"),
-                        ("r2 (+50)", REPO / "results/kaggle_v3final_r2/runs/final/gan3.json")]
+                        ("r2 (+50)", REPO / "results/kaggle_v3final_r2/runs/final/gan3.json"),
+                        ("r3c (+250)", REPO / "results/kaggle_v3final_r3c/runs/final/gan3.json")]
         self.stages = [(n, _j(p)) for n, p in st if _j(p)]
 
     # ------------------------------------------------------------------------------------------ raw blocks
     def _kl_blocks(self, m, mode, folds, src, tag):
         """-> list of scorer blocks (one per fold) for method m on Klados (src klados | kphys)."""
-        if m in ("raw", "vme_gmetv", "eog_reg"):
-            return [self.base[src][str(f)][m] for f in folds if str(f) in self.base.get(src, {})]
-        if m in self.ext:
+        if m in self.ext:            # newer full re-scores (same windows, folds and scorer) take priority
             d = self.ext[m].get("klados" if src == "klados" else "klados_phys", {})
             return [d[str(f)] for f in folds if str(f) in d] if tag == "always" else []
+        if m in ("raw", "vme_gmetv", "eog_reg"):
+            return [self.base[src][str(f)][m] for f in folds if str(f) in self.base.get(src, {})]
         if m == "cnn":
             return [self.cnn[f]["modes"][mode][f"{src}_{tag}"] for f in folds if f in self.cnn]
         if m == "pilot":
@@ -175,6 +177,10 @@ class Results:
         else:
             b = [self.final[self.final_ckpt][mode][f"clean_input_{tag}"]]
         return float(np.mean([x["mean"] for x in b])), float(np.max([x["max"] for x in b]))
+
+    def ms(self, m):
+        """CPU run time per window (ms) for an external baseline, else None."""
+        return self.ext.get(m, {}).get("runtime_ms_per_window")
 
     def gates(self, mode="none"):
         return self.final[self.final_ckpt][mode]["mean_gate_osf"]

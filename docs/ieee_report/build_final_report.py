@@ -23,10 +23,10 @@ HERE = Path(__file__).resolve().parent
 FIG = HERE / "figures" / "final"
 TEMPLATE = HERE / "template" / "IEEE_Access_Template_2024.docx"
 ML = {"none": "no EOG", "est": "estimated EOG", "real": "real EOG"}
-FIG_ORDER = ["rf_protocol", "rf_regional", "rf_frontal", "rf_vmd_example", "rf_networks", "rf_training", "rf_autovmd",
+FIG_ORDER = ["rf_protocol", "rf_regional", "rf_frontal", "rf_vmd_example", "rf_networks", "rf_training", "rf_main", "rf_autovmd",
              "rf_klados", "rf_sig_klados", "rf_osf", "rf_sig_osf", "rf_sig_compare", "rf_participants", "rf_gating",
              "rf_sig_rest", "rf_gates", "rf_regions", "rf_curves"]
-TAB_ORDER = ["glossary", "regions", "design", "settings", "autovmd", "heldout", "bands", "final", "osf", "gating", "pilot", "eognet",
+TAB_ORDER = ["glossary", "regions", "design", "settings", "main", "autovmd", "heldout", "bands", "final", "osf", "gating", "pilot", "eognet",
              "asr", "wholehead", "metrics"]
 ROM = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI"]
 
@@ -71,7 +71,6 @@ REFS = {
     "schlogl": "A. Schlögl, C. Keinrath, D. Zimmermann, R. Scherer, R. Leeb, and G. Pfurtscheller, “A fully automated correction method of EOG artifacts in EEG recordings,” *Clin. Neurophysiol.*, vol. 118, no. 1, pp. 98–104, 2007.",
     "jung": "T.-P. Jung, S. Makeig, C. Humphries, T.-W. Lee, M. J. McKeown, V. Iragui, and T. J. Sejnowski, “Removing electroencephalographic artifacts by blind source separation,” *Psychophysiology*, vol. 37, no. 2, pp. 163–178, 2000.",
     "eeglab": "A. Delorme and S. Makeig, “EEGLAB: an open source toolbox for analysis of single-trial EEG dynamics including independent component analysis,” *J. Neurosci. Methods*, vol. 134, no. 1, pp. 9–21, 2004.",
-    "iclabel": "L. Pion-Tonachini, K. Kreutz-Delgado, and S. Makeig, “ICLabel: an automated electroencephalographic independent component classifier, dataset, and website,” *NeuroImage*, vol. 198, pp. 181–197, 2019.",
     "mullen": "T. R. Mullen, C. A. E. Kothe, Y. M. Chi, A. Ojeda, T. Kerth, S. Makeig, T.-P. Jung, and G. Cauwenberghs, “Real-time neuroimaging and cognitive monitoring using wearable dry EEG,” *IEEE Trans. Biomed. Eng.*, vol. 62, no. 11, pp. 2553–2567, 2015.",
     "chang": "C.-Y. Chang, S.-H. Hsu, L. Pion-Tonachini, and T.-P. Jung, “Evaluation of artifact subspace reconstruction for automatic artifact components removal in multi-channel EEG recordings,” *IEEE Trans. Biomed. Eng.*, vol. 67, no. 4, pp. 1114–1121, 2020.",
     "blum": "S. Blum, N. S. J. Jacobsen, M. G. Bleichner, and S. Debener, “A Riemannian modification of artifact subspace reconstruction for EEG artifact handling,” *Front. Hum. Neurosci.*, vol. 13, art. 141, 2019.",
@@ -82,6 +81,7 @@ REFS = {
     "wu": "Z. Wu and N. E. Huang, “Ensemble empirical mode decomposition: a noise-assisted data analysis method,” *Adv. Adapt. Data Anal.*, vol. 1, no. 1, pp. 1–41, 2009.",
     "vmd": "K. Dragomiretskiy and D. Zosso, “Variational mode decomposition,” *IEEE Trans. Signal Process.*, vol. 62, no. 3, pp. 531–544, 2014.",
     "svmd": "M. Nazari and S. M. Sakhaei, “Successive variational mode decomposition,” *Signal Process.*, vol. 174, art. 107610, 2020.",
+    "iclabel": "L. Pion-Tonachini, K. Kreutz-Delgado, and S. Makeig, “ICLabel: an automated electroencephalographic independent component classifier, dataset, and website,” *NeuroImage*, vol. 198, pp. 181–197, 2019.",
     "svmdfcm": "G. S. Sravanthi and L. D. Sharma, “EOG-free EEG using successive variational mode decomposition and fuzzy c-means clustering,” *Biomed. Signal Process. Control*, vol. 115, art. 109434, 2026.",
     "vmegmetv": "S. K. Noorbasha and K. Mallikarjuna, “EOG artifacts suppression from single channel EEG signals by VME-GMETV model,” *Biomed. Signal Process. Control*, vol. 88, art. 105622, 2024.",
     "fcm": "J. C. Bezdek, R. Ehrlich, and W. Full, “FCM: the fuzzy c-means clustering algorithm,” *Comput. Geosci.*, vol. 10, no. 2–3, pp. 191–203, 1984.",
@@ -203,32 +203,44 @@ def build(r, out, r3b_done, style='access'):
     st = r.stages
     s1 = st[0][1]
     S = signal_stats()
+    BL = [("ICA + ICLabel", "ica_iclabel"), ("VME-GMETV", "vme_gmetv"), ("Plain VMD", "vmd_plain"), ("SVMD + FCM", "svmd_fcm")]
+    bl_d = {m: K(m, "dsnr") for _, m in BL}                       # held-out folds 0-1
+    bl_ci = {m: r.clean_input(m)[0] for _, m in BL}
+    best_bl = max(bl_d, key=bl_d.get); bl_name = dict((m, n) for n, m in BL)
+    ci_fg = r.clean_input("final", tag="gated")[0]
+    W = r.wh["rows"] if r.wh else None
+    if W:
+        wh_raw, wh_asr = W["raw"], W["ASR k=20 whole head (all 19 ch)"]
+        wh_n, wh_e, wh_r = (W[f"SF-GAN [{md}] + ASR k=20 back"] for md in ("none", "est", "real"))
+        wh_asr_all = [W[f"ASR k={k} whole head (all 19 ch)"]["whole"]["snr"] for k in (10, 15, 20, 30)]
+        wh_ci = r.wh["clean_input_change"]
+        net_ms = 1000 * r.wh["seconds"]["sfgan_none_per_window"]
+        asr_s = r.wh["seconds"]["ASR k=20_per_recording"]
+    vmd_ms = r.ms("vmd_plain"); sf_ms = (net_ms + vmd_ms) if W else None
+    times_longer = {10: "ten", 5: "five"}.get(round(epochs / 50), str(round(epochs / 50)))
 
     # ================================================================== title block
     abstract = (
         "Eye movements and blinks add large unwanted signals, called artifacts, to recordings of brain activity made with "
-        "electrodes on the scalp (EEG). Looking left or right is the hardest case when no eye sensor (EOG) was recorded, "
-        "because the two sides of the forehead pick up opposite signals. We treat the head in two regions. The seven "
-        "electrodes at the front, where the eye signal is as strong as the brain signal, are cleaned by a neural network "
-        "that we call SuperFrontal GAN. The twelve other electrodes, where the eye signal is about 17 dB (roughly seven "
-        "times in amplitude) weaker than the brain signal, are cleaned by a standard method, artifact subspace "
-        "reconstruction (ASR). SuperFrontal GAN first splits each channel into "
-        f"K = {win['K']} components from slow to fast (variational mode decomposition, VMD; K = {win['K']} and "
-        f"α = {win['alpha']} were chosen by a rule that used training participants only). A network then decides, moment "
-        "by moment, how much of each component is eye signal. It can use a recorded eye signal, an estimate made from "
-        "the EEG itself, or no eye signal at all, and a detector can switch the correction off for windows that contain "
-        f"no eye artifact. On {n_rec} held-out recordings of the Klados dataset, SuperFrontal GAN raises the "
-        f"signal-to-noise ratio (SNR) by {f(pil_d['none'], 1)} dB without any eye signal ({f(pil_d['est'], 1)} dB with "
-        f"the estimate and {f(pil_d['real'], 1)} dB with the recorded EOG). A trained CNN-LSTM network gains "
-        f"{f(cnn_d['none'], 1)} dB and the training-free VME-GMETV method {f(vme_d, 1)} dB. On real EEG from seven unseen "
-        f"participants (OSF dataset), the final model, trained for {epochs} epochs, removes most of the eye signal "
-        "without using the EOG. The correlation between the frontal channels and the EOG falls "
-        f"from {f(O('raw', 'corr_H'))} to {f(O('final', 'corr_H'))} for horizontal movements, "
-        f"from {f(O('raw', 'corr_V'))} to {f(O('final', 'corr_V'))} for vertical movements and "
-        f"from {f(O('raw', 'corr_B'))} to {f(O('final', 'corr_B'))} for blinks. With the detector switched on, resting EEG "
-        f"changes by {f(O('final', 'rest_change', tag='gated'), 1, True)} % instead of "
-        f"{f(O('final', 'rest_change'), 1, True)} %. On the twelve other electrodes ASR changes the SNR by less "
-        "than 0.1 dB.")
+        "scalp electrodes (EEG). Most cleaning methods either need a recorded eye signal (EOG), which many headsets do not "
+        "have, or change the brain signal along with the artifact. We clean the head in two regions. The seven frontal "
+        "electrodes, where the eye signal is as large as the brain signal, are cleaned by SuperFrontal GAN. It splits each "
+        f"channel into K = {win['K']} components by variational mode decomposition (VMD), and a network trained as a "
+        "generative adversarial network (GAN) decides, moment by moment, how much of each component is eye signal. The "
+        "twelve other electrodes, where the eye signal is about 17 dB weaker, are cleaned by artifact subspace "
+        "reconstruction (ASR). The system needs no EOG at run time, and a detector leaves windows without an eye artifact "
+        f"exactly unchanged. On {n_rec} held-out Klados recordings the EEG-only model raises the frontal signal-to-noise "
+        f"ratio (SNR) by {f(pil_d['none'], 1)} dB, against {f(cnn_d['none'], 1)} dB for a trained CNN-LSTM and at most "
+        f"{f(bl_d[best_bl], 1)} dB for four training-free methods (ICA with ICLabel, plain VMD, SVMD with fuzzy "
+        "clustering and VME-GMETV). Passed clean EEG, those four methods change it by "
+        f"{f(min(bl_ci.values()), 0, True)}–{f(max(bl_ci.values()), 0, True)} %; SuperFrontal GAN changes it by "
+        f"{f(ci_f, 2, True)} %, and by exactly 0 with the detector."
+        + (f" Over all 19 channels the regional pipeline reaches {f(wh_n['whole']['snr'])} dB against "
+           f"{f(wh_asr['whole']['snr'])} dB for ASR applied to the whole head, and {f(wh_n['frontal']['snr'])} dB against "
+           f"{f(wh_asr['frontal']['snr'])} dB at the front (fold-0 test recordings, in-sample for our model)." if W else "")
+        + f" On real EEG from seven unseen participants (OSF dataset) the final model, without EOG, lowers the frontal "
+        f"correlation with the EOG from {f(O('raw', 'corr_H'))} to {f(O('final', 'corr_H'))} for sideways movements and "
+        f"from {f(O('raw', 'corr_B'))} to {f(O('final', 'corr_B'))} for blinks.")
     P.front("Regional Approach for EOG Artifact Removal",
             "SATYA SRINIVAS PALADUGU^{1}, SUNITA R^{2}, AND MANJU KHANNA^{3}",
             ["^{1}Amrita School of Artificial Intelligence, Bengaluru, Amrita Vishwa Vidyapeetham, Bengaluru, India "
@@ -291,20 +303,26 @@ def build(r, out, r3b_done, style='access'):
            f"head, artifact subspace reconstruction (ASR {c('mullen', 'chang')}) does the cleaning. It leaves the EEG "
            "almost unchanged where the eye signal is weak. The contributions are:")
     P.bullets([
-        "A regional design. VMD and a GAN generator clean the seven frontal electrodes. ASR cleans the twelve others. "
-        "The frontal network also sees the other twelve channels as context, but does not change them.",
-        f"Auto-VMD v2, a rule that picks the number of components K and a smoothness setting α using training "
-        f"participants only. It keeps a component as ocular when its link to the EOG is above the average link "
-        f"(selected: K = {win['K']}, α = {win['alpha']}).",
-        "A generator whose estimate of the artifact has three parts: the components the network lets through, a "
-        "regression on the eye signal that it starts from, and a small bounded correction. The same weights work with a "
-        "recorded EOG, with an EOG estimated from the EEG by a second network (EOGNet), or with no eye signal.",
-        "Training against five discriminators (three that look at the waveform at different speeds, one that looks at the "
-        "spectrogram and one that sees the input and the removed part together). Extra loss terms keep clean EEG, "
-        "resting EEG and the faster rhythms (α, β, γ) unchanged.",
-        "A detector that decides whether a window contains an eye artifact, with a threshold θ chosen on validation "
-        "participants. We report how much eye signal is removed (on real data) and how much the EEG is changed "
-        "otherwise (on resting and clean EEG), side by side, with held-out and in-sample results kept apart.",
+        "EEG-only correction. SuperFrontal GAN needs no EOG at run time. Without it, the held-out frontal SNR gain is "
+        f"{f(pil_d['none'], 1)} dB, {f(pil_d['none'] - cnn_d['none'], 1)} dB above a trained CNN-LSTM and "
+        f"{f(pil_d['none'] - bl_d[best_bl], 1)} dB above the best training-free method ({bl_name[best_bl]}). The same "
+        "weights also accept a recorded EOG or an EOG estimated from the EEG by a second network (EOGNet).",
+        "No damage to clean EEG. A detector applies the correction only to windows with an eye artifact. Clean EEG "
+        f"passes unchanged with the detector, and changes by {f(ci_f, 2, True)} % without it; the four training-free "
+        f"methods change it by {f(min(bl_ci.values()), 0, True)}–{f(max(bl_ci.values()), 0, True)} %.",
+        ("A regional design that outperforms whole-head ASR. SuperFrontal GAN at the front and ASR at the back give "
+         f"{f(wh_n['whole']['snr'])} dB over all 19 channels, against {f(wh_asr['whole']['snr'])} dB when ASR cleans the "
+         f"whole head ({f(wh_n['frontal']['snr'])} against {f(wh_asr['frontal']['snr'])} dB at the front), with no EOG. "
+         f"No ASR cutoff from k = 10 to 30 lifts whole-head ASR above {f(max(wh_asr_all))} dB." if W else
+         "A regional design. VMD and a GAN generator clean the seven frontal electrodes. ASR cleans the twelve others."),
+        (f"Practical run time. On a CPU the generator needs {f(net_ms, 0)} ms per 5-s window after VMD "
+         f"({f(sf_ms, 0)} ms with VMD), less than ICA + ICLabel ({f(r.ms('ica_iclabel'), 0)} ms) and SVMD + FCM "
+         f"({f(r.ms('svmd_fcm'), 0)} ms)." if W else "Run time is reported per window for every method."),
+        f"Auto-VMD v2, a rule that picks K and α on training participants only (K = {win['K']}, α = {win['alpha']}), and "
+        "a generator trained against five discriminators with loss terms that keep resting EEG and the α, β and γ "
+        "rhythms unchanged.",
+        "An evaluation that reports removal (on real eye movements) next to preservation (on resting and clean EEG), "
+        "runs every method on the same windows, folds and scorer, and keeps held-out and in-sample results apart.",
     ])
 
     # ================================================================== II. Related work
@@ -629,13 +647,13 @@ def build(r, out, r3b_done, style='access'):
     fig("rf_training", "Losses and training schedule. Top: the four groups of generator losses. Bottom: "
              "training stages, the frozen EOGNet and detector, and the peak learning rate of each cosine cycle.", width=7.0,
              wide=True)
-    W = s1["weights"]
+    LW = s1["weights"]
     tab("settings", "Training settings", ["Setting", "Value"],
             [["Window / sampling rate", "1,024 samples / 200 Hz"], ["VMD", f"K = {win['K']}, α = {win['alpha']}, tol 10⁻⁶"],
              ["Batch (Klados / OSF eye / OSF rest)", "16 / 12 / 8"], ["Steps per epoch", "120"],
-             ["Loss weights sup, SNR, art, band", f"{W['sup']}, {W['snr']}, {W['art']}, {W['band']}"],
-             ["Loss weights HFD, idt, rest, keep", f"{W['hfd']}, {W['idt']}, {W['rest']}, {W['keep']}"],
-             ["Loss weights eog, fm; λ_adv", f"{W['eog']}, {W['fm']}; {s1['adv']}"],
+             ["Loss weights sup, SNR, art, band", f"{LW['sup']}, {LW['snr']}, {LW['art']}, {LW['band']}"],
+             ["Loss weights HFD, idt, rest, keep", f"{LW['hfd']}, {LW['idt']}, {LW['rest']}, {LW['keep']}"],
+             ["Loss weights eog, fm; λ_adv", f"{LW['eog']}, {LW['fm']}; {s1['adv']}"],
              ["Generator / judge optimiser", "Adam (0.5, 0.9); cosine / 2 × 10⁻⁴"], ["EMA decay", "0.998"],
              ["Parameters: generator / EOGNet / Detector", f"{s1['params']:,} / {eog['params']:,} / {det['params']:,}"],
              ["Training time, stage 1 / later stages",
@@ -683,6 +701,46 @@ def build(r, out, r3b_done, style='access'):
 
     # ================================================================== VII. Results
     P.h1("Results")
+    P.h2("Main comparison")
+    F0f = (0,)
+    def mrow(name, train, m, tag="always", ms="–"):
+        fo = {} if m == "final" else dict(folds=F0f)
+        ci = r.clean_input(m, "none", tag, folds=F0f) if m in ("cnn", "pilot") else r.clean_input(m, "none", tag)
+        oo = lambda k: r.osf(m, k, "none", tag, folds=F0f)  # noqa: E731
+        return [name, train, f(K(m, tag=tag, **fo)), f(ci[0], 2 if m in ("final", "pilot", "raw") else 1, True),
+                f(oo("corr_H"), 3), f(oo("corr_V"), 3), f(oo("corr_B"), 3), f(oo("rest_change"), 3), ms]
+    rows = [mrow("Uncorrected", "–", "raw")]
+    rows += [mrow(n + " " + c(*cc), "no training", m, ms=f(r.ms(m), 0)) for (n, m), cc in
+             zip(BL, [("jung", "iclabel"), ("vmegmetv",), ("vmd",), ("svmdfcm",)])]
+    rows += [mrow("CNN-LSTM", "held out", "cnn"), mrow("SuperFrontal GAN, pilot", "held out", "pilot"),
+             mrow("**SuperFrontal GAN, final**", "in-sample †", "final", ms=(f"{f(sf_ms, 0)} ᵃ" if W else "–")),
+             mrow("SuperFrontal GAN, final, gated", "in-sample †", "final", tag="gated")]
+    tab("main", "Main comparison of EEG-only methods (no EOG at run time), frontal channels",
+            ["Method", "Klados status", "SNR dB", "Clean chg %", "H left", "V left", "B left", "Rest chg", "ms / window"], rows,
+            [1.62, 0.78, 0.5, 0.58, 0.48, 0.48, 0.48, 0.55, 0.6], wide=True,
+            note=f"Klados: the 11 fold-0 test recordings (input SNR {f(K('raw', **F0))} dB). “no training”: training-free method; "
+                 "“held out”: fold-0 model that never saw these recordings; † in-sample, the final model was trained on all "
+                 "53 recordings. Clean chg: change of clean EEG passed through the method. H/V/B left: |r| with the EOG on "
+                 "the 7 held-out OSF participants (uncorrected 0.40 / 0.49 / 0.91). Rest chg: change of OSF resting trials. "
+                 + (f"ᵃ Generator {f(net_ms, 0)} ms plus VMD {f(vmd_ms, 0)} ms (plain-VMD timing). " if W else "")
+                 + "CPU run times, measured in separate runs.")
+    P.para(f"@T:main@ and @F:rf_main@ put every EEG-only method side by side on the same windows and the same scorer. "
+           f"On the fold-0 test recordings the training-free methods reach "
+           f"{f(min(K(m, **F0) for _, m in BL))}–{f(max(K(m, **F0) for _, m in BL))} dB. The held-out models reach "
+           f"{f(K('cnn', **F0))} dB (CNN-LSTM) and {f(K('pilot', **F0))} dB (SuperFrontal GAN pilot), and the final "
+           f"SuperFrontal GAN reaches {f(fin['none'])} dB (in-sample). Each training-free method pays for its removal with "
+           "the clean EEG. Plain VMD and SVMD + FCM drop the whole slow component, which leaves little eye signal on "
+           f"sideways and vertical trials (H {f(O('vmd_plain', 'corr_H'), 3)}, V {f(O('vmd_plain', 'corr_V'), 3)} for "
+           f"plain VMD) but changes clean EEG by {f(bl_ci['vmd_plain'], 0, True)} % and resting trials by "
+           f"{f(O('vmd_plain', 'rest_change'), 0, True)} %. ICA + ICLabel changes clean EEG least among them "
+           f"({f(bl_ci['ica_iclabel'], 0, True)} %) but removes almost no eye signal from 7 frontal channels (blink "
+           f"leftover {f(O('ica_iclabel', 'corr_B'), 3)}). SuperFrontal GAN is the only method that removes the eye "
+           f"signal (blink leftover {f(O('final', 'corr_B'), 3)}) and leaves clean EEG unchanged "
+           f"({f(ci_f, 2, True)} % always, {f(ci_fg, 0, True)} % gated).", first=True)
+    fig("rf_main", "Removal against damage for the EEG-only methods. (a) Klados SNR (fold-0 test recordings; "
+        "† in-sample) against the change to clean EEG; the best place is top left. (b) Whole-head SNR (fold-0 test "
+        "recordings, all 19 channels): uncorrected, ASR on the whole head, and the regional pipeline (SuperFrontal GAN "
+        "at the front, ASR k = 20 at the back) with no, estimated and recorded EOG.", width=7.0, wide=True)
     P.h2("Auto-VMD v2")
     avt = av["table"]
     rows = []
@@ -709,8 +767,8 @@ def build(r, out, r3b_done, style='access'):
     P.h2("Klados, held-out (2-fold pilot)")
     ref = r.kl_rec("pilot", "snr", "none")
     meth = [("Uncorrected", "raw", "none", "–"), ("EOG regression (oracle)*", "eog_reg", "none", "real"),
-            ("VME-GMETV " + c("vmegmetv"), "vme_gmetv", "none", "no"), ("SVMD + FCM " + c("svmdfcm") + " ‡", "svmd_fcm", "none", "no"),
-            ("Plain VMD ‡", "vmd_plain", "none", "no")]
+            ("VME-GMETV " + c("vmegmetv"), "vme_gmetv", "none", "no"), ("SVMD + FCM " + c("svmdfcm"), "svmd_fcm", "none", "no"),
+            ("Plain VMD", "vmd_plain", "none", "no"), ("ICA + ICLabel", "ica_iclabel", "none", "no")]
     meth += [(f"CNN-LSTM ({ML[md]})", "cnn", md, md) for md in MODES]
     meth += [(f"**SuperFrontal GAN ({ML[md]})**" if md == "none" else f"SuperFrontal GAN ({ML[md]})", "pilot", md, md) for md in MODES]
     rows = []
@@ -723,7 +781,7 @@ def build(r, out, r3b_done, style='access'):
             ["Method", "SNR dB", "ΔSNR", "RRMSE", "CC", "Band dB", "HFD dev.", "Phys. SNR", "Gated SNR", "p"], rows,
             [1.8, 0.55, 0.45, 0.58, 0.45, 0.55, 0.55, 0.55, 0.55, 0.5], wide=True,
             note="Mean over the same recordings for every method. * uses the true EOG; circular on Klados, shown as an "
-                 "upper reference only. ‡ not yet scored under this protocol (gap). Phys.: physics-mixture copies of the "
+                 "upper reference only. Phys.: physics-mixture copies of the "
                  "test recordings. Gated: Detector decides per window. p: Wilcoxon signed-rank test of SNR against SuperFrontal GAN "
                  "(no EOG) over recordings.")
     P.para(f"@T:heldout@ and @F:rf_klados@ compare the methods on the {n_rec} recordings that no trained model saw (input "
@@ -736,7 +794,12 @@ def build(r, out, r3b_done, style='access'):
            f"{f(K('pilot', 'band_mean', 'real'))} dB (recorded EOG), CNN-LSTM {f(K('cnn', 'band_mean'))} dB, VME-GMETV "
            f"{f(K('vme_gmetv', 'band_mean'))} dB, uncorrected {f(K('raw', 'band_mean'))} dB. The physics mixtures carry "
            f"sideways fields that Klados lacks. On them SuperFrontal GAN keeps {f(K('pilot', src='kphys'))} dB without "
-           f"EOG, against {f(K('cnn', src='kphys'))} dB for the CNN-LSTM.", first=True)
+           f"EOG, against {f(K('cnn', src='kphys'))} dB for the CNN-LSTM. The training-free methods stay between "
+           f"{f(min(K(m) for _, m in BL))} and {f(max(K(m) for _, m in BL))} dB; the closest, {bl_name[best_bl]}, is "
+           f"{f(pil_d['none'] - bl_d[best_bl], 1)} dB below SuperFrontal GAN without EOG.", first=True)
+    P.para("**[Slot: five-fold cross-validation.]** The full training schedule is being cross-validated over all 53 "
+           "Klados recordings in five grouped folds, which will give held-out SuperFrontal GAN and whole-head numbers "
+           "for every recording. Until those results are added here, the two-fold pilot above is the held-out evidence.")
     fig("rf_klados", f"Klados test, held out ({n_rec} recordings). (a) SNR improvement over the input. (b) "
              "Mean band-power error over δ–γ (lower is better). Dashed: EOG regression with the true EOG (oracle).",
              width=7.0, wide=True)
@@ -767,7 +830,9 @@ def build(r, out, r3b_done, style='access'):
     P.h2(f"Klados, final model (in-sample)")
     rows = []
     for name, m, md, fo in ([("Uncorrected", "raw", "none", F0), ("EOG regression*", "eog_reg", "none", F0),
-                             ("VME-GMETV", "vme_gmetv", "none", F0), ("CNN-LSTM, no EOG (held out)", "cnn", "none", F0),
+                             ("VME-GMETV", "vme_gmetv", "none", F0), ("Plain VMD", "vmd_plain", "none", F0),
+                             ("SVMD + FCM", "svmd_fcm", "none", F0), ("ICA + ICLabel", "ica_iclabel", "none", F0),
+                             ("CNN-LSTM, no EOG (held out)", "cnn", "none", F0),
                              ("SuperFrontal GAN pilot, no EOG (held out)", "pilot", "none", F0)]
                             + [(f"SuperFrontal GAN final, {ML[md]} †", "final", md, {}) for md in MODES]):
         ca, cw = (r.clean_input(m, md, folds=(0,)) if m in ("cnn", "pilot") else r.clean_input(m, md))
@@ -785,7 +850,7 @@ def build(r, out, r3b_done, style='access'):
            f"{f(K('final', 'cc', 'real'), 3)}). These numbers are in-sample and must not be compared with the held-out "
            f"rows. The pilot model never saw these recordings, and it reaches {f(K('pilot', **F0))} dB without EOG on the "
            f"same data. The gap between {f(fin['none'])} and {f(K('pilot', **F0))} dB has two causes mixed together: the "
-           "final model saw the recordings, and it trained five times longer. The OSF results below separate the two, "
+           f"final model saw the recordings, and it trained {times_longer} times longer. The OSF results below separate the two, "
            "because the OSF test participants are held out from both models. The final model changes clean input by "
            f"{f(ci_f, 2, True)} % on average (worst window {f(ci_fw, 2, True)} %). This is also in-sample, because "
            f"L_{{idt}} saw this clean EEG. The held-out pilot changes clean input by {f(ci_p, 1, True)} % on average "
@@ -796,7 +861,7 @@ def build(r, out, r3b_done, style='access'):
     P.h2("OSF real eye movements (held out for every model)")
     rows = []
     osf_meth = ([("Uncorrected", "raw", "none"), ("EOG regression*", "eog_reg", "none"), ("VME-GMETV", "vme_gmetv", "none"),
-                 ("SVMD + FCM ‡", "svmd_fcm", "none"), ("Plain VMD ‡", "vmd_plain", "none")]
+                 ("SVMD + FCM", "svmd_fcm", "none"), ("Plain VMD", "vmd_plain", "none"), ("ICA + ICLabel", "ica_iclabel", "none")]
                 + [(f"CNN-LSTM, {ML[md]}", "cnn", md) for md in MODES]
                 + [(f"SuperFrontal GAN pilot, {ML[md]}", "pilot", md) for md in MODES]
                 + [(f"**SuperFrontal GAN final, {ML[md]}**" if md == "none" else f"SuperFrontal GAN final, {ML[md]}", "final", md) for md in MODES])
@@ -809,7 +874,7 @@ def build(r, out, r3b_done, style='access'):
             [1.75, 0.55, 0.55, 0.55, 0.5, 0.6, 0.6, 0.6, 0.7], wide=True,
             note="H/V/B left: mean |r| of the output with the evaluation EOG on horizontal, vertical and blink trials. RF: "
                  "eye covariance left. Rest: change, max |r| with EOG, Higuchi change and α+β power change on rest trials. "
-                 "* true EOG (oracle). ‡ not yet scored (gap). Pilot rows: mean of the fold-0 and fold-1 models; "
+                 "* true EOG (oracle). Pilot rows: mean of the fold-0 and fold-1 models; "
                  "CNN-LSTM: folds 0–1.")
     P.para(f"OSF is real EEG from seven participants whom none of the models saw. SuperFrontal GAN gets no EOG in its main "
            f"mode. The final model reduces the horizontal leftover from {f(O('raw', 'corr_H'), 3)} to "
@@ -980,43 +1045,46 @@ def build(r, out, r3b_done, style='access'):
            "bursts. @F:rf_regions@ shows the same by region.", first=True)
     if r.wh:
         regs = ["frontal", "central", "temporal", "parietal", "occipital", "non-frontal", "whole"]
-        keep = ["raw", "raw front + ASR k=20 back", "SF-GAN [none] + back unchanged", "SF-GAN [none] + ASR k=20 back",
-                "SF-GAN [none] + ASR k=10 back", "SF-GAN [none] + ASR k=30 back", "SF-GAN [real] + back unchanged",
-                "SF-GAN [real] + ASR k=20 back"]
-        lab = {"raw": "Uncorrected", "raw front + ASR k=20 back": "Uncorrected front + ASR (k = 20) back"}
-        def nice(n):
-            if n in lab:
-                return lab[n]
-            m = re.match(r"SF-GAN \[(\w+)\] \+ (.*)", n)
-            eog = {"none": "no EOG", "real": "recorded EOG", "est": "estimated EOG"}[m.group(1)]
-            back = m.group(2).replace("back unchanged", "back unchanged").replace("ASR k=", "ASR (k = ").replace(" back", ") back") \
-                if "ASR" in m.group(2) else m.group(2)
-            return f"SuperFrontal GAN ({eog}) + {back}"
-        rows = [[nice(n)] + [f(r.wh["rows"][n][g]["snr"]) for g in regs] for n in keep]
-        ci = r.wh.get("clean_input_change_back", {})
+        keep = [("Uncorrected", "raw"),
+                ("ASR (k = 20) on all 19 channels", "ASR k=20 whole head (all 19 ch)"),
+                ("ASR (k = 15) on all 19 channels", "ASR k=15 whole head (all 19 ch)"),
+                ("Uncorrected front + ASR (k = 20) back", "raw front + ASR k=20 back"),
+                ("SuperFrontal GAN (no EOG), back unchanged", "SF-GAN [none] + back unchanged"),
+                ("**SuperFrontal GAN (no EOG) + ASR (k = 20) back**", "SF-GAN [none] + ASR k=20 back"),
+                ("SuperFrontal GAN (no EOG) + ASR (k = 10) back", "SF-GAN [none] + ASR k=10 back"),
+                ("SuperFrontal GAN (no EOG) + ASR (k = 30) back", "SF-GAN [none] + ASR k=30 back"),
+                ("SuperFrontal GAN (est. EOG) + ASR (k = 20) back", "SF-GAN [est] + ASR k=20 back"),
+                ("SuperFrontal GAN (real EOG) + ASR (k = 20) back", "SF-GAN [real] + ASR k=20 back")]
+        rows = [[lab] + [f(W[k][g]["snr"]) for g in regs] for lab, k in keep]
         tab("wholehead", "Whole head on Klados fold-0 test recordings: SNR (dB) per region",
                 ["Configuration", "Frontal", "Central", "Temporal", "Parietal", "Occipital", "Non-front.", "Whole"], rows,
                 [2.6, 0.6, 0.6, 0.65, 0.65, 0.65, 0.7, 0.55], wide=True,
-                note=f"SuperFrontal GAN is the final model, in-sample on these {len(r.wh['recordings'])} "
-                     f"recordings ({r.wh['windows']} windows). ASR is asrpy run on the whole 19-channel recordings and calibrated per "
-                     "recording. Window-level means. ASR at k = 20 is the setting chosen earlier in the companion ASR study; "
-                     "k = 10 and 30 are a sensitivity check. When the input is clean EEG, ASR changes the non-frontal channels by "
-                     + ", ".join(f"{100 * v:.1f} % (k = {k.split('=')[1]})" for k, v in ci.items()) + ".")
-        W = r.wh["rows"]; rw = W["raw"]; b0 = W["SF-GAN [none] + back unchanged"]; b20 = W["SF-GAN [none] + ASR k=20 back"]
-        b10 = W["SF-GAN [none] + ASR k=10 back"]; b30 = W["SF-GAN [none] + ASR k=30 back"]; r20 = W["SF-GAN [real] + ASR k=20 back"]
-        d = lambda g: b20[g]["snr"] - b0[g]["snr"]  # noqa: E731
-        P.para(f"@T:wholehead@ scores all 19 channels by region. SuperFrontal GAN without EOG raises the frontal SNR from "
-               f"{f(rw['frontal']['snr'])} to {f(b0['frontal']['snr'])} dB and leaves the back untouched at "
-               f"{f(b0['non-frontal']['snr'])} dB, so the whole-head SNR goes from {f(rw['whole']['snr'])} to "
-               f"{f(b0['whole']['snr'])} dB. Adding ASR at k = 20 on the back raises the non-frontal SNR to "
-               f"{f(b20['non-frontal']['snr'])} dB and the whole head to {f(b20['whole']['snr'])} dB ({f(r20['whole']['snr'])} dB "
-               f"with the recorded EOG at the front). The gain is uneven across regions: central {d('central'):+.1f} dB and "
-               f"temporal {d('temporal'):+.1f} dB, but occipital {d('occipital'):+.1f} dB, so ASR does slightly harm the "
-               "back of the head where the eye signal is weakest. The cutoff matters. At k = 30 the non-frontal SNR is "
-               f"{f(b30['non-frontal']['snr'])} dB and the whole head {f(b30['whole']['snr'])} dB, and at k = 10 they are "
-               f"{f(b10['non-frontal']['snr'])} and {f(b10['whole']['snr'])} dB. ASR also changes clean back EEG by "
-               + ", ".join(f"{100 * v:.1f} % at {k.replace('=', ' = ')}" for k, v in ci.items()) +
-               ". We therefore keep k = 20 as the headline setting and treat k = 10 and 30 as a sensitivity check.", first=True)
+                note=f"{len(r.wh['recordings'])} recordings ({r.wh['windows']} windows), in-sample for SuperFrontal GAN; ASR "
+                     "has no training. ASR is asrpy on the whole 19-channel recording, calibrated per recording. The "
+                     f"cutoff k = {r.wh['k_val']:.0f} was chosen on {len(r.wh['val']['recordings'])} validation recordings "
+                     "by the whole-head SNR of the regional pipeline; k = 10, 15 and 30 are a sensitivity check. "
+                     "Window-level means.")
+        d = lambda g: wh_n[g]["snr"] - W["SF-GAN [none] + back unchanged"][g]["snr"]  # noqa: E731
+        vbest = max((10, 15, 20, 30), key=lambda k: r.wh["val"]["rows"][f"ASR k={k} whole head (all 19 ch)"]["whole"]["snr"])
+        P.para(f"@T:wholehead@ compares the regional design with ASR applied to the whole head, on all 19 channels of the "
+               f"fold-0 test recordings. Whole-head ASR at k = 20 raises the whole-head SNR from "
+               f"{f(wh_raw['whole']['snr'])} to {f(wh_asr['whole']['snr'])} dB, but reaches only "
+               f"{f(wh_asr['frontal']['snr'])} dB at the front. There the eye artifact is too large and too frequent for a "
+               "method built to repair rare bursts. The regional pipeline, SuperFrontal GAN without EOG at the front and "
+               f"the same ASR at the back, reaches {f(wh_n['frontal']['snr'])} dB at the front and "
+               f"{f(wh_n['whole']['snr'])} dB over the whole head: "
+               f"{f(wh_n['whole']['snr'] - wh_asr['whole']['snr'], 1)} dB above whole-head ASR overall and "
+               f"{f(wh_n['frontal']['snr'] - wh_asr['frontal']['snr'], 1)} dB at the front, with no EOG. With the "
+               f"EEG-only EOG estimate it reaches {f(wh_e['whole']['snr'])} dB, and with the recorded EOG "
+               f"{f(wh_r['whole']['snr'])} dB. The result does not depend on the ASR cutoff. Whole-head ASR's own best "
+               f"cutoff on the validation recordings is k = {vbest}, and between k = 10 and 30 its whole-head SNR on test "
+               f"stays between {f(min(wh_asr_all))} and {f(max(wh_asr_all))} dB.", first=True)
+        P.para(f"At the back, ASR at k = 20 helps the central ({d('central'):+.1f} dB) and temporal ({d('temporal'):+.1f} dB) "
+               f"regions and costs the occipital region {abs(d('occipital')):.1f} dB, where the eye signal is weakest. "
+               f"Passed clean EEG, ASR at k = 20 changes the frontal channels by {f(wh_ci['ASR k=20 front'], 0, True)} % "
+               f"and the back by {f(wh_ci['ASR k=20 back'], 0, True)} % (k = 10: {f(wh_ci['ASR k=10 back'], 0, True)} %; "
+               f"k = 30: {f(wh_ci['ASR k=30 back'], 0, True)} % at the back). SuperFrontal GAN changes clean frontal EEG by "
+               f"{f(ci_f, 2, True)} %. ASR needs about {asr_s:.1f} s per recording on a CPU.")
     else:
         tab("wholehead", "Whole head on Klados fold-0 test recordings: SNR (dB) per region",
                 ["Configuration", "Frontal", "Central", "Temporal", "Parietal", "Occipital", "Non-front.", "Whole"],
@@ -1070,7 +1138,9 @@ def build(r, out, r3b_done, style='access'):
     P.para("No single metric is enough. Klados SNR measures how close the output is to the clean EEG, but only under one "
            "artificial, symmetric mixing. OSF leftover measures how much eye signal is left in real EEG, but not what was "
            "lost with it. Rest change and clean-input change measure what was lost, but not what was removed. A method "
-           "that returns its input unchanged scores perfectly on preservation and fails on removal. EOG regression scores "
+           "that returns its input unchanged scores perfectly on preservation and fails on removal. Plain VMD shows the "
+           f"opposite: dropping the slowest component leaves little eye signal on OSF (H {f(O('vmd_plain', 'corr_H'), 3)}) "
+           f"but changes clean EEG by {f(bl_ci['vmd_plain'], 0, True)} %. EOG regression scores "
            "almost perfectly on OSF leftover, because it subtracts the EOG by construction, and fails on preservation "
            f"(it changes resting trials by {f(O('eog_reg', 'rest_change'), 1, True)} %). We therefore read the metrics in "
            "pairs, removal against preservation. We treat held-out Klados ΔSNR, OSF leftover, rest change and "
@@ -1110,10 +1180,11 @@ def build(r, out, r3b_done, style='access'):
     P.h2("Why in-sample and held-out differ")
     P.para(f"The final model's Klados SNR ({f(fin['none'])} dB without EOG) is higher than the held-out pilot's "
            f"({f(pil['none'])} dB on folds 0–1, {f(K('pilot', **F0))} dB on fold 0 alone). There are two reasons that we "
-           "cannot separate on Klados: the final model saw those recordings, and it trained five times longer. Klados has "
+           f"cannot separate on Klados: the final model saw those recordings, and it trained {times_longer} times longer. Klados has "
            "only 26 people and one mixing model, so a large network can fit single recordings closely. We therefore "
            "judge generalisation from data the final model did not see. On the OSF test participants it is better than "
-           "the pilot on blinks and equal on sideways movements. The pilot's held-out Klados numbers estimate how the "
+           f"the pilot on blinks ({f(O('pilot', 'corr_B'), 3)} → {f(O('final', 'corr_B'), 3)} left) and slightly worse on "
+           f"sideways movements ({f(O('pilot', 'corr_H'), 3)} → {f(O('final', 'corr_H'), 3)}). The pilot's held-out Klados numbers estimate how the "
            "model does on Klados for new people. A five-fold cross-validation of the full training schedule would give a "
            "tighter estimate (Section IX).", first=True)
 
@@ -1123,17 +1194,17 @@ def build(r, out, r3b_done, style='access'):
         "Klados is small (53 recordings, 26 people). Its contamination is linear with left–right symmetric weights, and "
         "the order of its channels follows the published electrode list. The physics mixtures add sideways fields but "
         "remain linear.",
-        f"Held-out Klados results come from a 2-fold, 50-epoch pilot ({n_rec} recordings). The full schedule was not "
-        "cross-validated, and each setting was trained with one random seed.",
+        f"Held-out Klados results come from a 2-fold, 50-epoch pilot ({n_rec} recordings). A five-fold "
+        "cross-validation of the full schedule is still running, and each setting was trained with one random seed.",
         "The final model's Klados numbers, including its clean-input test, are in-sample.",
         "OSF has seven test participants, no clean reference and no Fp1 and Fp2. OSF scores are correlations and changes, "
         "not reconstruction accuracy.",
         "θ is chosen on three validation participants and varies between runs. The detector misses about half of the "
         "vertical eye movements.",
-        "SVMD + FCM and plain VMD have not yet been scored under this protocol. VME-GMETV has no clean-input or rest "
-        "eye-correlation score. Run time per window was not measured.",
-        "The ASR evidence for the back of the head comes from a companion study with its own random split. The whole-head "
-        + ("result (@T:wholehead@) uses the fold-0 recordings, which are in-sample for the final model." if r.wh else
+        "Run times are CPU times from separate runs. The SuperFrontal GAN time adds the VMD time of the plain-VMD run "
+        "to the generator time, because the whole-head run used precomputed VMD components.",
+        "The 12-channel ASR study comes from a companion study with its own random split. The whole-head "
+        + ("comparison (@T:wholehead@) uses the fold-0 recordings, which are in-sample for the final model." if r.wh else
            "evaluation on the grouped folds is pending."),
         "Only eye artifacts are targeted. Muscle and movement artifacts are left to other methods.",
     ])
@@ -1142,14 +1213,17 @@ def build(r, out, r3b_done, style='access'):
     P.h1("Conclusion")
     P.para("Eye artifacts depend on where the electrode is, and sideways eye movements are the part that EEG-only methods "
            "handle worst. We clean the frontal electrodes with SuperFrontal GAN, a VMD-based generator trained "
-           "adversarially, and leave the other electrodes to ASR, which changes the SNR there by less than 0.1 dB. Without "
-           f"EOG, SuperFrontal GAN improves the held-out Klados SNR by {f(pil_d['none'], 1)} dB. A trained CNN-LSTM "
-           f"improves it by {f(cnn_d['none'], 1)} dB and VME-GMETV by {f(vme_d, 1)} dB. On unseen real EEG, SuperFrontal "
-           f"GAN lowers the frontal correlation with the horizontal EOG from {f(O('raw', 'corr_H'))} to "
-           f"{f(O('final', 'corr_H'))} and with blinks from {f(O('raw', 'corr_B'))} to {f(O('final', 'corr_B'))}. The same "
-           "weights use a recorded EOG when one exists, and the detector gate leaves clean windows exactly unchanged. "
-           "Next steps are a full cross-validation of the final schedule, the remaining VMD baselines, a held-out "
-           "whole-head evaluation, and tests on recordings with natural, unconstrained eye movements.",
+           "adversarially, and the other electrodes with ASR. Without any EOG, SuperFrontal GAN improves the held-out "
+           f"Klados SNR by {f(pil_d['none'], 1)} dB, against {f(cnn_d['none'], 1)} dB for a trained CNN-LSTM and at most "
+           f"{f(bl_d[best_bl], 1)} dB for ICA + ICLabel, plain VMD, SVMD + FCM and VME-GMETV. Those methods change clean "
+           f"EEG by {f(min(bl_ci.values()), 0, True)}–{f(max(bl_ci.values()), 0, True)} %; SuperFrontal GAN changes it "
+           f"by {f(ci_f, 2, True)} %, and the detector gate leaves it exactly unchanged."
+           + (f" Over the whole head the regional pipeline reaches {f(wh_n['whole']['snr'])} dB against "
+              f"{f(wh_asr['whole']['snr'])} dB for whole-head ASR (in-sample for our model)." if W else "")
+           + f" On unseen real EEG it lowers the frontal correlation with the horizontal EOG from {f(O('raw', 'corr_H'))} "
+           f"to {f(O('final', 'corr_H'))} and with blinks from {f(O('raw', 'corr_B'))} to {f(O('final', 'corr_B'))}. The "
+           "same weights use a recorded EOG when one exists. Next steps are the five-fold cross-validation of the final "
+           "schedule, a held-out whole-head evaluation, and recordings with natural, unconstrained eye movements.",
            first=True)
     P.h1("Code and data availability")
     P.para("Code, result files and figure sources are in the public repository "
