@@ -593,6 +593,120 @@ def fig_electrodes(r):
         cb = fig.colorbar(im, ax=list(ax[1:]), shrink=0.7, pad=0.02); cb.ax.tick_params(labelsize=6); cb.set_label("SNR (dB)", fontsize=6.5)
     savefig(fig, "rf_electrodes")
 
+
+def fig_generator():
+    f = Fig("rf_generator", 1040, 450)
+    y, h = 95, 170
+    card(f, 10, y, 210, h, "Inputs", "(27 rows × 1024)", ["VMD u{_:1}, u{_:2}, u{_:3}, rest r", "channel x, 2 helpers",
+                                                        "electrode code (7)", "eye ref. e + flag (5)", "spatial (8 of 19 ch)"],
+         body_size=12.5)
+    card(f, 260, y, 150, h, "Encoder", "(Conv1d, k 9)", ["64 filters", "↓2 → 96 filters", "↓2 → 128 filters"])
+    card(f, 450, y, 140, h, "BiLSTM", "(at 50 Hz)", ["96 units", "per direction", "sees all 5.1 s"])
+    card(f, 630, y, 140, h, "Decoder", "(↑2 twice)", ["skips from", "the encoder", "1024 samples"])
+    for a, b in ((220, 260), (410, 450), (590, 630)):
+        f.add(arrow((a, y + h / 2), (b, y + h / 2)))
+    f.add(arrow((335, y), (335, 62), (700, 62), (700, y), dashed=True))
+    f.add(Text(345, 40, 300, 18, "skip connections", size=12.5, italic=True, align="left"))
+    hy = [(10, "Mode gates", "m{_:k}(t) = sigmoid(·)", "start closed (bias −4)"),
+          (130, "EOG gains", "k{_:a}(t) = 2 sigmoid(·)", "start at 1 = regression"),
+          (250, "Residual", "0.1 rms(x) tanh h(t)", "at most 10 % of x")]
+    for yy, t, a, b in hy:
+        card(f, 820, yy, 210, 100, t, None, [a, b], body_size=12.5)
+        f.add(arrow((770, y + h / 2), (795, y + h / 2), (795, yy + 50), (820, yy + 50)))
+    f.add(Box(10, 385, 1020, 55, sw=1.5))
+    f.add(Text(20, 385, 1000, 55, "â = Σ{_:k} m{_:k} u{_:k} + Σ{_:a} β{_:a} k{_:a} e{_:a} + 0.1 rms(x) tanh h      "
+                                  "→      cleaned channel ŝ = x − â", size=14))
+    f.add(arrow((925, 350), (925, 385)))
+    save_diagram(f)
+
+
+def fig_inference():
+    f = Fig("rf_inference", 1040, 300)
+    y, h = 110, 120
+    card(f, 10, y, 140, h, "Window x", "(19 channels)", ["5.1 s"])
+    card(f, 190, y, 260, h, "Eye reference e", None, ["EOG recorded → real", "EEG only → EOGNet (est)", "or no reference (none)"],
+         body_size=12.5)
+    card(f, 490, y, 220, h, "Run mode", None, ["always: correct all", "gated: ask detector"], body_size=12.5)
+    card(f, 750, y, 120, h, "Detector", None, ["p ≥ θ ?"], body_size=12.5)
+    card(f, 910, 20, 120, 90, "Correct", None, ["ŝ = x − â"], body_size=12.5)
+    card(f, 910, 200, 120, 90, "Pass", None, ["ŝ = x"], body_size=12.5)
+    f.add(arrow((150, y + h / 2), (190, y + h / 2)), arrow((450, y + h / 2), (490, y + h / 2)),
+          arrow((710, y + h / 2), (750, y + h / 2)))
+    f.add(arrow((870, y + 35), (890, y + 35), (890, 65), (910, 65)), arrow((870, y + 85), (890, y + 85), (890, 245), (910, 245)))
+    f.add(Text(840, 70, 45, 18, "yes", size=12.5, italic=True, align="left"))
+    f.add(Text(840, 250, 45, 18, "no", size=12.5, italic=True, align="left"))
+    f.add(arrow((600, y), (600, 40), (910, 40)))
+    f.add(Text(610, 18, 200, 18, "always mode", size=12.5, italic=True, align="left"))
+    save_diagram(f)
+
+
+BLM = [("ICA+ICLabel", "ica_iclabel"), ("VME-GMETV", "vme_gmetv"), ("Plain VMD", "vmd_plain"), ("SVMD+FCM", "svmd_fcm"),
+       ("CNN-LSTM", "cnn")]
+
+
+def _metric_rows(r):
+    """(label, kl, osf, clean) getters per method, SuperFrontalGAN always and gated last."""
+    rows = []
+    for lab, m in BLM:
+        rows.append((lab, lambda k, m=m: r.kl(m, k, "none", folds=(0,)), lambda k, m=m: r.osf(m, k, "none", "always", folds=(0,)),
+                     (r.clean_input(m, "none", folds=(0,)) if m == "cnn" else r.clean_input(m, "none"))[0]))
+    for tag, lab in (("always", "SuperFrontalGAN"), ("gated", "SuperFrontalGAN, gated")):
+        rows.append((lab, lambda k, t=tag: r.kl("final", k, "none", tag=t), lambda k, t=tag: r.osf("final", k, "none", t),
+                     r.clean_input("final", "none", tag)[0]))
+    return rows
+
+
+def fig_preserve(r):
+    rows = _metric_rows(r)
+    panels = [("(a) Klados HFD deviation", lambda kl, o, c: kl("hfd_dev"), "{:.3f}"),
+              ("(b) Klados correlation with clean", lambda kl, o, c: kl("cc"), "{:.2f}"),
+              ("(c) OSF rest: HFD change", lambda kl, o, c: o("rest_hfd"), "{:.3f}"),
+              ("(d) OSF rest: α+β change (dB)", lambda kl, o, c: o("rest_ab_db"), "{:.2f}")]
+    fig, ax = plt.subplots(1, 4, figsize=(WIDE, 2.5))
+    cols = [PAL[1], PAL[2], PAL[3], PAL[6], PAL[5], PAL[0], "#9DB9D6"]
+    for a, (t, g, fmt) in zip(ax, panels):
+        v = [g(kl, o, c) for _, kl, o, c in rows]
+        a.barh(range(len(rows)), v, color=cols)
+        for i, x in enumerate(v):
+            a.text(x, i, " " + fmt.format(x), va="center", fontsize=5.8)
+        a.set_yticks(range(len(rows))); a.set_yticklabels([n for n, *_ in rows] if a is ax[0] else [], fontsize=6.3)
+        a.invert_yaxis(); a.set_title(t, loc="left", fontsize=7); a.set_xlim(0, max(v) * 1.35)
+        a.tick_params(axis="x", labelsize=6)
+    fig.tight_layout(w_pad=0.6)
+    savefig(fig, "rf_preserve")
+
+
+def fig_scorecard(r):
+    rows = _metric_rows(r)
+    M = [("Klados SNR", lambda kl, o, c: kl("snr"), 1, "{:.1f}"), ("CC", lambda kl, o, c: kl("cc"), 1, "{:.2f}"),
+         ("RRMSE", lambda kl, o, c: kl("rrmse"), -1, "{:.2f}"), ("HFD dev.", lambda kl, o, c: kl("hfd_dev"), -1, "{:.3f}"),
+         ("Band dB", lambda kl, o, c: kl("band_mean"), -1, "{:.2f}"), ("Clean chg %", lambda kl, o, c: 100 * c, -1, "{:.1f}"),
+         ("H left", lambda kl, o, c: o("corr_H"), -1, "{:.2f}"), ("V left", lambda kl, o, c: o("corr_V"), -1, "{:.2f}"),
+         ("B left", lambda kl, o, c: o("corr_B"), -1, "{:.2f}"), ("Rest chg", lambda kl, o, c: o("rest_change"), -1, "{:.2f}"),
+         ("Rest HFD", lambda kl, o, c: o("rest_hfd"), -1, "{:.3f}"), ("Rest α+β", lambda kl, o, c: o("rest_ab_db"), -1, "{:.2f}")]
+    V = np.array([[g(kl, o, c) for _, g, _, _ in M] for _, kl, o, c in rows])
+    R = np.zeros_like(V)
+    for j, (_, _, sgn, _) in enumerate(M):
+        order = np.argsort(-sgn * V[:, j]); R[order, j] = np.arange(1, len(rows) + 1)
+    fig, ax = plt.subplots(figsize=(WIDE, 2.6))
+    ax.imshow(R, cmap="RdYlGn_r", vmin=1, vmax=len(rows), aspect="auto")
+    for i in range(V.shape[0]):
+        for j, (_, _, _, fmt) in enumerate(M):
+            txt = "{:.2f}".format(V[i, j]) if (M[j][0] == "Clean chg %" and V[i, j] < 1) else fmt.format(V[i, j])
+            ax.text(j, i, txt, ha="center", va="center", fontsize=6.2, color="white" if R[i, j] in (1, len(rows)) else "black",
+                    fontweight="bold" if R[i, j] == 1 else "normal")
+    ax.set_xticks(range(len(M))); ax.set_xticklabels([m[0] for m in M], fontsize=6.5)
+    ax.set_yticks(range(len(rows))); ax.set_yticklabels([n for n, *_ in rows], fontsize=6.8)
+    ax.xaxis.tick_top(); ax.tick_params(length=0)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.axvline(5.5, color="white", lw=2)
+    ax.text(2.5, len(rows) - 0.25, "Klados (clean signal known, †)", ha="center", va="top", fontsize=6.5)
+    ax.text(8.5, len(rows) - 0.25, "OSF (7 unseen people)", ha="center", va="top", fontsize=6.5)
+    fig.tight_layout()
+    savefig(fig, "rf_scorecard")
+    return R
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--final", default=None); ap.add_argument("--wholehead", default=None)
@@ -601,7 +715,7 @@ def main():
     FIG.mkdir(parents=True, exist_ok=True); SRC.mkdir(parents=True, exist_ok=True)
     r = Results(a.final, wholehead=a.wholehead)
     fig_regional(); fig_frontal(); fig_networks(); fig_training(r); fig_protocol()
-    fig_autovmd(r); fig_electrodes(r); fig_main(r); fig_recs(r); fig_bands(r); fig_cost(r); fig_detector(r); fig_asr_k(r); fig_klados(r); fig_osf(r); fig_gating(r); fig_curves(r); fig_regions(r); fig_gates(r)
+    fig_autovmd(r); fig_electrodes(r); fig_generator(); fig_inference(); fig_preserve(r); fig_scorecard(r); fig_main(r); fig_recs(r); fig_bands(r); fig_cost(r); fig_detector(r); fig_asr_k(r); fig_klados(r); fig_osf(r); fig_gating(r); fig_curves(r); fig_regions(r); fig_gates(r)
     import make_signal_figures
     make_signal_figures.main(r)
     if Path(a.klados).exists():

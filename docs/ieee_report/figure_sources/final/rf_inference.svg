@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="300" viewBox="0 0 1040 300" font-family="Arial">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<rect x="0" y="0" width="1040" height="300" fill="#FFFFFF"/>
+<rect x="10" y="110" width="140" height="120" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="42.7" y="132.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Window x</text>
+<text x="39.1" y="151.7" font-family="Liberation Sans, Arial" font-size="13.5">(19 channels)</text>
+<polyline points="22,162 138,162" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="65.4" y="183.5" font-family="Liberation Sans, Arial" font-size="13.5">5.1 s</text>
+<rect x="190" y="110" width="260" height="120" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="260.8" y="132.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Eye reference e</text>
+<polyline points="202,142 438,142" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="259.6" y="162.5" font-family="Liberation Sans, Arial" font-size="12.5">EOG recorded → real</text>
+<text x="246.0" y="178.8" font-family="Liberation Sans, Arial" font-size="12.5">EEG only → EOGNet (est)</text>
+<text x="257.8" y="195.0" font-family="Liberation Sans, Arial" font-size="12.5">or no reference (none)</text>
+<rect x="490" y="110" width="220" height="120" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="560.9" y="132.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Run mode</text>
+<polyline points="502,142 698,142" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="550.3" y="162.5" font-family="Liberation Sans, Arial" font-size="12.5">always: correct all</text>
+<text x="546.8" y="178.8" font-family="Liberation Sans, Arial" font-size="12.5">gated: ask detector</text>
+<rect x="750" y="110" width="120" height="120" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="777.5" y="132.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Detector</text>
+<polyline points="762,142 858,142" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="790.9" y="162.5" font-family="Liberation Sans, Arial" font-size="12.5">p ≥ θ ?</text>
+<rect x="910" y="20" width="120" height="90" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="941.5" y="42.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Correct</text>
+<polyline points="922,52 1018,52" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="946.0" y="72.5" font-family="Liberation Sans, Arial" font-size="12.5">ŝ = x − â</text>
+<rect x="910" y="200" width="120" height="90" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="951.3" y="222.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Pass</text>
+<polyline points="922,232 1018,232" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="956.6" y="252.5" font-family="Liberation Sans, Arial" font-size="12.5">ŝ = x</text>
+<polyline points="150,170.0 190,170.0" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="450,170.0 490,170.0" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="710,170.0 750,170.0" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="870,145 890,145 890,65 910,65" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="870,195 890,195 890,245 910,245" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="840.0" y="83.4" font-family="Liberation Sans, Arial" font-size="12.5" font-style="italic">yes</text>
+<text x="840.0" y="263.4" font-family="Liberation Sans, Arial" font-size="12.5" font-style="italic">no</text>
+<polyline points="600,110 600,40 910,40" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="610.0" y="31.4" font-family="Liberation Sans, Arial" font-size="12.5" font-style="italic">always mode</text>
+</svg>
