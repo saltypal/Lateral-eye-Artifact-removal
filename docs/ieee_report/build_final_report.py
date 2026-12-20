@@ -25,7 +25,12 @@ TEMPLATE = HERE / "template" / "IEEE_Access_Template_2024.docx"
 ML = {"none": "no EOG", "est": "estimated EOG", "real": "real EOG"}
 FIG_ORDER = ["rf_protocol", "rf_electrodes", "rf_regional", "rf_frontal", "rf_vmd_example", "rf_autovmd", "rf_networks",
              "rf_training", "rf_curves", "rf_main", "rf_recs", "rf_cost", "rf_bands", "rf_osf", "rf_participants",
-             "rf_gating", "rf_detector", "rf_sig_klados", "rf_sig_osf", "rf_sig_rest", "rf_regions", "rf_asr_k", "rf_gates"]
+             "rf_gating", "rf_detector", "rf_sig_klados", "rf_sig_osf", "rf_sig_compare", "rf_sig_rest", "rf_regions",
+             "rf_asr_k", "rf_gates"]
+from make_signal_figures import final_examples_available  # noqa: E402
+FINAL_SIG = final_examples_available()
+if FINAL_SIG:
+    FIG_ORDER.insert(FIG_ORDER.index("rf_sig_compare"), "rf_sig_more")
 TAB_ORDER = ["glossary", "design", "regions", "settings", "main", "klados", "bands", "osf", "modes", "wholehead"]
 ROM = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI"]
 
@@ -117,7 +122,7 @@ def c(*keys):
 def signal_stats():
     """Numbers quoted next to the before/after signal figures (held-out pilot fold-0 example windows)."""
     from make_signal_figures import F7, F8, FP1, load
-    ex, cn = load()
+    ex, cn, _ = load()
     st = {}
     for key, ei in (("osf_H", 0), ("osf_V", 1), ("osf_B", 1), ("osf_rest", 1)):
         x = np.array(ex["none"][key]["x"]); e = np.array(ex["none"][key]["eog"])[ei]
@@ -203,6 +208,7 @@ def build(r, out, r3b_done=False, style='access'):
     g = r.gates("none")
     pct = lambda v: f(v, 0, True) + " %"  # noqa: E731
     NAME = "SuperFrontalGAN"
+    SS = signal_stats()
 
     # ================================================================== title block
     abstract = (
@@ -749,8 +755,10 @@ def build(r, out, r3b_done=False, style='access'):
     fig("rf_detector", "Share of windows the detector corrects, per condition.", width=3.45)
 
     P.h2("Signals before and after")
-    P.para(f"@F:rf_sig_klados@ and @F:rf_sig_osf@ show single windows, cleaned by a {NAME} model that was trained "
-           "without these recordings and people. On Klados the output without EOG follows the clean signal closely; "
+    who = (f"cleaned by the final {NAME}. The Klados windows were part of its training (†); the OSF windows come "
+           "from people it never saw" if FINAL_SIG else
+           f"cleaned by a {NAME} model that was trained without these recordings and people")
+    P.para(f"@F:rf_sig_klados@ and @F:rf_sig_osf@ show single windows, {who}. On Klados the output without EOG follows the clean signal closely; "
            "the remaining error sits at the start and end of each eye movement, where the slow component changes fastest. "
            "With the recorded EOG the error shrinks further. On OSF the sideways and blink artifacts on F7 and F8 are "
            "removed in the shaded spans, and the output follows the EEG elsewhere. The vertical window keeps a small "
@@ -762,11 +770,25 @@ def build(r, out, r3b_done=False, style='access'):
         "signal was removed; bottom: the EOG.", width=7.0, wide=True)
     pa_ = r.osf_part("final", "rest_change", "none"); pg_ = r.osf_part("final", "rest_change", "none", "gated")
     P.para(f"@F:rf_sig_rest@ looks at resting EEG, where nothing should be removed. On the resting window the output "
-           "differs from the input by a fraction of a microvolt, and the spectra before and after lie on top of each "
+           f"differs from the input by at most {f(max(SS[('osf_rest', 'F7')]['removed'], SS[('osf_rest', 'F8')]['removed']), 2)} "
+           "µV, and the spectra before and after lie on top of each "
            "other from 0.5 to 40 Hz, including the α and β bands. Across the seven OSF test people, gated mode changes "
            f"resting EEG by {pct(min(pg_.values()))} to {pct(max(pg_.values()))}, and always-on mode by "
            f"{pct(min(pa_.values()))} to {pct(max(pa_.values()))}. The people with the largest changes are those whose "
            "resting trials still contain eye drift, so part of this change is eye signal being removed.")
+    if FINAL_SIG:
+        P.para(f"@F:rf_sig_more@ shows six more OSF windows, two per eye event, and two more Klados windows, so the "
+               "single examples above are not hand-picked. The OSF windows sit at one quarter and three quarters of each "
+               "condition in the test set, and the Klados windows are the largest artifact in the next two recordings.")
+        fig("rf_sig_more", f"More windows cleaned by {NAME} without EOG. Rows 1–3: two OSF windows per eye event on F7 "
+            "or F8. Row 4: two Klados windows on Fp1 with the clean truth (grey, †). Shaded: removal active.",
+            width=7.0, wide=True)
+    b7, b8, h7, h8 = SS[("osf_B", "F7")], SS[("osf_B", "F8")], SS[("osf_H", "F7")], SS[("osf_H", "F8")]
+    P.para(f"@F:rf_sig_compare@ puts {NAME} next to the CNN-LSTM on the same OSF windows, both without EOG. On the "
+           f"blink window the correlation with the EOG on F8 falls from {f(b8['before'])} to {f(b8['none'])} with "
+           f"{NAME} and to {f(b8['cnn'])} with the CNN-LSTM; on the sideways window it falls from {f(h8['before'])} to "
+           f"{f(h8['none'])} and {f(h8['cnn'])}.")
+    fig("rf_sig_compare", f"{NAME} and the CNN-LSTM on the same OSF test windows, both without EOG.", width=7.0, wide=True)
     fig("rf_sig_rest", "Resting EEG before and after: (a) time signal, (b) spectrum, (c) change per person.",
         width=7.0, wide=True)
 

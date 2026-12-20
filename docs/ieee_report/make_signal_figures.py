@@ -21,7 +21,13 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from scipy.signal import welch  # noqa: E402
 
-from final_results import EXP, Results  # noqa: E402
+from final_results import EXP, REPO, Results  # noqa: E402
+
+FINAL_EX = REPO / "results" / "kaggle_examples_r3c" / "examples.json"   # final-model windows (pushed by the parent run)
+
+
+def final_examples_available():
+    return FINAL_EX.exists()
 
 HERE = Path(__file__).resolve().parent
 FIG = HERE / "figures" / "final"; SRC = HERE / "figure_sources" / "final"
@@ -40,10 +46,49 @@ def savefig(fig, name):
 
 
 def load():
-    g = json.loads((EXP / "kaggle_v3pilot/runs/fold0/gan3.json").read_text())["modes"]
+    """Example windows: the final SuperFrontalGAN when examples.json exists, else the earlier fold-0 model.
+    Returns (examples per mode, CNN-LSTM examples, extra windows per mode or None)."""
     c = json.loads((EXP / "kaggle/main/runs/fold0/cnnlstm2.json").read_text())["modes"]
-    ex = {md: g[md]["examples"] for md in ("none", "est", "real")}
-    return ex, c["none"]["examples"]
+    if final_examples_available():
+        g = json.loads(FINAL_EX.read_text())["modes"]
+        return ({md: g[md]["examples"] for md in ("none", "est", "real")}, c["none"]["examples"],
+                {md: g[md].get("extra") for md in ("none", "est", "real")})
+    g = json.loads((EXP / "kaggle_v3pilot/runs/fold0/gan3.json").read_text())["modes"]
+    return {md: g[md]["examples"] for md in ("none", "est", "real")}, c["none"]["examples"], None
+
+
+def fig_more(extra):
+    """Extra windows: two more per OSF eye condition (F7 or F8, whichever carries more artifact) and two more Klados
+    windows on Fp1 with the clean truth."""
+    t = np.arange(1024) / FS
+    rows = [("osf_H", "Sideways", 0), ("osf_V", "Vertical", 1), ("osf_B", "Blink", 1), ("klados", "Klados †", None)]
+    fig, ax = plt.subplots(len(rows), 2, figsize=(7.16, 5.4), sharex=True)
+    for i, (key, title, ei) in enumerate(rows):
+        for j, w in enumerate(extra["none"][key][:2]):
+            a = ax[i, j]; x = np.array(w["x"]); y = np.array(w["y"])
+            if key == "klados":
+                ch = FP1; a.plot(t, np.array(w["s"])[ch], color=C["grey"], lw=0.7, label="clean truth")
+                lab = f"{title}, recording {w.get('rec', '')}, Fp1"
+            else:
+                ch = F7 if np.abs(x[F7] - y[F7]).max() >= np.abs(x[F8] - y[F8]).max() else F8
+                eog = np.array(w["eog"])[ei]
+                r0 = abs(np.corrcoef(x[ch], eog)[0, 1]); r1 = abs(np.corrcoef(y[ch], eog)[0, 1])
+                a.text(0.99, 0.95, f"|r| with EOG {r0:.2f} → {r1:.2f}", transform=a.transAxes, ha="right", va="top",
+                       fontsize=6.2, bbox=dict(fc="white", ec="none", alpha=0.8, pad=1))
+                lab = f"{title}, window {j + 1}, {NAMES[ch]}"
+            for s0, s1 in removal_spans(x[ch], y[ch]):
+                a.axvspan(s0, s1, color=C["shade"], alpha=0.35, lw=0)
+            a.plot(t, x[ch], color=C["before"], lw=0.8, label="before")
+            a.plot(t, y[ch], color=C["none"], lw=0.9, label="after, no EOG")
+            a.set_title(lab, loc="left", fontsize=7.2, fontweight="bold"); a.tick_params(labelsize=6.3)
+            if j == 0:
+                a.set_ylabel("µV")
+    for a in ax[-1]:
+        a.set_xlabel("Time (s)")
+    h, l = ax[-1, 0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=3, fontsize=7, bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout(rect=(0, 0, 1, 0.96))
+    savefig(fig, "rf_sig_more")
 
 
 def removal_spans(x, y, min_uv=5.0, frac=0.2, smooth=0.25):
@@ -203,8 +248,10 @@ def fig_participants(r):
 def main(r=None):
     r = r or Results()
     FIG.mkdir(parents=True, exist_ok=True); SRC.mkdir(parents=True, exist_ok=True)
-    ex, cn = load()
+    ex, cn, extra = load()
     fig_osf(ex); fig_rest(ex, r); fig_klados(ex); fig_compare(ex, cn); fig_participants(r)
+    if extra and extra.get("none"):
+        fig_more(extra)
     print("signal figures written")
 
 
