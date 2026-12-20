@@ -21,7 +21,8 @@ DATASET = f"{USERS['a']}/lateral-eye-complete-dataset"
 REPO = "https://github.com/saltypal/Lateral-eye-Artifact-removal.git"
 FILES = ["common_v1g.py", "prep_v1g.py", "models_v1g.py", "score_v1g.py", "train_v1g.py", "train_v2.py", "baselines_v1g.py",
          "klados_folds.py", "tv.py", "osf_split.json", "sfdata/__init__.py", "sfdata/data.py", "sfdata/osf_reader.py",
-         "sfdata/vme_gmetv.py", "sfdata/sf21_model.py", "posteval_v1g.py", "posteval_v2.py", "models_v3.py", "train_v3.py", "wholehead_v3.py"]
+         "sfdata/vme_gmetv.py", "sfdata/sf21_model.py", "posteval_v1g.py", "posteval_v2.py", "models_v3.py", "train_v3.py", "wholehead_v3.py",
+         "asr_plugin_example.py"]
 
 SETUP = r'''import base64, hashlib, io, json, os, platform, subprocess, sys, time, zipfile
 from pathlib import Path
@@ -197,6 +198,20 @@ def resume_cell(src, epochs=50, lr=2e-4, budget=640, extra=()):
         'print("exit", p.wait())\n')
 
 
+def wholehead_folds_cell(folds=(0, 1, 2, 3, 4)):
+    """Held-out whole head: each fold model (trained in this notebook) on its own unseen Klados test recordings."""
+    return (
+        'subprocess.run([sys.executable, "-m", "pip", "install", "-q", "asrpy", "mne"], check=True)\n'
+        f'for f in {list(folds)!r}:\n'
+        '    try:\n'
+        '        run([sys.executable, "-u", "-W", "ignore", "wholehead_v3.py", "--prep", "/kaggle/tmp/prep", "--klados", str(klados),\n'
+        '             "--run", f"/kaggle/working/runs/fold{f}", "--fold", str(f), "--out", f"/kaggle/working/wholehead_fold{f}.json"],\n'
+        '            f"wholehead_fold{f}.log")\n'
+        '    except RuntimeError as err:\n'
+        '        print("WHOLEHEAD FOLD", f, "FAILED", err)\n'
+        )
+
+
 def pe_cell(arms, base=False):
     return ('run([sys.executable, "-u", "-W", "ignore", "posteval_v2.py", "--prep", "/kaggle/tmp/prep", "--runs", "/kaggle/input",\n'
             f'     "--arms", "{arms}", "--out", "/kaggle/working/posteval.json"' + (', "--baselines"' if base else "") + '], "posteval.log")')
@@ -232,6 +247,11 @@ def stages():
                    kernels=[f'{USERS["a"]}/sf3-final-r2'], cells=[prep_cell("3_500"), wholehead_cell("final")]),
         "v3r3c": dict(user=USERS["a"], slug="sf3-final-r3c", title="SF3 Final R3c", gpu=True, datasets=[DATASET],
                       kernels=[f'{USERS["a"]}/sf3-final-r2'], cells=[prep_cell("3_500"), resume_cell("final", epochs=250, budget=330)]),
+        "cv5": dict(user=USERS["b"], slug="sf3-cv5", title="SF3 CV5", gpu=True, datasets=[DATASET], kernels=[],
+                    cells=[prep_cell("3_500"), v3_cell([("gan3", "0,2,4"), ("gan3", "1,3")], epochs=50, budget=110),
+                           wholehead_folds_cell()]),
+        "whr3c": dict(user=USERS["a"], slug="sf3-wholehead-r3c", title="SF3 Wholehead R3c", gpu=False, datasets=[DATASET],
+                      kernels=[f'{USERS["a"]}/sf3-final-r3c'], cells=[prep_cell("3_500"), wholehead_cell("final")]),
         "v3r3b": dict(user=USERS["a"], slug="sf3-final-r3b", title="SF3 Final R3b", gpu=True, datasets=[DATASET],
                       kernels=[f'{USERS["a"]}/sf3-final-r2'],
                       cells=[prep_cell("3_500"), resume_cell("final", epochs=150, extra=("--multi_gpu", "--bk", "32", "--be", "24", "--br", "16"))]),

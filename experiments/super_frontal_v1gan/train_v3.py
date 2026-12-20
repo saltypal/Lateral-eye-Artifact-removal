@@ -18,6 +18,7 @@ Changes from v2 (train_v2.py):
 import argparse
 import copy
 import json
+import os
 import time
 from pathlib import Path
 
@@ -141,6 +142,16 @@ def train_arm(name, data, args, rng, log):
     rest_i, eye_i = np.where(ocond == 1)[0], np.where(ocond > 1)[0]
     best = dict(score=(-1e9, None, -1), snr=(-1e9, None, -1))
     bad, hist, t0 = 0, [], time.time()
+    start = 0
+    sp = Path(getattr(args, "ckpt_dir", None) or ".") / f"{name}_state.pt"
+    if args.auto_resume and sp.exists():  # pick up a broken session (Colab) exactly where it stopped
+        st = torch.load(sp, map_location=dev, weights_only=False)
+        for m, k in ((G, "G"), (E, "E"), (J, "J"), (JA, "JA"), (optG, "optG"), (optD, "optD"), (sched, "sched")):
+            m.load_state_dict(st[k])
+        best, bad, hist, start = st["best"], st["bad"], st["hist"], st["ep"] + 1
+        rng.bit_generator.state = st["rng"]; torch.set_rng_state(st["torch_rng"])
+        log(f"{name} auto-resumed full state at epoch {start}")
+    ep = start - 1
     def fwd(*a, **k):
         nonlocal Gp
         try:
@@ -150,7 +161,7 @@ def train_arm(name, data, args, rng, log):
                 raise
             log(f"DataParallel failed ({type(ex).__name__}: {ex}); single GPU from now on"); Gp = G
             return G(*a, **k)
-    for ep in range(args.epochs):
+    for ep in range(start, args.epochs):
         G.train()
         ramp = float(np.clip((ep - 2) / 10, 0, 1))
         agg = {}
@@ -221,6 +232,10 @@ def train_arm(name, data, args, rng, log):
             torch.save(E.state_dict(), Path(cd) / f"{name}_last.pt")
             if best["snr"][1] is not None:
                 torch.save(best["snr"][1], Path(cd) / f"{name}_snrbest.pt")
+            st = dict(ep=ep, G=G.state_dict(), E=E.state_dict(), J=J.state_dict(), JA=JA.state_dict(), optG=optG.state_dict(),
+                      optD=optD.state_dict(), sched=sched.state_dict(), best=best, bad=bad, hist=hist,
+                      rng=rng.bit_generator.state, torch_rng=torch.get_rng_state())
+            torch.save(st, str(sp) + ".tmp"); os.replace(str(sp) + ".tmp", sp)  # atomic: a disconnect mid-save keeps the old file
             log(f"{name} checkpoint saved at epoch {ep}")
         if (bad >= args.patience and ep + 1 >= args.min_epochs) or time.time() - t0 > args.budget_min * 60:
             break
@@ -247,6 +262,7 @@ def main():
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--resume", default="", help="run dir with gan3_snrbest.pt, eognet.pt, detector.pt to continue from")
     ap.add_argument("--lr", type=float, default=1e-3, help="peak generator learning rate (cosine)")
+    ap.add_argument("--auto_resume", action="store_true", help="continue from <out>/<arm>_state.pt if present")
     ap.add_argument("--multi_gpu", action="store_true", help="split generator batches over all GPUs")
     ap.add_argument("--snr_mode", default="mean", help="SNR checkpoint picks on: mean | real | est | none")
     a = ap.parse_args()
