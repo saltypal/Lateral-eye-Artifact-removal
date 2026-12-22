@@ -1,0 +1,286 @@
+[{"stream_name":"stderr","time":8.549565219,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":8.549621317,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":9.643011375,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.643045374,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.643051106,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.643055402,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.300948732,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.300977886,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.300982456,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.300986176,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":25.419610569,"data":"git 3cf7b773719521f2e3cf212565bf82b6febdf0c0 build 20261222T113853Z\n"}
+,{"stream_name":"stdout","time":25.419663061,"data":"python 3.13.16 Linux-6.18.67+-x86_64-with-glibc2.39 cpus 4\n"}
+,{"stream_name":"stdout","time":31.290232471,"data":"torch 2.11.0+cu130 cuda True gpus ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":33.071295536,"data":"extracted klados 5 files\n"}
+,{"stream_name":"stdout","time":43.794090009,"data":"extracted Dataset1_OSF 101 files\n"}
+,{"stream_name":"stdout","time":255.988649228,"data":"klados windows 1431 vmd seconds 150.8 {'3_500': {'cap_rate': 0.09294199860237597, 'median_iterations': 68.0}}\n"}
+,{"stream_name":"stdout","time":259.786790746,"data":"OSF external data study01_p01_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p01_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":261.841056636,"data":"OSF external data study01_p02_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p02_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":263.898470158,"data":"OSF external data study01_p03_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p03_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":265.839290736,"data":"OSF external data study01_p04_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p04_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":267.874103614,"data":"OSF external data study01_p05_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p05_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":269.801593839,"data":"OSF external data study02_p02_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p02_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":271.814721524,"data":"OSF external data study02_p03_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p03_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":273.840763708,"data":"OSF external data study02_p06_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p06_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":275.74245327,"data":"OSF external data study02_p07_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p07_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":277.643446789,"data":"OSF external data study02_p08_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p08_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":279.738785378,"data":"OSF external data study02_p09_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p09_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":281.908829612,"data":"OSF external data study02_p10_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p10_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":284.188521147,"data":"OSF external data study02_p11_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p11_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":286.343988775,"data":"OSF external data study02_p12_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p12_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":288.475541846,"data":"OSF external data study02_p13_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p13_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":290.429225447,"data":"OSF external data study02_p14_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p14_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":292.484753147,"data":"OSF external data study02_p15_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p15_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":294.566364525,"data":"OSF external data study02_p16_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p16_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":296.624444499,"data":"OSF external data study02_p17_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p17_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":298.757613633,"data":"OSF external data study02_p18_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p18_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":300.689730525,"data":"OSF external data study03_p03_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p03_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":302.711189488,"data":"OSF external data study03_p19_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p19_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":304.742189527,"data":"OSF external data study03_p20_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p20_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":306.661573298,"data":"OSF external data study03_p21_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p21_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":308.496960547,"data":"OSF external data study03_p22_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p22_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":310.363353505,"data":"OSF external data study03_p23_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p23_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":312.194568547,"data":"OSF external data study03_p24_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p24_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":314.195522129,"data":"OSF external data study03_p25_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p25_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":316.151615886,"data":"OSF external data study03_p26_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p26_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":318.182219184,"data":"OSF external data study03_p27_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p27_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":319.842820483,"data":"skip study04_p08_prep FileNotFoundError(\"FDT absent: declared='ebs_prep.fdt'; companion='study04_p08_prep.fdt'\")\n"}
+,{"stream_name":"stdout","time":321.174625475,"data":"skip study04_p28_prep FileNotFoundError(\"FDT absent: declared='ebs_prep.fdt'; companion='study04_p28_prep.fdt'\")\n"}
+,{"stream_name":"stdout","time":830.176927469,"data":"osf windows 2822 sessions 30 vmd seconds 508.6 {'3_500': {'cap_rate': 0.16583982990786675, 'median_iterations': 151.0}}\n"}
+,{"stream_name":"stdout","time":830.535323852,"data":"train folds [0, 1, 2, 3, 4] GPUs 2\n"}
+,{"stream_name":"stdout","time":12594.523612218,"data":"exit 0\n"}
+,{"stream_name":"stdout","time":12594.523664536,"data":"exit 0\n"}
+,{"stream_name":"stdout","time":12594.52366899,"data":"/kaggle/working/runs/fold0/train.log\n"}
+,{"stream_name":"stdout","time":12594.523673258,"data":"eognet {\"osf_val\": [0.559624969959259, 0.727220892906189], \"klados_val\": [0.8567560315132141, 0.9216078519821167], \"osf_test\": [0.793249249458313, 0.7748110294342041], \"klados_test\": [0.8995731472969055, 0.9295362234115601], \"params\": 644002, \"seconds\": 138.9}\n"}
+,{"stream_name":"stdout","time":12594.523678257,"data":"TEST gan3 modes [real] klados 12.94 dB (gated 12.21, phys 12.93) | OSF H/V/B 0.056/0.120/0.053 rest 0.064 rest|r| 0.416 (raw 0.459) | clean-input 0.012\n"}
+,{"stream_name":"stdout","time":12594.523681999,"data":"TEST gan3 modes [est] klados 7.52 dB (gated 7.29, phys 7.78) | OSF H/V/B 0.074/0.185/0.098 rest 0.146 rest|r| 0.393 (raw 0.459) | clean-input 0.018\n"}
+,{"stream_name":"stdout","time":12594.523685894,"data":"TEST gan3 modes [none] klados 6.97 dB (gated 6.75, phys 6.84) | OSF H/V/B 0.055/0.159/0.232 rest 0.130 rest|r| 0.380 (raw 0.459) | clean-input 0.013\n"}
+,{"stream_name":"stdout","time":12594.523690682,"data":"TEST gan3 modes_snrbest [real] klados 12.94 dB (gated 12.21, phys 12.93) | OSF H/V/B 0.056/0.120/0.053 rest 0.064 rest|r| 0.416 (raw 0.459) | clean-input 0.012\n"}
+,{"stream_name":"stdout","time":12594.523694144,"data":"TEST gan3 modes_snrbest [est] klados 7.52 dB (gated 7.29, phys 7.78) | OSF H/V/B 0.074/0.185/0.098 rest 0.146 rest|r| 0.393 (raw 0.459) | clean-input 0.018\n"}
+,{"stream_name":"stdout","time":12594.523697605,"data":"TEST gan3 modes_snrbest [none] klados 6.97 dB (gated 6.75, phys 6.84) | OSF H/V/B 0.055/0.159/0.232 rest 0.130 rest|r| 0.380 (raw 0.459) | clean-input 0.013\n"}
+,{"stream_name":"stdout","time":12594.5237009,"data":"TEST gan3 modes_last [real] klados 12.94 dB (gated 12.21, phys 12.93) | OSF H/V/B 0.056/0.120/0.053 rest 0.064 rest|r| 0.416 (raw 0.459) | clean-input 0.012\n"}
+,{"stream_name":"stdout","time":12594.523704401,"data":"TEST gan3 modes_last [est] klados 7.52 dB (gated 7.29, phys 7.78) | OSF H/V/B 0.074/0.185/0.098 rest 0.146 rest|r| 0.393 (raw 0.459) | clean-input 0.018\n"}
+,{"stream_name":"stdout","time":12594.523707583,"data":"TEST gan3 modes_last [none] klados 6.97 dB (gated 6.75, phys 6.84) | OSF H/V/B 0.055/0.159/0.232 rest 0.130 rest|r| 0.380 (raw 0.459) | clean-input 0.013\n"}
+,{"stream_name":"stdout","time":12594.523710865,"data":"\n"}
+,{"stream_name":"stdout","time":12594.523713803,"data":"/kaggle/working/runs/fold1/train.log\n"}
+,{"stream_name":"stdout","time":12594.523723411,"data":"eognet {\"osf_val\": [0.5397997498512268, 0.7333320379257202], \"klados_val\": [0.9125596284866333, 0.9104430079460144], \"osf_test\": [0.8030133247375488, 0.7824259996414185], \"klados_test\": [0.8257209062576294, 0.8779386878013611], \"params\": 644002, \"seconds\": 138.5}\n"}
+,{"stream_name":"stdout","time":12594.52372827,"data":"TEST gan3 modes [real] klados 14.23 dB (gated 13.79, phys 13.38) | OSF H/V/B 0.063/0.105/0.066 rest 0.039 rest|r| 0.441 (raw 0.459) | clean-input 0.020\n"}
+,{"stream_name":"stdout","time":12594.523730914,"data":"TEST gan3 modes [est] klados 8.83 dB (gated 8.98, phys 7.91) | OSF H/V/B 0.065/0.213/0.095 rest 0.113 rest|r| 0.411 (raw 0.459) | clean-input 0.086\n"}
+,{"stream_name":"stdout","time":12594.523733677,"data":"TEST gan3 modes [none] klados 8.67 dB (gated 8.64, phys 7.30) | OSF H/V/B 0.052/0.200/0.237 rest 0.129 rest|r| 0.387 (raw 0.459) | clean-input 0.057\n"}
+,{"stream_name":"stdout","time":12594.523736214,"data":"TEST gan3 modes_snrbest [real] klados 14.22 dB (gated 13.78, phys 13.39) | OSF H/V/B 0.063/0.105/0.066 rest 0.040 rest|r| 0.441 (raw 0.459) | clean-input 0.020\n"}
+,{"stream_name":"stdout","time":12594.523738746,"data":"TEST gan3 modes_snrbest [est] klados 8.83 dB (gated 8.99, phys 7.91) | OSF H/V/B 0.065/0.211/0.094 rest 0.117 rest|r| 0.409 (raw 0.459) | clean-input 0.086\n"}
+,{"stream_name":"stdout","time":12594.523741323,"data":"TEST gan3 modes_snrbest [none] klados 8.67 dB (gated 8.64, phys 7.30) | OSF H/V/B 0.052/0.196/0.238 rest 0.131 rest|r| 0.386 (raw 0.459) | clean-input 0.058\n"}
+,{"stream_name":"stdout","time":12594.523743844,"data":"TEST gan3 modes_last [real] klados 14.22 dB (gated 13.78, phys 13.40) | OSF H/V/B 0.063/0.104/0.066 rest 0.041 rest|r| 0.439 (raw 0.459) | clean-input 0.020\n"}
+,{"stream_name":"stdout","time":12594.523746344,"data":"TEST gan3 modes_last [est] klados 8.85 dB (gated 8.99, phys 7.92) | OSF H/V/B 0.065/0.210/0.092 rest 0.120 rest|r| 0.408 (raw 0.459) | clean-input 0.085\n"}
+,{"stream_name":"stdout","time":12594.523748824,"data":"TEST gan3 modes_last [none] klados 8.67 dB (gated 8.64, phys 7.31) | OSF H/V/B 0.051/0.194/0.238 rest 0.133 rest|r| 0.384 (raw 0.459) | clean-input 0.058\n"}
+,{"stream_name":"stdout","time":12594.523751427,"data":"\n"}
+,{"stream_name":"stdout","time":12594.523753659,"data":"/kaggle/working/runs/fold2/train.log\n"}
+,{"stream_name":"stdout","time":12594.523755966,"data":"eognet {\"osf_val\": [0.5361603498458862, 0.7352060675621033], \"klados_val\": [0.8779764175415039, 0.8918920755386353], \"osf_test\": [0.8042522072792053, 0.7781499028205872], \"klados_test\": [0.8099830150604248, 0.8815668821334839], \"params\": 644002, \"seconds\": 139.7}\n"}
+,{"stream_name":"stdout","time":12594.52375896,"data":"TEST gan3 modes [real] klados 13.22 dB (gated 12.80, phys 11.45) | OSF H/V/B 0.054/0.100/0.037 rest 0.048 rest|r| 0.428 (raw 0.459) | clean-input 0.027\n"}
+,{"stream_name":"stdout","time":12594.523761537,"data":"TEST gan3 modes [est] klados 8.24 dB (gated 8.25, phys 7.30) | OSF H/V/B 0.074/0.237/0.090 rest 0.109 rest|r| 0.410 (raw 0.459) | clean-input 0.083\n"}
+,{"stream_name":"stdout","time":12594.523764313,"data":"TEST gan3 modes [none] klados 8.04 dB (gated 8.06, phys 7.03) | OSF H/V/B 0.067/0.209/0.078 rest 0.118 rest|r| 0.391 (raw 0.459) | clean-input 0.089\n"}
+,{"stream_name":"stdout","time":12594.523766879,"data":"TEST gan3 modes_snrbest [real] klados 13.21 dB (gated 12.78, phys 11.47) | OSF H/V/B 0.054/0.101/0.036 rest 0.050 rest|r| 0.426 (raw 0.459) | clean-input 0.028\n"}
+,{"stream_name":"stdout","time":12594.523769528,"data":"TEST gan3 modes_snrbest [est] klados 8.32 dB (gated 8.30, phys 7.34) | OSF H/V/B 0.074/0.223/0.086 rest 0.115 rest|r| 0.406 (raw 0.459) | clean-input 0.084\n"}
+,{"stream_name":"stdout","time":12594.523772041,"data":"TEST gan3 modes_snrbest [none] klados 8.10 dB (gated 8.10, phys 7.06) | OSF H/V/B 0.066/0.185/0.072 rest 0.129 rest|r| 0.386 (raw 0.459) | clean-input 0.087\n"}
+,{"stream_name":"stdout","time":12594.523777092,"data":"TEST gan3 modes_last [real] klados 13.21 dB (gated 12.78, phys 11.47) | OSF H/V/B 0.054/0.101/0.036 rest 0.050 rest|r| 0.426 (raw 0.459) | clean-input 0.028\n"}
+,{"stream_name":"stdout","time":12594.523779696,"data":"TEST gan3 modes_last [est] klados 8.32 dB (gated 8.30, phys 7.34) | OSF H/V/B 0.074/0.223/0.086 rest 0.115 rest|r| 0.406 (raw 0.459) | clean-input 0.084\n"}
+,{"stream_name":"stdout","time":12594.523782201,"data":"TEST gan3 modes_last [none] klados 8.10 dB (gated 8.10, phys 7.06) | OSF H/V/B 0.066/0.185/0.072 rest 0.129 rest|r| 0.386 (raw 0.459) | clean-input 0.087\n"}
+,{"stream_name":"stdout","time":12594.523784714,"data":"\n"}
+,{"stream_name":"stdout","time":12594.523786908,"data":"/kaggle/working/runs/fold3/train.log\n"}
+,{"stream_name":"stdout","time":12594.523789205,"data":"eognet {\"osf_val\": [0.5747841000556946, 0.7164178490638733], \"klados_val\": [0.7427031993865967, 0.839184582233429], \"osf_test\": [0.7993227243423462, 0.7687609195709229], \"klados_test\": [0.8507808446884155, 0.893792986869812], \"params\": 644002, \"seconds\": 139.7}\n"}
+,{"stream_name":"stdout","time":12594.523792121,"data":"TEST gan3 modes [real] klados 12.95 dB (gated 12.29, phys 10.81) | OSF H/V/B 0.060/0.122/0.088 rest 0.028 rest|r| 0.443 (raw 0.459) | clean-input 0.019\n"}
+,{"stream_name":"stdout","time":12594.523794602,"data":"TEST gan3 modes [est] klados 8.46 dB (gated 8.08, phys 7.70) | OSF H/V/B 0.074/0.193/0.084 rest 0.086 rest|r| 0.424 (raw 0.459) | clean-input 0.062\n"}
+,{"stream_name":"stdout","time":12594.523797084,"data":"TEST gan3 modes [none] klados 8.20 dB (gated 7.84, phys 7.19) | OSF H/V/B 0.057/0.219/0.082 rest 0.090 rest|r| 0.408 (raw 0.459) | clean-input 0.050\n"}
+,{"stream_name":"stdout","time":12594.523799568,"data":"TEST gan3 modes_snrbest [real] klados 13.02 dB (gated 12.36, phys 10.83) | OSF H/V/B 0.059/0.121/0.080 rest 0.030 rest|r| 0.441 (raw 0.459) | clean-input 0.018\n"}
+,{"stream_name":"stdout","time":12594.523802069,"data":"TEST gan3 modes_snrbest [est] klados 8.49 dB (gated 8.11, phys 7.73) | OSF H/V/B 0.072/0.185/0.079 rest 0.094 rest|r| 0.420 (raw 0.459) | clean-input 0.063\n"}
+,{"stream_name":"stdout","time":12594.52380501,"data":"TEST gan3 modes_snrbest [none] klados 8.24 dB (gated 7.86, phys 7.24) | OSF H/V/B 0.056/0.205/0.102 rest 0.097 rest|r| 0.404 (raw 0.459) | clean-input 0.053\n"}
+,{"stream_name":"stdout","time":12594.523807516,"data":"TEST gan3 modes_last [real] klados 13.02 dB (gated 12.36, phys 10.83) | OSF H/V/B 0.059/0.121/0.080 rest 0.030 rest|r| 0.441 (raw 0.459) | clean-input 0.018\n"}
+,{"stream_name":"stdout","time":12594.523810032,"data":"TEST gan3 modes_last [est] klados 8.49 dB (gated 8.11, phys 7.73) | OSF H/V/B 0.072/0.185/0.079 rest 0.094 rest|r| 0.420 (raw 0.459) | clean-input 0.063\n"}
+,{"stream_name":"stdout","time":12594.523812673,"data":"TEST gan3 modes_last [none] klados 8.24 dB (gated 7.86, phys 7.24) | OSF H/V/B 0.056/0.205/0.102 rest 0.097 rest|r| 0.404 (raw 0.459) | clean-input 0.053\n"}
+,{"stream_name":"stdout","time":12594.523815331,"data":"\n"}
+,{"stream_name":"stdout","time":12594.523817794,"data":"/kaggle/working/runs/fold4/train.log\n"}
+,{"stream_name":"stdout","time":12594.52382009,"data":"eognet {\"osf_val\": [0.5055548548698425, 0.7442606687545776], \"klados_val\": [0.7826824188232422, 0.8480856418609619], \"osf_test\": [0.8076369762420654, 0.7762489318847656], \"klados_test\": [0.807847261428833, 0.8528345227241516], \"params\": 644002, \"seconds\": 139.2}\n"}
+,{"stream_name":"stdout","time":12594.52382295,"data":"TEST gan3 modes [real] klados 14.30 dB (gated 9.02, phys 12.74) | OSF H/V/B 0.064/0.122/0.094 rest 0.047 rest|r| 0.432 (raw 0.459) | clean-input 0.011\n"}
+,{"stream_name":"stdout","time":12594.523828352,"data":"TEST gan3 modes [est] klados 9.61 dB (gated 6.38, phys 8.17) | OSF H/V/B 0.070/0.243/0.102 rest 0.090 rest|r| 0.419 (raw 0.459) | clean-input 0.021\n"}
+,{"stream_name":"stdout","time":12594.523830938,"data":"TEST gan3 modes [none] klados 8.93 dB (gated 6.05, phys 7.51) | OSF H/V/B 0.062/0.235/0.252 rest 0.086 rest|r| 0.410 (raw 0.459) | clean-input 0.012\n"}
+,{"stream_name":"stdout","time":12594.523833586,"data":"TEST gan3 modes_snrbest [real] klados 14.30 dB (gated 8.99, phys 12.73) | OSF H/V/B 0.063/0.118/0.083 rest 0.049 rest|r| 0.432 (raw 0.459) | clean-input 0.011\n"}
+,{"stream_name":"stdout","time":12594.523836111,"data":"TEST gan3 modes_snrbest [est] klados 9.72 dB (gated 6.44, phys 8.27) | OSF H/V/B 0.069/0.223/0.094 rest 0.115 rest|r| 0.412 (raw 0.459) | clean-input 0.026\n"}
+,{"stream_name":"stdout","time":12594.523870971,"data":"TEST gan3 modes_snrbest [none] klados 9.05 dB (gated 6.09, phys 7.59) | OSF H/V/B 0.060/0.191/0.258 rest 0.114 rest|r| 0.392 (raw 0.459) | clean-input 0.012\n"}
+,{"stream_name":"stdout","time":12594.523875725,"data":"TEST gan3 modes_last [real] klados 14.30 dB (gated 8.99, phys 12.73) | OSF H/V/B 0.063/0.118/0.083 rest 0.049 rest|r| 0.432 (raw 0.459) | clean-input 0.011\n"}
+,{"stream_name":"stdout","time":12594.523880363,"data":"TEST gan3 modes_last [est] klados 9.72 dB (gated 6.44, phys 8.27) | OSF H/V/B 0.069/0.223/0.094 rest 0.115 rest|r| 0.412 (raw 0.459) | clean-input 0.026\n"}
+,{"stream_name":"stdout","time":12594.523884231,"data":"TEST gan3 modes_last [none] klados 9.05 dB (gated 6.09, phys 7.59) | OSF H/V/B 0.060/0.191/0.258 rest 0.114 rest|r| 0.392 (raw 0.459) | clean-input 0.012\n"}
+,{"stream_name":"stdout","time":12594.523889948,"data":"\n"}
+,{"stream_name":"stdout","time":12631.770479781,"data":"fold 0 val ASR k=10 whole 7.40 back 9.95\n"}
+,{"stream_name":"stdout","time":12654.510968304,"data":"fold 0 val ASR k=15 whole 8.30 back 11.43\n"}
+,{"stream_name":"stdout","time":12677.17833587,"data":"fold 0 val ASR k=20 whole 8.41 back 11.84\n"}
+,{"stream_name":"stdout","time":12699.777477952,"data":"fold 0 val ASR k=30 whole 7.47 back 11.50\n"}
+,{"stream_name":"stdout","time":12700.405004032,"data":"fold 0 k chosen on validation: 20\n"}
+,{"stream_name":"stdout","time":12742.374443702,"data":"fold 0 test ASR k=10 whole 6.49 back 8.95\n"}
+,{"stream_name":"stdout","time":12783.731651869,"data":"fold 0 test ASR k=15 whole 6.52 back 9.44\n"}
+,{"stream_name":"stdout","time":12824.77163968,"data":"fold 0 test ASR k=20 whole 6.46 back 9.66\n"}
+,{"stream_name":"stdout","time":12865.111791485,"data":"fold 0 test ASR k=30 whole 6.45 back 10.08\n"}
+,{"stream_name":"stdout","time":12866.123518652,"data":"raw                                        frontal -3.85 non-frontal 8.26 whole 3.80\n"}
+,{"stream_name":"stdout","time":12866.123555827,"data":"ASR k=10 whole head (all 19 ch)            frontal 2.27 non-frontal 8.95 whole 6.49\n"}
+,{"stream_name":"stdout","time":12866.123559494,"data":"raw front + ASR k=10 back                  frontal -3.85 non-frontal 8.95 whole 4.23\n"}
+,{"stream_name":"stdout","time":12866.123562764,"data":"ASR k=15 whole head (all 19 ch)            frontal 1.49 non-frontal 9.44 whole 6.52\n"}
+,{"stream_name":"stdout","time":12866.123565738,"data":"raw front + ASR k=15 back                  frontal -3.85 non-frontal 9.44 whole 4.54\n"}
+,{"stream_name":"stdout","time":12866.123568574,"data":"ASR k=20 whole head (all 19 ch)            frontal 0.98 non-frontal 9.66 whole 6.46\n"}
+,{"stream_name":"stdout","time":12866.123585105,"data":"raw front + ASR k=20 back                  frontal -3.85 non-frontal 9.66 whole 4.68\n"}
+,{"stream_name":"stdout","time":12866.123590342,"data":"ASR k=30 whole head (all 19 ch)            frontal 0.22 non-frontal 10.08 whole 6.45\n"}
+,{"stream_name":"stdout","time":12866.123615023,"data":"raw front + ASR k=30 back                  frontal -3.85 non-frontal 10.08 whole 4.95\n"}
+,{"stream_name":"stdout","time":12866.123618903,"data":"SF-GAN [real] + back unchanged             frontal 12.94 non-frontal 8.26 whole 9.98\n"}
+,{"stream_name":"stdout","time":12866.123622266,"data":"SF-GAN [real] + ASR k=10 back              frontal 12.94 non-frontal 8.95 whole 10.42\n"}
+,{"stream_name":"stdout","time":12866.123625667,"data":"SF-GAN [real] + ASR k=15 back              frontal 12.94 non-frontal 9.44 whole 10.73\n"}
+,{"stream_name":"stdout","time":12866.12362913,"data":"SF-GAN [real] + ASR k=20 back              frontal 12.94 non-frontal 9.66 whole 10.87\n"}
+,{"stream_name":"stdout","time":12866.123638255,"data":"SF-GAN [real] + ASR k=30 back              frontal 12.94 non-frontal 10.08 whole 11.14\n"}
+,{"stream_name":"stdout","time":12866.123640844,"data":"SF-GAN [est] + back unchanged              frontal 7.52 non-frontal 8.26 whole 7.99\n"}
+,{"stream_name":"stdout","time":12866.12364305,"data":"SF-GAN [est] + ASR k=10 back               frontal 7.52 non-frontal 8.95 whole 8.42\n"}
+,{"stream_name":"stdout","time":12866.123645265,"data":"SF-GAN [est] + ASR k=15 back               frontal 7.52 non-frontal 9.44 whole 8.74\n"}
+,{"stream_name":"stdout","time":12866.123647483,"data":"SF-GAN [est] + ASR k=20 back               frontal 7.52 non-frontal 9.66 whole 8.87\n"}
+,{"stream_name":"stdout","time":12866.123649792,"data":"SF-GAN [est] + ASR k=30 back               frontal 7.52 non-frontal 10.08 whole 9.14\n"}
+,{"stream_name":"stdout","time":12866.12365201,"data":"SF-GAN [none] + back unchanged             frontal 6.97 non-frontal 8.26 whole 7.78\n"}
+,{"stream_name":"stdout","time":12866.123654214,"data":"SF-GAN [none] + ASR k=10 back              frontal 6.97 non-frontal 8.95 whole 8.22\n"}
+,{"stream_name":"stdout","time":12866.123656426,"data":"SF-GAN [none] + ASR k=15 back              frontal 6.97 non-frontal 9.44 whole 8.53\n"}
+,{"stream_name":"stdout","time":12866.123658701,"data":"SF-GAN [none] + ASR k=20 back              frontal 6.97 non-frontal 9.66 whole 8.67\n"}
+,{"stream_name":"stdout","time":12866.123660919,"data":"SF-GAN [none] + ASR k=30 back              frontal 6.97 non-frontal 10.08 whole 8.94\n"}
+,{"stream_name":"stdout","time":12898.537179341,"data":"fold 1 val ASR k=10 whole 6.78 back 9.05\n"}
+,{"stream_name":"stdout","time":12919.81926794,"data":"fold 1 val ASR k=15 whole 7.37 back 10.30\n"}
+,{"stream_name":"stdout","time":12941.32394397,"data":"fold 1 val ASR k=20 whole 7.59 back 10.95\n"}
+,{"stream_name":"stdout","time":12962.573921064,"data":"fold 1 val ASR k=30 whole 7.84 back 11.69\n"}
+,{"stream_name":"stdout","time":12963.204062469,"data":"fold 1 k chosen on validation: 30\n"}
+,{"stream_name":"stdout","time":13006.565755726,"data":"fold 1 test ASR k=10 whole 7.81 back 10.84\n"}
+,{"stream_name":"stdout","time":13049.779272209,"data":"fold 1 test ASR k=15 whole 8.04 back 11.43\n"}
+,{"stream_name":"stdout","time":13092.627935254,"data":"fold 1 test ASR k=20 whole 7.83 back 11.42\n"}
+,{"stream_name":"stdout","time":13135.339326271,"data":"fold 1 test ASR k=30 whole 7.25 back 11.06\n"}
+,{"stream_name":"stdout","time":13136.418493363,"data":"raw                                        frontal 0.58 non-frontal 11.81 whole 7.67\n"}
+,{"stream_name":"stdout","time":13136.418530433,"data":"ASR k=10 whole head (all 19 ch)            frontal 2.62 non-frontal 10.84 whole 7.81\n"}
+,{"stream_name":"stdout","time":13136.418535578,"data":"raw front + ASR k=10 back                  frontal 0.58 non-frontal 10.84 whole 7.06\n"}
+,{"stream_name":"stdout","time":13136.418539601,"data":"ASR k=15 whole head (all 19 ch)            frontal 2.23 non-frontal 11.43 whole 8.04\n"}
+,{"stream_name":"stdout","time":13136.418561369,"data":"raw front + ASR k=15 back                  frontal 0.58 non-frontal 11.43 whole 7.43\n"}
+,{"stream_name":"stdout","time":13136.418565002,"data":"ASR k=20 whole head (all 19 ch)            frontal 1.69 non-frontal 11.42 whole 7.83\n"}
+,{"stream_name":"stdout","time":13136.418568169,"data":"raw front + ASR k=20 back                  frontal 0.58 non-frontal 11.42 whole 7.43\n"}
+,{"stream_name":"stdout","time":13136.418571348,"data":"ASR k=30 whole head (all 19 ch)            frontal 0.73 non-frontal 11.06 whole 7.25\n"}
+,{"stream_name":"stdout","time":13136.418574686,"data":"raw front + ASR k=30 back                  frontal 0.58 non-frontal 11.06 whole 7.20\n"}
+,{"stream_name":"stdout","time":13136.418577769,"data":"SF-GAN [real] + back unchanged             frontal 14.22 non-frontal 11.81 whole 12.70\n"}
+,{"stream_name":"stdout","time":13136.418581027,"data":"SF-GAN [real] + ASR k=10 back              frontal 14.22 non-frontal 10.84 whole 12.09\n"}
+,{"stream_name":"stdout","time":13136.418584391,"data":"SF-GAN [real] + ASR k=15 back              frontal 14.22 non-frontal 11.43 whole 12.46\n"}
+,{"stream_name":"stdout","time":13136.418587642,"data":"SF-GAN [real] + ASR k=20 back              frontal 14.22 non-frontal 11.42 whole 12.45\n"}
+,{"stream_name":"stdout","time":13136.418590934,"data":"SF-GAN [real] + ASR k=30 back              frontal 14.22 non-frontal 11.06 whole 12.22\n"}
+,{"stream_name":"stdout","time":13136.418594238,"data":"SF-GAN [est] + back unchanged              frontal 8.83 non-frontal 11.81 whole 10.71\n"}
+,{"stream_name":"stdout","time":13136.418597416,"data":"SF-GAN [est] + ASR k=10 back               frontal 8.83 non-frontal 10.84 whole 10.10\n"}
+,{"stream_name":"stdout","time":13136.418600765,"data":"SF-GAN [est] + ASR k=15 back               frontal 8.83 non-frontal 11.43 whole 10.48\n"}
+,{"stream_name":"stdout","time":13136.418604085,"data":"SF-GAN [est] + ASR k=20 back               frontal 8.83 non-frontal 11.42 whole 10.47\n"}
+,{"stream_name":"stdout","time":13136.418607284,"data":"SF-GAN [est] + ASR k=30 back               frontal 8.83 non-frontal 11.06 whole 10.24\n"}
+,{"stream_name":"stdout","time":13136.418610415,"data":"SF-GAN [none] + back unchanged             frontal 8.67 non-frontal 11.81 whole 10.65\n"}
+,{"stream_name":"stdout","time":13136.418613584,"data":"SF-GAN [none] + ASR k=10 back              frontal 8.67 non-frontal 10.84 whole 10.04\n"}
+,{"stream_name":"stdout","time":13136.418616699,"data":"SF-GAN [none] + ASR k=15 back              frontal 8.67 non-frontal 11.43 whole 10.42\n"}
+,{"stream_name":"stdout","time":13136.418619811,"data":"SF-GAN [none] + ASR k=20 back              frontal 8.67 non-frontal 11.42 whole 10.41\n"}
+,{"stream_name":"stdout","time":13136.418624282,"data":"SF-GAN [none] + ASR k=30 back              frontal 8.67 non-frontal 11.06 whole 10.18\n"}
+,{"stream_name":"stdout","time":13170.434796096,"data":"fold 2 val ASR k=10 whole 8.54 back 11.08\n"}
+,{"stream_name":"stdout","time":13193.316632252,"data":"fold 2 val ASR k=15 whole 9.50 back 12.65\n"}
+,{"stream_name":"stdout","time":13216.143957002,"data":"fold 2 val ASR k=20 whole 9.68 back 13.19\n"}
+,{"stream_name":"stdout","time":13239.0742117,"data":"fold 2 val ASR k=30 whole 9.81 back 13.80\n"}
+,{"stream_name":"stdout","time":13239.719512901,"data":"fold 2 k chosen on validation: 30\n"}
+,{"stream_name":"stdout","time":13278.239773076,"data":"fold 2 test ASR k=10 whole 6.06 back 8.24\n"}
+,{"stream_name":"stdout","time":13316.078000375,"data":"fold 2 test ASR k=15 whole 6.36 back 9.07\n"}
+,{"stream_name":"stdout","time":13353.207006706,"data":"fold 2 test ASR k=20 whole 6.44 back 9.45\n"}
+,{"stream_name":"stdout","time":13389.906495456,"data":"fold 2 test ASR k=30 whole 6.47 back 9.87\n"}
+,{"stream_name":"stdout","time":13390.822187089,"data":"raw                                        frontal 0.45 non-frontal 11.50 whole 7.43\n"}
+,{"stream_name":"stdout","time":13390.822241989,"data":"ASR k=10 whole head (all 19 ch)            frontal 2.33 non-frontal 8.24 whole 6.06\n"}
+,{"stream_name":"stdout","time":13390.822248351,"data":"raw front + ASR k=10 back                  frontal 0.45 non-frontal 8.24 whole 5.37\n"}
+,{"stream_name":"stdout","time":13390.822252777,"data":"ASR k=15 whole head (all 19 ch)            frontal 1.73 non-frontal 9.07 whole 6.36\n"}
+,{"stream_name":"stdout","time":13390.822256714,"data":"raw front + ASR k=15 back                  frontal 0.45 non-frontal 9.07 whole 5.89\n"}
+,{"stream_name":"stdout","time":13390.822260277,"data":"ASR k=20 whole head (all 19 ch)            frontal 1.30 non-frontal 9.45 whole 6.44\n"}
+,{"stream_name":"stdout","time":13390.822263654,"data":"raw front + ASR k=20 back                  frontal 0.45 non-frontal 9.45 whole 6.13\n"}
+,{"stream_name":"stdout","time":13390.822267029,"data":"ASR k=30 whole head (all 19 ch)            frontal 0.64 non-frontal 9.87 whole 6.47\n"}
+,{"stream_name":"stdout","time":13390.822270395,"data":"raw front + ASR k=30 back                  frontal 0.45 non-frontal 9.87 whole 6.40\n"}
+,{"stream_name":"stdout","time":13390.822273745,"data":"SF-GAN [real] + back unchanged             frontal 13.21 non-frontal 11.50 whole 12.13\n"}
+,{"stream_name":"stdout","time":13390.822277143,"data":"SF-GAN [real] + ASR k=10 back              frontal 13.21 non-frontal 8.24 whole 10.07\n"}
+,{"stream_name":"stdout","time":13390.822286109,"data":"SF-GAN [real] + ASR k=15 back              frontal 13.21 non-frontal 9.07 whole 10.59\n"}
+,{"stream_name":"stdout","time":13390.822288978,"data":"SF-GAN [real] + ASR k=20 back              frontal 13.21 non-frontal 9.45 whole 10.83\n"}
+,{"stream_name":"stdout","time":13390.82229126,"data":"SF-GAN [real] + ASR k=30 back              frontal 13.21 non-frontal 9.87 whole 11.10\n"}
+,{"stream_name":"stdout","time":13390.822293505,"data":"SF-GAN [est] + back unchanged              frontal 8.32 non-frontal 11.50 whole 10.32\n"}
+,{"stream_name":"stdout","time":13390.822295731,"data":"SF-GAN [est] + ASR k=10 back               frontal 8.32 non-frontal 8.24 whole 8.27\n"}
+,{"stream_name":"stdout","time":13390.82229795,"data":"SF-GAN [est] + ASR k=15 back               frontal 8.32 non-frontal 9.07 whole 8.79\n"}
+,{"stream_name":"stdout","time":13390.822300173,"data":"SF-GAN [est] + ASR k=20 back               frontal 8.32 non-frontal 9.45 whole 9.03\n"}
+,{"stream_name":"stdout","time":13390.82230239,"data":"SF-GAN [est] + ASR k=30 back               frontal 8.32 non-frontal 9.87 whole 9.30\n"}
+,{"stream_name":"stdout","time":13390.822304602,"data":"SF-GAN [none] + back unchanged             frontal 8.10 non-frontal 11.50 whole 10.25\n"}
+,{"stream_name":"stdout","time":13390.822306837,"data":"SF-GAN [none] + ASR k=10 back              frontal 8.10 non-frontal 8.24 whole 8.19\n"}
+,{"stream_name":"stdout","time":13390.822309057,"data":"SF-GAN [none] + ASR k=15 back              frontal 8.10 non-frontal 9.07 whole 8.71\n"}
+,{"stream_name":"stdout","time":13390.82231162,"data":"SF-GAN [none] + ASR k=20 back              frontal 8.10 non-frontal 9.45 whole 8.95\n"}
+,{"stream_name":"stdout","time":13390.822313972,"data":"SF-GAN [none] + ASR k=30 back              frontal 8.10 non-frontal 9.87 whole 9.22\n"}
+,{"stream_name":"stdout","time":13423.486862385,"data":"fold 3 val ASR k=10 whole 5.54 back 7.53\n"}
+,{"stream_name":"stdout","time":13445.709488803,"data":"fold 3 val ASR k=15 whole 6.05 back 8.56\n"}
+,{"stream_name":"stdout","time":13468.239674734,"data":"fold 3 val ASR k=20 whole 6.24 back 9.10\n"}
+,{"stream_name":"stdout","time":13491.540542647,"data":"fold 3 val ASR k=30 whole 6.28 back 9.52\n"}
+,{"stream_name":"stdout","time":13492.167159825,"data":"fold 3 k chosen on validation: 30\n"}
+,{"stream_name":"stdout","time":13530.705754726,"data":"fold 3 test ASR k=10 whole 6.87 back 8.98\n"}
+,{"stream_name":"stdout","time":13568.561764913,"data":"fold 3 test ASR k=15 whole 8.05 back 10.68\n"}
+,{"stream_name":"stdout","time":13605.421456813,"data":"fold 3 test ASR k=20 whole 8.47 back 11.44\n"}
+,{"stream_name":"stdout","time":13641.872835298,"data":"fold 3 test ASR k=30 whole 8.30 back 11.81\n"}
+,{"stream_name":"stdout","time":13642.800092928,"data":"raw                                        frontal -0.55 non-frontal 11.19 whole 6.86\n"}
+,{"stream_name":"stdout","time":13642.800122398,"data":"ASR k=10 whole head (all 19 ch)            frontal 3.27 non-frontal 8.98 whole 6.87\n"}
+,{"stream_name":"stdout","time":13642.800128253,"data":"raw front + ASR k=10 back                  frontal -0.55 non-frontal 8.98 whole 5.47\n"}
+,{"stream_name":"stdout","time":13642.800133028,"data":"ASR k=15 whole head (all 19 ch)            frontal 3.56 non-frontal 10.68 whole 8.05\n"}
+,{"stream_name":"stdout","time":13642.80013795,"data":"raw front + ASR k=15 back                  frontal -0.55 non-frontal 10.68 whole 6.54\n"}
+,{"stream_name":"stdout","time":13642.800142754,"data":"ASR k=20 whole head (all 19 ch)            frontal 3.39 non-frontal 11.44 whole 8.47\n"}
+,{"stream_name":"stdout","time":13642.80014743,"data":"raw front + ASR k=20 back                  frontal -0.55 non-frontal 11.44 whole 7.02\n"}
+,{"stream_name":"stdout","time":13642.80015297,"data":"ASR k=30 whole head (all 19 ch)            frontal 2.28 non-frontal 11.81 whole 8.30\n"}
+,{"stream_name":"stdout","time":13642.800157922,"data":"raw front + ASR k=30 back                  frontal -0.55 non-frontal 11.81 whole 7.26\n"}
+,{"stream_name":"stdout","time":13642.800162677,"data":"SF-GAN [real] + back unchanged             frontal 13.02 non-frontal 11.19 whole 11.86\n"}
+,{"stream_name":"stdout","time":13642.800167179,"data":"SF-GAN [real] + ASR k=10 back              frontal 13.02 non-frontal 8.98 whole 10.47\n"}
+,{"stream_name":"stdout","time":13642.800183729,"data":"SF-GAN [real] + ASR k=15 back              frontal 13.02 non-frontal 10.68 whole 11.54\n"}
+,{"stream_name":"stdout","time":13642.800189105,"data":"SF-GAN [real] + ASR k=20 back              frontal 13.02 non-frontal 11.44 whole 12.02\n"}
+,{"stream_name":"stdout","time":13642.80019396,"data":"SF-GAN [real] + ASR k=30 back              frontal 13.02 non-frontal 11.81 whole 12.26\n"}
+,{"stream_name":"stdout","time":13642.800199475,"data":"SF-GAN [est] + back unchanged              frontal 8.49 non-frontal 11.19 whole 10.19\n"}
+,{"stream_name":"stdout","time":13642.800204553,"data":"SF-GAN [est] + ASR k=10 back               frontal 8.49 non-frontal 8.98 whole 8.80\n"}
+,{"stream_name":"stdout","time":13642.800209808,"data":"SF-GAN [est] + ASR k=15 back               frontal 8.49 non-frontal 10.68 whole 9.87\n"}
+,{"stream_name":"stdout","time":13642.800215137,"data":"SF-GAN [est] + ASR k=20 back               frontal 8.49 non-frontal 11.44 whole 10.35\n"}
+,{"stream_name":"stdout","time":13642.800220023,"data":"SF-GAN [est] + ASR k=30 back               frontal 8.49 non-frontal 11.81 whole 10.58\n"}
+,{"stream_name":"stdout","time":13642.800224765,"data":"SF-GAN [none] + back unchanged             frontal 8.24 non-frontal 11.19 whole 10.10\n"}
+,{"stream_name":"stdout","time":13642.800229589,"data":"SF-GAN [none] + ASR k=10 back              frontal 8.24 non-frontal 8.98 whole 8.71\n"}
+,{"stream_name":"stdout","time":13642.800234276,"data":"SF-GAN [none] + ASR k=15 back              frontal 8.24 non-frontal 10.68 whole 9.78\n"}
+,{"stream_name":"stdout","time":13642.800239709,"data":"SF-GAN [none] + ASR k=20 back              frontal 8.24 non-frontal 11.44 whole 10.26\n"}
+,{"stream_name":"stdout","time":13642.800257289,"data":"SF-GAN [none] + ASR k=30 back              frontal 8.24 non-frontal 11.81 whole 10.49\n"}
+,{"stream_name":"stdout","time":13675.869422471,"data":"fold 4 val ASR k=10 whole 7.85 back 10.41\n"}
+,{"stream_name":"stdout","time":13698.000780337,"data":"fold 4 val ASR k=15 whole 9.11 back 11.97\n"}
+,{"stream_name":"stdout","time":13719.85674512,"data":"fold 4 val ASR k=20 whole 9.18 back 12.27\n"}
+,{"stream_name":"stdout","time":13741.609534778,"data":"fold 4 val ASR k=30 whole 8.90 back 12.42\n"}
+,{"stream_name":"stdout","time":13742.223703466,"data":"fold 4 k chosen on validation: 30\n"}
+,{"stream_name":"stdout","time":13779.691535234,"data":"fold 4 test ASR k=10 whole 9.70 back 12.82\n"}
+,{"stream_name":"stdout","time":13817.641879759,"data":"fold 4 test ASR k=15 whole 10.53 back 14.48\n"}
+,{"stream_name":"stdout","time":13853.785952942,"data":"fold 4 test ASR k=20 whole 10.80 back 15.28\n"}
+,{"stream_name":"stdout","time":13890.53237158,"data":"fold 4 test ASR k=30 whole 10.14 back 14.96\n"}
+,{"stream_name":"stdout","time":13891.421183883,"data":"raw                                        frontal 1.15 non-frontal 14.76 whole 9.75\n"}
+,{"stream_name":"stdout","time":13891.421223048,"data":"ASR k=10 whole head (all 19 ch)            frontal 4.36 non-frontal 12.82 whole 9.70\n"}
+,{"stream_name":"stdout","time":13891.421228629,"data":"raw front + ASR k=10 back                  frontal 1.15 non-frontal 12.82 whole 8.53\n"}
+,{"stream_name":"stdout","time":13891.421232719,"data":"ASR k=15 whole head (all 19 ch)            frontal 3.77 non-frontal 14.48 whole 10.53\n"}
+,{"stream_name":"stdout","time":13891.421236856,"data":"raw front + ASR k=15 back                  frontal 1.15 non-frontal 14.48 whole 9.57\n"}
+,{"stream_name":"stdout","time":13891.421240732,"data":"ASR k=20 whole head (all 19 ch)            frontal 3.13 non-frontal 15.28 whole 10.80\n"}
+,{"stream_name":"stdout","time":13891.421244717,"data":"raw front + ASR k=20 back                  frontal 1.15 non-frontal 15.28 whole 10.07\n"}
+,{"stream_name":"stdout","time":13891.421248863,"data":"ASR k=30 whole head (all 19 ch)            frontal 1.87 non-frontal 14.96 whole 10.14\n"}
+,{"stream_name":"stdout","time":13891.421252899,"data":"raw front + ASR k=30 back                  frontal 1.15 non-frontal 14.96 whole 9.87\n"}
+,{"stream_name":"stdout","time":13891.421257187,"data":"SF-GAN [real] + back unchanged             frontal 14.30 non-frontal 14.76 whole 14.59\n"}
+,{"stream_name":"stdout","time":13891.421261182,"data":"SF-GAN [real] + ASR k=10 back              frontal 14.30 non-frontal 12.82 whole 13.37\n"}
+,{"stream_name":"stdout","time":13891.421264989,"data":"SF-GAN [real] + ASR k=15 back              frontal 14.30 non-frontal 14.48 whole 14.41\n"}
+,{"stream_name":"stdout","time":13891.421268886,"data":"SF-GAN [real] + ASR k=20 back              frontal 14.30 non-frontal 15.28 whole 14.92\n"}
+,{"stream_name":"stdout","time":13891.42127278,"data":"SF-GAN [real] + ASR k=30 back              frontal 14.30 non-frontal 14.96 whole 14.72\n"}
+,{"stream_name":"stdout","time":13891.421276917,"data":"SF-GAN [est] + back unchanged              frontal 9.72 non-frontal 14.76 whole 12.91\n"}
+,{"stream_name":"stdout","time":13891.421281036,"data":"SF-GAN [est] + ASR k=10 back               frontal 9.72 non-frontal 12.82 whole 11.68\n"}
+,{"stream_name":"stdout","time":13891.421285111,"data":"SF-GAN [est] + ASR k=15 back               frontal 9.72 non-frontal 14.48 whole 12.73\n"}
+,{"stream_name":"stdout","time":13891.421289264,"data":"SF-GAN [est] + ASR k=20 back               frontal 9.72 non-frontal 15.28 whole 13.23\n"}
+,{"stream_name":"stdout","time":13891.421312247,"data":"SF-GAN [est] + ASR k=30 back               frontal 9.72 non-frontal 14.96 whole 13.03\n"}
+,{"stream_name":"stdout","time":13891.421315933,"data":"SF-GAN [none] + back unchanged             frontal 9.05 non-frontal 14.76 whole 12.66\n"}
+,{"stream_name":"stdout","time":13891.421319381,"data":"SF-GAN [none] + ASR k=10 back              frontal 9.05 non-frontal 12.82 whole 11.43\n"}
+,{"stream_name":"stdout","time":13891.421322575,"data":"SF-GAN [none] + ASR k=15 back              frontal 9.05 non-frontal 14.48 whole 12.48\n"}
+,{"stream_name":"stdout","time":13891.421326407,"data":"SF-GAN [none] + ASR k=20 back              frontal 9.05 non-frontal 15.28 whole 12.98\n"}
+,{"stream_name":"stdout","time":13891.421332359,"data":"SF-GAN [none] + ASR k=30 back              frontal 9.05 non-frontal 14.96 whole 12.78\n"}
+,{"stream_name":"stderr","time":13895.096565153,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":13895.09659756,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":13895.28449258,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":13895.284519516,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":13896.12421322,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":13896.209756815,"data":"[NbConvertApp] Writing 40810 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":13898.737417116,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":13899.29702999,"data":"[NbConvertApp] Writing 340334 bytes to __results__.html\n"}
+]
