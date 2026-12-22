@@ -22,7 +22,7 @@ REPO = "https://github.com/saltypal/Lateral-eye-Artifact-removal.git"
 FILES = ["common_v1g.py", "prep_v1g.py", "models_v1g.py", "score_v1g.py", "train_v1g.py", "train_v2.py", "baselines_v1g.py",
          "klados_folds.py", "tv.py", "osf_split.json", "sfdata/__init__.py", "sfdata/data.py", "sfdata/osf_reader.py",
          "sfdata/vme_gmetv.py", "sfdata/sf21_model.py", "posteval_v1g.py", "posteval_v2.py", "models_v3.py", "train_v3.py", "wholehead_v3.py",
-         "asr_plugin_example.py", "baselines_v4.py", "examples_v3.py", "klados_eogcorr.py", "weights/cnnlstm2_fold0.pt"]
+         "asr_plugin_example.py", "baselines_v4.py", "examples_v3.py", "klados_eogcorr.py", "weights/cnnlstm2_fold0.pt", "heldout_regional.py"]
 
 SETUP = r'''import base64, hashlib, io, json, os, platform, subprocess, sys, time, zipfile
 from pathlib import Path
@@ -244,6 +244,24 @@ def wholehead_folds_cell(folds=(0, 1, 2, 3, 4)):
         )
 
 
+def heldout_cell(protocol):
+    """Held-out whole head with the teammate's back-channel methods: every fold model from sf3-cv5b, one protocol."""
+    return (
+        'import glob\nfrom concurrent.futures import ThreadPoolExecutor\n'
+        'subprocess.run([sys.executable, "-m", "pip", "install", "-q", "asrpy==0.0.8", "mne", "mne-denoise==0.0.3", "pyriemann"], check=True)\n'
+        'os.environ["OMP_NUM_THREADS"] = "1"; PY = [sys.executable, "-u", "-W", "ignore", "heldout_regional.py"]\n'
+        'run(PY + ["filter", "--klados", str(klados), "--prep", "/kaggle/tmp/prep", "--out", "/kaggle/tmp/hp"], "filter.log")\n'
+        + ('KD, PREP, EXTRA = "/kaggle/tmp/hp/klados", "/kaggle/tmp/hp/prep", []\n' if protocol == "hp" else
+           'KD, PREP, EXTRA = str(klados), "/kaggle/tmp/prep", ["--hp_klados", "/kaggle/tmp/hp/klados"]\n') +
+        'run(PY + ["asr", "--klados", KD, "--out", "/kaggle/tmp/asr.npz"], "asr.log")\n'
+        'def fold(f):\n'
+        '    src = str(Path(sorted(glob.glob(f"/kaggle/input/**/runs/fold{f}/gan3_snrbest.pt", recursive=True))[0]).parent)\n'
+        f'    run(PY + ["eval", "--klados", KD, "--prep", PREP, "--asr", "/kaggle/tmp/asr.npz", "--run", src, "--fold", str(f), "--protocol", "{protocol}",\n'
+        f'              "--out", f"/kaggle/working/heldout_{protocol}_fold{{f}}.json"] + EXTRA, f"eval_fold{{f}}.log")\n'
+        'with ThreadPoolExecutor(2) as ex:\n'
+        '    list(ex.map(fold, range(5)))\n')
+
+
 def pe_cell(arms, base=False):
     return ('run([sys.executable, "-u", "-W", "ignore", "posteval_v2.py", "--prep", "/kaggle/tmp/prep", "--runs", "/kaggle/input",\n'
             f'     "--arms", "{arms}", "--out", "/kaggle/working/posteval.json"' + (', "--baselines"' if base else "") + '], "posteval.log")')
@@ -285,6 +303,8 @@ def stages():
         "cv5b": dict(user=USERS["b"], slug="sf3-cv5b", title="SF3 CV5b", gpu=True, datasets=[DATASET],
                      kernels=[f'{USERS["b"]}/sf3-cv5'],
                      cells=[prep_cell("3_500"), v3_missing_folds_cell(), wholehead_folds_cell()]),
+        **{f"ho_{p}": dict(user=USERS["b"], slug=f"sf3-heldout-{p}", title=f"SF3 Heldout {p.capitalize()}", gpu=False, datasets=[DATASET],
+                           kernels=[f'{USERS["b"]}/sf3-cv5b'], cells=[prep_cell("3_500"), heldout_cell(p)]) for p in ("raw", "hp")},
         "whr3c": dict(user=USERS["a"], slug="sf3-wholehead-r3c", title="SF3 Wholehead R3c", gpu=False, datasets=[DATASET],
                       kernels=[f'{USERS["a"]}/sf3-final-r3c'], cells=[prep_cell("3_500"), wholehead_cell("final")]),
         "ex3": dict(user=USERS["a"], slug="sf3-examples-r3c", title="SF3 Examples R3c", gpu=False, datasets=[DATASET],
