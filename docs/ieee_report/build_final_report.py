@@ -730,9 +730,9 @@ def build(r, out, r3b_done=False, style='access'):
         "star is the final model, which was trained on the fold-0 recordings.", width=7.0, wide=True)
     P.para(f"The held-out test also shows how far in-sample scores can mislead. The final {NAME}, trained on all "
            f"recordings for {epochs} epochs, scores {f(fin_is['none'])} dB on the fold-0 recordings; the fold-0 model, "
-           f"which never saw them, scores {f(CVS['none']['snr_per_fold'][0])} dB on the same recordings. Part of this "
-           f"gap is longer training ({epochs} against {cv_ep} epochs), so it is not all memorisation, but in-sample "
-           "Klados numbers should not be used to compare methods. All Klados comparisons below are therefore held "
+           f"which never saw them, scores {f(CVS['none']['snr_per_fold'][0])} dB on the same recordings. The final model "
+           f"also trained longer ({epochs} against {cv_ep} epochs), so the gap mixes seen data with training length, and "
+           "we cannot separate the two here. Either way, in-sample Klados numbers should not be used to compare methods. All Klados comparisons below are therefore held "
            "out; the few in-sample results we still show are marked †.")
     P.h2("Comparison with other EEG-only methods")
     def mrow(name, train, m, tag="always", ms="–"):
@@ -1155,9 +1155,10 @@ def build(r, out, r3b_done=False, style='access'):
     P.para(f"The five-fold test settles how much of the advantage survives on unseen data. Against the CNN-LSTM, the "
            f"only other trained method, the gain is {f(gain('cnn'))} dB; against the four methods without training it "
            f"is {f(min(gain(m) for _, m in BL))} to {f(max(gain(m) for _, m in BL))} dB, and {NAME} is ahead on every "
-           f"one of the {n_rec} recordings. In-sample scores overstate this: the final model reaches "
+           f"one of the {n_rec} recordings. The in-sample score is much higher: the final model reaches "
            f"{f(fin_is['none'])} dB on the fold-0 recordings it was trained on, against {f(CVS['none']['snr_per_fold'][0])} "
-           "dB for the held-out fold-0 model, which was also trained ten times shorter. The change to clean EEG grows "
+           "dB for the held-out fold-0 model. The two models also differ in training length, so this gap cannot be put "
+           "down to seen data alone. The change to clean EEG grows "
            f"on unseen data as well, to {f(ci_f, 1, True)} % on average and up to {pct(CVS['none']['clean_change_max'])} "
            f"on the worst window; the detector brings the average down to {f(ci_g, 1, True)} %. This is still far below "
            f"the {pct(min(bl_ci.values()))} to {pct(max(bl_ci.values()))} of the methods without training, but it is "
@@ -1166,8 +1167,8 @@ def build(r, out, r3b_done=False, style='access'):
            "recordings carry little eye signal, so ASR at the back adds nothing on average: the whole-head gain over "
            "ASR on all channels comes from the frontal network alone. A dataset with real muscle or movement bursts at "
            "the back is needed to show what back-of-head ASR adds. Second, the fold models were trained for "
-           f"{cv_ep} epochs and the final model for {epochs}; the held-out scores are therefore a lower bound for the "
-           "fully trained model, which we did not score on unseen Klados recordings.")
+           f"{cv_ep} epochs and the final model for {epochs}. Held-out performance after {epochs} epochs was not "
+           "measured and could be higher or lower.")
 
     # ================================================================== VII. Conclusion
     P.h1("Conclusion")
