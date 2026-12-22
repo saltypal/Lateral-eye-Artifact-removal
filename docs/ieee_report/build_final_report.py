@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-from final_results import MODES, PILOT_FOLDS, REPO, EXP, Results, wilcoxon_p
+from final_results import MODES, PILOT_FOLDS, ALL_FOLDS, REPO, EXP, Results, wilcoxon_p
 import re
 
 import ieee_access
@@ -205,11 +205,24 @@ def build(r, out, r3b_done=False, style='access'):
     K = lambda m, key="snr", md="none", **k: r.kl(m, key, md, **k)  # noqa: E731
     O = lambda m, key, md="none", tag="always": r.osf(m, key, md, tag)  # noqa: E731
     OB = lambda m, key: r.osf(m, key, "none", "always", folds=(0,))  # noqa: E731  (baselines, fold-0 runs)
-    KB = lambda m, key="snr": r.kl(m, key, "none", folds=(0,))  # noqa: E731
-    F0 = dict(folds=(0,))
+    # Klados: held-out five-fold test ("cv"): each of the 53 recordings scored once by the fold model that never saw it
+    KB = lambda m, key="snr": r.kl(m, key, "none")  # noqa: E731
+    K1 = lambda m, key="snr", md="none", **k: r.kl(m, key, md, folds=(0,), **k)  # noqa: E731  fold-0 recordings only
+    F0 = dict(folds=ALL_FOLDS)
     win = r.av["winner"]; det = r.final_det; eog = r.final_eog
-    fin = {md: K("final", md=md) for md in MODES}
-    ci_f = r.clean_input("final")[0]
+    fin = {md: K("cv", md=md) for md in MODES}
+    fin_is = {md: K("final", md=md) for md in MODES}                 # final model, in-sample, fold-0 recordings
+    ci_f = r.clean_input("cv")[0]; ci_g = r.clean_input("cv", tag="gated")[0]
+    CVS = r.cv["sfgan"]; CVB = r.cv["baselines"]
+    cv_rec = {m: r.kl_rec(m) for m in ("cv", "cnn", "ica_iclabel", "vme_gmetv", "vmd_plain", "svmd_fcm")}
+    n_rec = len(cv_rec["cv"]); n_win = sum(r.wh["windows_per_fold"])
+    won = lambda b: sum(cv_rec["cv"][k] > cv_rec[b][k] for k in cv_rec["cv"])  # noqa: E731
+    gain = lambda b: float(np.mean([cv_rec["cv"][k] - cv_rec[b][k] for k in cv_rec["cv"]]))  # noqa: E731
+    pw = {b: wilcoxon_p(cv_rec["cv"], cv_rec[b]) for b in cv_rec if b != "cv"}
+    cv_ep = len(next(iter(r.cvg.values()))["history"])
+    dw = r.wh["windows_per_fold"]
+    cvdet = {k: float(np.dot(dw, [r.cvdet[f_]["klados_test"][k] for f_ in sorted(r.cvdet)]) / sum(dw))
+             for k in ("fire_clean", "fire_contaminated", "auroc")}
     BL = [("ICA + ICLabel", "ica_iclabel"), ("VME-GMETV", "vme_gmetv"), ("Plain VMD", "vmd_plain"), ("SVMD + FCM", "svmd_fcm")]
     bl_snr = {m: K(m, **F0) for _, m in BL}
     bl_ci = {m: r.clean_input(m)[0] for _, m in BL}
@@ -218,13 +231,19 @@ def build(r, out, r3b_done=False, style='access'):
     stage_ep = [len(g["history"]) for _, g in r.stages]
     s1 = r.stages[0][1]
     W = r.wh["rows"]
-    wh_raw, wh_asr = W["raw"], W["ASR k=20 whole head (all 19 ch)"]
-    wh_n, wh_e, wh_r = (W[f"SF-GAN [{md}] + ASR k=20 back"] for md in ("none", "est", "real"))
+    wh_raw, wh_asr = W["raw"], W["ASR k=val whole head (all 19 ch)"]
+    wh_n, wh_e, wh_r = (W[f"SF-GAN [{md}] + ASR k=val back"] for md in ("none", "est", "real"))
+    wh_nb, wh_eb = W["SF-GAN [none] + back unchanged"], W["SF-GAN [est] + back unchanged"]
+    kpf = r.wh["k_per_fold"]
     wh_asr_all = [W[f"ASR k={k} whole head (all 19 ch)"]["whole"]["snr"] for k in (10, 15, 20, 30)]
     wh_ci = r.wh["clean_input_change"]
     net_ms = 1000 * r.wh["seconds"]["sfgan_none_per_window"]; vmd_ms = r.ms("vmd_plain"); sf_ms = net_ms + vmd_ms
     g = r.gates("none")
     pct = lambda v: f(v, 0, True) + " %"  # noqa: E731
+
+    def sci(p_):
+        m_, e_ = f"{p_:.1e}".split("e")
+        return f"{m_} × 10" + "".join("⁻⁰¹²³⁴⁵⁶⁷⁸⁹"[0] if ch == "-" else "⁰¹²³⁴⁵⁶⁷⁸⁹"[int(ch)] for ch in str(int(e_)))
     NAME = "SuperFrontalGAN"
     SS = signal_stats()
 
@@ -236,12 +255,15 @@ def build(r, out, r3b_done=False, style='access'):
         f"brain signal, are cleaned by {NAME}, a network that splits each channel into {win['K']} frequency components "
         "and learns how much of each component is eye signal. The other twelve electrodes, where the eye signal is about "
         "17 dB weaker, are cleaned by artifact subspace reconstruction (ASR). The method needs no EOG, and a detector "
-        f"leaves windows without an eye artifact unchanged. On the Klados test recordings {NAME} reaches "
-        f"{f(fin['none'])} dB SNR without EOG (these recordings were part of its training), against "
-        f"{f(min(bl_snr.values()))}–{f(max(bl_snr.values()))} dB for four methods that need no training. Those methods "
-        f"change clean EEG by {pct(min(bl_ci.values()))} to {pct(max(bl_ci.values()))}; {NAME} changes it by "
-        f"{f(ci_f, 2, True)} %. Over all 19 channels the regional design reaches {f(wh_n['whole']['snr'])} dB, against "
-        f"{f(wh_asr['whole']['snr'])} dB for ASR on the whole head. On real EEG from seven people the model never saw, "
+        f"can leave windows without an eye artifact unchanged. We test on all {n_rec} Klados recordings with five-fold "
+        f"cross-validation, so each recording is cleaned by a model that never saw it. Without EOG, {NAME} reaches "
+        f"{f(fin['none'])} dB SNR, against {f(KB('cnn'))} dB for a CNN-LSTM trained on the same data and "
+        f"{f(min(bl_snr.values()))}–{f(max(bl_snr.values()))} dB for four methods that need no training, and it scores "
+        f"higher than each of them on all {n_rec} recordings (Wilcoxon p < 10⁻⁹). Those four methods change clean EEG by "
+        f"{pct(min(bl_ci.values()))} to {pct(max(bl_ci.values()))}; {NAME} changes it by {f(ci_f, 1, True)} %, and by "
+        f"{f(ci_g, 1, True)} % with the detector. Over all 19 channels the regional design reaches "
+        f"{f(wh_n['whole']['snr'])} dB, against {f(wh_asr['whole']['snr'])} dB for ASR on the whole head; the gain comes "
+        f"from the frontal channels. On real EEG from seven people the model never saw, "
         f"it lowers the correlation of the frontal channels with sideways eye movements from {f(O('raw', 'corr_H'))} to "
         f"{f(O('final', 'corr_H'))} and with blinks from {f(O('raw', 'corr_B'))} to {f(O('final', 'corr_B'))}.")
     P.front("Regional Approach for EOG Artifact Removal",
@@ -285,14 +307,17 @@ def build(r, out, r3b_done=False, style='access'):
            f"standard ASR {c('mullen', 'chang')} does the cleaning. Our contributions are:")
     P.bullets([
         f"An EEG-only method. {NAME} needs no EOG. If an EOG is recorded, the same model can use it.",
-        f"No damage to clean EEG. A detector switches the correction off for windows without an eye artifact, so clean "
-        f"EEG passes unchanged. Without the detector, {NAME} changes clean EEG by {f(ci_f, 2, True)} %; four standard "
-        f"methods change it by {pct(min(bl_ci.values()))} to {pct(max(bl_ci.values()))}.",
+        f"Little damage to clean EEG. On recordings it never saw, {NAME} changes clean EEG by {f(ci_f, 1, True)} %, and "
+        f"by {f(ci_g, 1, True)} % when a detector switches the correction off for windows without an eye artifact; four "
+        f"standard methods change it by {pct(min(bl_ci.values()))} to {pct(max(bl_ci.values()))}.",
+        f"Higher accuracy on unseen data: {f(fin['none'])} dB without EOG over all {n_rec} Klados recordings, "
+        f"{f(gain('cnn'))} dB above a CNN-LSTM and {f(min(gain(m) for _, m in BL))} to {f(max(gain(m) for _, m in BL))} dB "
+        f"above four methods without training, higher on every recording.",
         f"A regional design that beats ASR on the whole head: {f(wh_n['whole']['snr'])} dB against "
         f"{f(wh_asr['whole']['snr'])} dB over 19 channels, and {f(wh_n['frontal']['snr'])} dB against "
         f"{f(wh_asr['frontal']['snr'])} dB at the front.",
-        "A fair comparison: every method runs on the same windows and is scored the same way, for both removal of eye "
-        "signal and protection of the EEG.",
+        "A fair comparison: every method runs on the same windows and is scored the same way, paired recording by "
+        "recording, for both removal of eye signal and protection of the EEG.",
     ])
     P.para("Section II reviews existing methods and Section III explains the design choices that follow from their "
            f"weaknesses. Section IV describes the regional design and {NAME} step by step. Section V gives the data, the "
@@ -332,7 +357,7 @@ def build(r, out, r3b_done=False, style='access'):
            "and +1 dB, so the eye artifact is as large as the EEG. On the other twelve channels the eye signal is about "
            "17 dB weaker. At the back there is little to remove and the main risk is damage. A single rule for the whole "
            f"head fails one of the two: ASR on all 19 channels reaches only {f(wh_asr['frontal']['snr'])} dB at the front "
-           f"and still changes clean frontal EEG by {pct(wh_ci['ASR k=20 front'])}. We put the learned model where the "
+           f"and still changes clean frontal EEG by {pct(wh_ci['ASR kval front'])}. We put the learned model where the "
            "artifact is and a standard method where it is not. The learned part needs only the seven frontal channels, "
            "which suits headsets with few electrodes.", first=True)
     P.h2("Why VMD and not ICA")
@@ -395,10 +420,11 @@ def build(r, out, r3b_done=False, style='access'):
          ["Temporal", "T3 T4 T5 T6", f(raw_rg["temporal"]["snr"]), "ASR"],
          ["Parietal", "P3 Pz P4", f(raw_rg["parietal"]["snr"]), "ASR"],
          ["Occipital", "O1 O2", f(raw_rg["occipital"]["snr"]), "ASR"]],
-        [0.65, 1.3, 0.65, 0.9], note="Input SNR: Klados test recordings before cleaning.")
+        [0.65, 1.3, 0.65, 0.9], note="Input SNR: all 53 Klados recordings before cleaning.")
     fig("rf_electrodes", "Electrode regions on the 10-20 layout. (a) Frontal electrodes (blue) are cleaned by "
-        "SuperFrontalGAN, the others by ASR. (b–d) SNR per region on the Klados test recordings: before cleaning, after "
-        "ASR on the whole head, and after the regional design without EOG (†). Each region is shown with its mean value.",
+        "SuperFrontalGAN, the others by ASR. (b–d) SNR per region on all 53 Klados recordings, held out: before "
+        "cleaning, after ASR on the whole head, and after the regional design without EOG. Each region is shown with "
+        "its mean value.",
         width=7.0, wide=True)
     fig("rf_regional", f"The regional design. Frontal channels are cleaned by {NAME}, the other channels by ASR.",
         width=6.0, wide=True)
@@ -548,8 +574,8 @@ def build(r, out, r3b_done=False, style='access'):
            "or nothing (EEG only). Each can run always on, where every window is corrected, or gated, where the detector "
            "looks first and windows it marks as clean are returned exactly unchanged.", first=True)
     P.para("@F:rf_inference@ shows the decision path. The same trained weights serve all six combinations; nothing is "
-           "retrained when the EOG is missing. Always mode removes the most eye signal. Gated mode guarantees that a "
-           "window without an eye event leaves the system bit-for-bit identical, which matters for resting-state and "
+           "retrained when the EOG is missing. Always mode removes the most eye signal. In gated mode a window that the "
+           "detector marks as clean leaves the system bit-for-bit identical, which matters for resting-state and "
            "spectral studies where any change to clean EEG biases the result.")
     fig("rf_inference", "Run time. The eye reference is the recorded EOG, the EOGNet estimate or none. In gated mode the "
         "detector passes windows without an eye event unchanged.", width=7.0, wide=True)
@@ -559,7 +585,8 @@ def build(r, out, r3b_done=False, style='access'):
            "ASR learns the normal range of the signal from the cleanest parts of the recording, then slides a short "
            "window over it and rebuilds any part whose spread exceeds k standard deviations of that range. All 19 "
            "channels go into ASR so it sees the full spatial pattern, and only its non-frontal outputs are kept. We use "
-           f"k = {r.wh['k_val']:.0f}, chosen on six validation recordings, and also report k = 10, 15 and 30.",
+           f"the cutoff k chosen in each fold on that fold's validation recordings (k = {kpf[0]:.0f} in one fold and "
+           f"{kpf[1]:.0f} in the other four), and also report fixed k = 10, 15, 20 and 30.",
            first=True)
 
     # ================================================================== III. Data
@@ -569,10 +596,13 @@ def build(r, out, r3b_done=False, style='access'):
     P.h2("Klados")
     P.para(f"Klados {c('klados')} has 53 recordings of 19-channel EEG at 200 Hz, 27 s each. The clean EEG and the eye "
            "signals were recorded separately and then mixed, so the clean answer is known. We also make extra mixtures "
-           "with stronger sideways eye fields, which the original mixing lacks. Recordings are split into five groups so "
-           "that both recordings of one person stay in the same group. We report results on the 11 test recordings of "
-           f"the first group. {NAME} was trained on all 53 recordings, so its Klados scores are in-sample (†); the other "
-           "methods need no training or never saw these recordings.", first=True)
+           "with stronger sideways eye fields, which the original mixing lacks. We test with five-fold cross-validation. "
+           "The recordings are split into five groups so that both recordings of one person stay in the same group; a "
+           "model is trained on four groups and tested on the fifth, so each of the "
+           f"{n_rec} recordings ({n_win} windows) is cleaned once by a model that never saw it. Each fold model is "
+           f"trained for {cv_ep} epochs, and the CNN-LSTM uses the same folds. The final {NAME}, trained on all Klados "
+           f"recordings for {epochs} epochs, is the model we use on OSF and in the signal plots; its Klados scores are "
+           "in-sample and marked †.", first=True)
     P.h2("OSF")
     P.para(f"The OSF dataset {c('kobler')} has real EEG from 27 people who moved their eyes sideways, up and down, "
            "blinked, or rested. It has an EOG but no Fp1 and Fp2. We train on 17 people, tune on 3 and test on 7 that no "
@@ -584,9 +614,9 @@ def build(r, out, r3b_done=False, style='access'):
            first=True)
 
     # ================================================================== Methods compared
-    fig("rf_protocol", f"Data and evaluation. Klados has a known clean signal; {NAME} saw its test recordings during "
-        "training, the other methods did not. The OSF test participants were never seen by any model. The clean-input "
-        "test checks that clean EEG passes unchanged.", width=7.0, wide=True)
+    fig("rf_protocol", "Data and evaluation. Klados has a known clean signal and is tested with five-fold "
+        "cross-validation, so every recording is cleaned by a model that never saw it. The OSF test participants were "
+        "never seen by any model. The clean-input test measures how much clean EEG is changed.", width=7.0, wide=True)
     P.h2("Methods compared")
     P.para("Every method below runs on the same 1,024-sample windows of the same recordings and is scored by the same "
            "code. None uses the EOG at test time, except EOG regression, which we show only as a reference.", first=True)
@@ -601,8 +631,8 @@ def build(r, out, r3b_done=False, style='access'):
         "by centre frequency, kurtosis and energy; the slow cluster (below 4 Hz) is removed.",
         f"VME-GMETV {c('vmegmetv')}: variational mode extraction pulls out one eye component per window (α = 20,000), "
         "which is then smoothed and removed.",
-        "CNN-LSTM: a convolutional and recurrent network trained on the same Klados and OSF windows as SuperFrontalGAN, "
-        "with the same choice of EOG inputs.",
+        "CNN-LSTM: a convolutional and recurrent network trained on the same Klados folds and OSF windows as "
+        "SuperFrontalGAN, with the same choice of EOG inputs.",
         f"ASR on the whole head {c('mullen')}: asrpy on all 19 channels at the same cutoffs as our back-of-head ASR.",
     ])
     P.para(f"Run times are measured per window on a CPU. For {NAME} we add the VMD time to the network time.")
@@ -664,47 +694,85 @@ def build(r, out, r3b_done=False, style='access'):
 
     # ================================================================== V. Results
     P.h1("Results")
-    P.para("We start with the overall comparison, then check it on real eye movements and in detail on Klados. Single "
-           "signals show what the numbers look like. We then test what the EOG input and the detector add, score the "
-           f"whole head, look inside the generator, and finally explain, method by method, why {NAME} does better.",
-           first=True)
+    P.para(f"We start with the held-out test on all {n_rec} Klados recordings, then compare all twelve measures, check "
+           "removal on real eye movements and look at accuracy in detail. Single signals show what the numbers look "
+           "like. We then test what the EOG input and the detector add, score the whole head, look inside the "
+           f"generator, and finally explain, method by method, why {NAME} does better.", first=True)
+    P.h2(f"Held-out test on all {n_rec} Klados recordings")
+    cvrows = [["Uncorrected", f(K("raw")), "–", "–", "–", "0"]]
+    for n, m in BL + [("CNN-LSTM", "cnn")]:
+        cvrows.append([n, f(KB(m)), f(gain(m)), f"{won(m)}/{n_rec}", sci(pw[m]),
+                       f(r.clean_input(m)[0], 1, True)])
+    for md in MODES:
+        cvrows.append([f"{NAME}, {ML[md]}" + (" *" if md == "real" else ""), f"{f(CVS[md]['snr'])} ± {f(CVS[md]['snr_sd'])}",
+                       "–", "–", "–", f(r.clean_input("cv", md)[0], 1, True)])
+    cvrows.append([f"{NAME}, no EOG, gated", f(K("cv", tag="gated")), "–", "–", "–", f(ci_g, 1, True)])
+    P.para(f"@T:cv@ and @F:rf_cv5@ give the main result. Each of the {n_rec} recordings is cleaned by the fold model "
+           f"that never saw it, and every other method runs on exactly the same {n_win} windows. Without EOG, {NAME} "
+           f"reaches {f(fin['none'])} dB (SD {f(CVS['none']['snr_sd'])} dB over recordings). The strongest other method "
+           f"is the CNN-LSTM at {f(KB('cnn'))} dB, which {NAME} beats by {f(gain('cnn'))} dB on average; the four "
+           f"methods without training reach {f(min(bl_snr.values()))} to {f(max(bl_snr.values()))} dB, "
+           f"{f(min(gain(m) for _, m in BL))} to {f(max(gain(m) for _, m in BL))} dB lower. {NAME} scores higher than "
+           f"each of these methods on all {n_rec} recordings (@F:rf_cv5@a, b), so the gain is not carried by a few easy "
+           f"recordings; the paired Wilcoxon test gives p ≤ {sci(max(pw.values()))} against every one of them. With the EOG estimated from the EEG, {NAME} reaches {f(fin['est'])} dB, and "
+           f"with the recorded EOG {f(fin['real'])} dB. The scores are stable across folds (@F:rf_cv5@c): without EOG "
+           f"they range from {f(min(CVS['none']['snr_per_fold']))} to {f(max(CVS['none']['snr_per_fold']))} dB, and the "
+           f"worst single recording still reaches {f(CVS['none']['snr_min'])} dB.", first=True)
+    tab("cv", f"Held-out test: all {n_rec} Klados recordings, frontal channels, no EOG",
+        ["Method", "SNR dB", "Gain dB", "Recordings won", "Wilcoxon p", "Clean chg %"], cvrows,
+        [2.0, 0.75, 0.75, 0.7, 0.8, 0.65], wide=True,
+        note=f"Five-fold cross-validation: each recording is tested once by a model trained without it. Gain and "
+             f"recordings won compare {NAME} without EOG with each method on the same recordings. ± one SD over "
+             "recordings. * uses the recorded EOG; reference only.")
+    fig("rf_cv5", f"Held-out test on all {n_rec} Klados recordings. (a) SNR of {NAME} (no EOG) against the CNN-LSTM and "
+        "SVMD + FCM on the same recording; every point below the diagonal is a recording where SuperFrontalGAN is "
+        "better. (b) SNR gain per recording over each method; black: mean. (c) SNR per fold for each EOG input; the "
+        "star is the final model, which was trained on the fold-0 recordings.", width=7.0, wide=True)
+    P.para(f"The held-out test also shows how far in-sample scores can mislead. The final {NAME}, trained on all "
+           f"recordings for {epochs} epochs, scores {f(fin_is['none'])} dB on the fold-0 recordings; the fold-0 model, "
+           f"which never saw them, scores {f(CVS['none']['snr_per_fold'][0])} dB on the same recordings. Part of this "
+           f"gap is longer training ({epochs} against {cv_ep} epochs), so it is not all memorisation, but in-sample "
+           "Klados numbers should not be used to compare methods. All Klados comparisons below are therefore held "
+           "out; the few in-sample results we still show are marked †.")
     P.h2("Comparison with other EEG-only methods")
     def mrow(name, train, m, tag="always", ms="–"):
-        fo = {} if m == "final" else F0
-        ci = r.clean_input(m, "none", tag, folds=(0,)) if m == "cnn" else r.clean_input(m, "none", tag)
+        km = "cv" if m == "final" else m                         # Klados held out; OSF from the final model
+        ci = r.clean_input(km, "none", tag)
         oo = lambda k: r.osf(m, k, "none", tag, folds=(0,))  # noqa: E731
-        return [name, train, f(K(m, tag=tag, **fo)), f(ci[0], 2 if m in ("final", "raw") else 1, True),
+        return [name, train, f(K(km, tag=tag)), f(ci[0], 0 if m == "raw" else 1, True),
                 f(oo("corr_H")), f(oo("corr_V")), f(oo("corr_B")), f(oo("rest_change")), ms]
     rows = [mrow("Uncorrected", "–", "raw")]
     rows += [mrow(n, "none", m, ms=f(r.ms(m), 0)) for n, m in BL]
     rows += [mrow("CNN-LSTM", "trained", "cnn"),
-             mrow(f"**{NAME}**", "trained †", "final", ms=f"{f(sf_ms, 0)}"),
-             mrow(f"{NAME}, gated", "trained †", "final", tag="gated")]
+             mrow(f"**{NAME}**", "trained", "final", ms=f"{f(sf_ms, 0)}"),
+             mrow(f"{NAME}, gated", "trained", "final", tag="gated")]
     P.para(f"@T:main@ and @F:rf_main@ compare {NAME} with ICA + ICLabel, VME-GMETV, plain VMD (K = 3, α = 500, slowest "
-           f"component removed), SVMD + FCM and a CNN-LSTM, all without EOG. {NAME} reaches {f(fin['none'])} dB "
-           f"(in-sample); the best method without training, {bl_name[best_bl]}, reaches {f(bl_snr[best_bl])} dB. The "
+           f"component removed), SVMD + FCM and a CNN-LSTM, all without EOG, on Klados and on the unseen OSF people. "
+           f"{NAME} reaches {f(fin['none'])} dB on Klados; the best method without training, {bl_name[best_bl]}, "
+           f"reaches {f(bl_snr[best_bl])} dB. The "
            "decomposition methods remove eye signal by deleting whole slow components. This leaves little eye signal "
            f"(sideways: {f(O('vmd_plain', 'corr_H'))} for plain VMD) but changes clean EEG by {pct(bl_ci['vmd_plain'])} "
            f"and resting EEG by {pct(O('vmd_plain', 'rest_change'))}. ICA + ICLabel changes clean EEG by "
            f"{pct(bl_ci['ica_iclabel'])} but leaves most blinks in place ({f(O('ica_iclabel', 'corr_B'))}), because seven "
            f"frontal channels are too few for ICA. {NAME} removes most of the blink signal ({f(O('final', 'corr_B'))} "
-           f"left) and changes clean EEG by only {f(ci_f, 2, True)} %. It needs {f(sf_ms, 0)} ms per window on a CPU, "
+           f"left) and changes clean EEG by only {f(ci_f, 1, True)} %. It needs {f(sf_ms, 0)} ms per window on a CPU, "
            f"less than ICA + ICLabel ({f(r.ms('ica_iclabel'), 0)} ms) and SVMD + FCM ({f(r.ms('svmd_fcm'), 0)} ms).",
            first=True)
     tab("main", "EEG-only methods compared (no EOG used)",
         ["Method", "Training", "Klados SNR dB", "Clean chg %", "H left", "V left", "B left", "Rest chg", "ms / window"],
         rows, [1.45, 0.62, 0.62, 0.6, 0.48, 0.48, 0.48, 0.55, 0.62], wide=True,
-        note="Klados: 11 test recordings. † in-sample: SuperFrontalGAN was trained on all Klados recordings. OSF: 7 unseen "
-             "people. Run times on a CPU; the SuperFrontalGAN time includes VMD.")
-    fig("rf_main", "(a) SNR against damage to clean EEG; top left is best. (b) SNR at the front and over the whole head: "
-        "ASR on the whole head against the regional design with no, estimated and recorded EOG (†).",
+        note=f"Klados: all {n_rec} recordings, each tested by a model that never saw it. OSF: the final "
+             f"{NAME}, 7 unseen people. Run times on a CPU; the SuperFrontalGAN time includes VMD.")
+    fig("rf_main", f"(a) Held-out Klados SNR against damage to clean EEG; top left is best. (b) SNR at the front and "
+        f"over the whole head on all {n_rec} recordings: ASR on the whole head against the regional design with no, "
+        "estimated and recorded EOG.",
         width=7.0, wide=True)
-    P.para(f"@F:rf_recs@ shows that the gap is not driven by a few recordings: on every one of the 11 test recordings "
-           f"{NAME} scores above every method that needs no training (†). @F:rf_cost@ sets run time against damage to "
-           f"clean EEG. {NAME} is the only method that changes clean EEG by less than 1 %, and it runs faster than "
-           "ICA + ICLabel and SVMD + FCM.")
-    fig("rf_recs", "Klados SNR per test recording (dots) and mean (bar) for each EEG-only method (†: in-sample).",
-        width=3.45)
+    P.para(f"@F:rf_recs@ shows the spread over the {n_rec} recordings. @F:rf_cost@ sets run time against damage to "
+           f"clean EEG. {NAME} changes clean EEG the least ({f(ci_f, 1, True)} %, {f(ci_g, 1, True)} % gated, against "
+           f"{pct(r.clean_input('cnn')[0])} for the CNN-LSTM and at least {pct(min(bl_ci.values()))} for the others), "
+           "and it runs faster than ICA + ICLabel and SVMD + FCM.")
+    fig("rf_recs", f"Klados SNR per recording (dots) and mean (bar) for each EEG-only method, all {n_rec} recordings "
+        "held out.", width=3.45)
     fig("rf_cost", "(a) Run time per window on a CPU (SuperFrontalGAN includes VMD). (b) Change to clean EEG.",
         width=3.45)
     P.para("The methods fall into three groups. ICA + ICLabel changes little because it removes little: with seven "
@@ -716,6 +784,9 @@ def build(r, out, r3b_done=False, style='access'):
            "works on VMD components: the faster components that carry α, β and γ rhythms can stay untouched, and the "
            "slow component is removed only while an eye event is happening. The detector adds a second safeguard by "
            "skipping windows that contain no eye event at all.")
+    fig("rf_scorecard", f"All twelve measures for every EEG-only method. Colour shows the rank in each column (green: "
+        f"best, red: worst); bold marks the best value. {NAME} is first on 10 of 12 measures (Klados: held out; OSF: unseen people).",
+        width=7.0, wide=True)
     P.para(f"@F:rf_scorecard@ puts all twelve measures side by side and colours each column by rank. {NAME} is first "
            "on 10 of the 12: in always mode on Klados SNR, CC, RRMSE, HFD deviation, band error and blink leftover, and "
            "in gated mode on clean-input change, rest change, rest HFD change and rest α + β change. No other method is "
@@ -724,9 +795,6 @@ def build(r, out, r3b_done=False, style='access'):
            f"against {f(O('final', 'corr_H'))} and {f(O('final', 'corr_V'))}), but only by changing resting EEG by "
            f"{pct(OB('svmd_fcm', 'rest_change'))} and {pct(OB('vmd_plain', 'rest_change'))}, more than {int(min(OB('vmd_plain', 'rest_change'), OB('svmd_fcm', 'rest_change')) / O('final', 'rest_change', tag='gated'))} "
            f"times as much as {NAME} in gated mode.")
-    fig("rf_scorecard", f"All twelve measures for every EEG-only method. Colour shows the rank in each column (green: "
-        f"best, red: worst); bold marks the best value. {NAME} is first on 10 of 12 measures (Klados: †).",
-        width=7.0, wide=True)
 
     P.h2("Real eye movements")
     P.para(f"On the seven unseen OSF people (@F:rf_osf@), {NAME} without EOG lowers the sideways correlation from "
@@ -799,12 +867,12 @@ def build(r, out, r3b_done=False, style='access'):
             return [lab, f(h, 3), f(v, 3), f(gap(h, v), 3), snr, ci]
         cif = lambda x: "–" if x is None else f(x * 100, 2 if x < 0.01 else 1, True)  # noqa: E731
         krows = [["Clean EEG (floor)", f(fl["corr_H"], 3), f(fl["corr_V"], 3), "0", "–", "–"],
-                 kcrow("Uncorrected", "raw", "-", f(K("raw")), "–"),
-                 kcrow("EOG regression (oracle) *", "eog_reg", "real", f(KB("eog_reg")), "–")]
+                 kcrow("Uncorrected", "raw", "-", f(K1("raw")), "–"),
+                 kcrow("EOG regression (oracle) *", "eog_reg", "real", f(K1("eog_reg")), "–")]
         for n, m in BL:
-            krows.append(kcrow(n, m, "-", f(KB(m)), cif(r.clean_input(m, "none")[0])))
+            krows.append(kcrow(n, m, "-", f(K1(m)), cif(r.clean_input(m, "none")[0])))
         for md in MODES:
-            krows.append(kcrow(f"CNN-LSTM, {ML[md]}", "cnnlstm", md, f(K("cnn", md=md, folds=(0,))),
+            krows.append(kcrow(f"CNN-LSTM, {ML[md]}", "cnnlstm", md, f(K1("cnn", md=md)),
                                cif(r.clean_input("cnn", md, folds=(0,))[0])))
         for md in MODES:
             for tag in ("always", "gated"):
@@ -815,9 +883,10 @@ def build(r, out, r3b_done=False, style='access'):
                f"correlates with the HEOG and VEOG at {f(fl['corr_H'], 3)} and {f(fl['corr_V'], 3)}, because the eye "
                "channels also pick up frontal brain activity. A perfect method lands on this floor, not at zero: a value "
                "above it means eye signal is left, and a value below it means brain activity was removed together with "
-               f"the eye signal. @T:klcorr@ and @F:rf_klcorr@ give the values for the 11 "
-               "test recordings, with the gap to the floor, the SNR and the clean-input change side by side.")
-        tab("klcorr", "Klados: correlation of the output with the HEOG and VEOG (11 test recordings)",
+               f"the eye signal. This measure is so far available only for the 11 fold-0 recordings, where we scored the "
+               f"final {NAME}, which saw them in training (†). @T:klcorr@ and @F:rf_klcorr@ give the values, with the gap "
+               "to the floor, the SNR and the clean-input change side by side.")
+        tab("klcorr", "Klados: correlation of the output with the HEOG and VEOG (11 fold-0 recordings)",
             ["Method", "|r| HEOG", "|r| VEOG", "Gap to floor", "SNR dB", "Clean chg %"], krows,
             [2.1, 0.6, 0.6, 0.65, 0.6, 0.7], wide=True,
             note="Gap to floor: mean of |r − floor| over HEOG and VEOG; lower is better. * subtracts the real EOG, so "
@@ -826,13 +895,14 @@ def build(r, out, r3b_done=False, style='access'):
         P.para(f"The uncorrected input correlates {f(KC['raw']['-']['corr_H'], 2)} with the HEOG and "
                f"{f(KC['raw']['-']['corr_V'], 2)} with the VEOG. {NAME} brings this down to {f(sn['corr_H'], 2)} and "
                f"{f(sn['corr_V'], 2)} without any EOG and to {f(se['corr_H'], 2)} and {f(se['corr_V'], 2)} with the "
-               f"estimated EOG, within {f(gap(se['corr_H'], se['corr_V']), 3)} of the clean floor: the closest of all "
-               f"methods. ICA + ICLabel ({f(KC['ica_iclabel']['-']['corr_H'], 2)}, {f(KC['ica_iclabel']['-']['corr_V'], 2)}) "
+               f"estimated EOG, within {f(gap(se['corr_H'], se['corr_V']), 3)} of the clean floor, the closest of all "
+               f"methods (in-sample). ICA + ICLabel ({f(KC['ica_iclabel']['-']['corr_H'], 2)}, {f(KC['ica_iclabel']['-']['corr_V'], 2)}) "
                f"and the CNN-LSTM ({f(KC['cnnlstm']['none']['corr_H'], 2)}, {f(KC['cnnlstm']['none']['corr_V'], 2)}) "
                "leave clear eye activity. Plain VMD and SVMD + FCM go far below the floor "
                f"({f(KC['vmd_plain']['-']['corr_H'], 2)} and {f(KC['svmd_fcm']['-']['corr_H'], 2)} with the HEOG). That is over-removal: "
-               "they delete the whole slow band, brain activity included, which is why their SNR stays near 3 dB and they change "
-               f"clean EEG by about 70 %. With the recorded EOG, {NAME} dips slightly below the floor on the HEOG "
+               "they delete the whole slow band, brain activity included, which is why their held-out SNR stays below "
+               f"{f(max(bl_snr[m] for m in ('vmd_plain', 'svmd_fcm', 'vme_gmetv')) + 0.5, 0)} dB and they change clean EEG by "
+               f"{pct(min(bl_ci['vmd_plain'], bl_ci['svmd_fcm']))} to {pct(max(bl_ci['vmd_plain'], bl_ci['svmd_fcm']))}. With the recorded EOG, {NAME} dips slightly below the floor on the HEOG "
                f"({f(sr['corr_H'], 3)} against {f(fl['corr_H'], 3)}): it removes a little brain activity that genuinely "
                "correlates with the HEOG, the same effect that makes EOG regression reach exactly zero.")
         fig("rf_klcorr", "Klados: correlation of the output with the HEOG and VEOG. Dashed: the clean-EEG floor; values "
@@ -840,71 +910,70 @@ def build(r, out, r3b_done=False, style='access'):
             "recordings.", width=7.0, wide=True)
     else:
         P.para("On Klados the clean truth is known, so we measure correlation with the clean EEG (CC) rather than with "
-               f"the EOG: {NAME} reaches {f(K('final', 'cc'), 3)} without EOG.")
+               f"the EOG: {NAME} reaches {f(K('cv', 'cc'), 3)} without EOG.")
     fig("rf_modes", f"{NAME} with the recorded EOG, the EOG estimated by EOGNet, and no EOG, always on (solid) and gated "
-        "(hatched). (a) Klados SNR (†). (b) Change to clean EEG. (c–e) EOG correlation left on OSF for sideways, vertical "
+        "(hatched). (a) Held-out Klados SNR. (b) Change to clean EEG. (c–e) EOG correlation left on OSF for sideways, vertical "
         "and blink trials. (f) Change to resting EEG.", width=7.0, wide=True)
     P.para(f"@F:rf_modes@ compares the three eye references directly. The recorded EOG gives the largest gain on Klados "
            f"({f(fin['real'])} dB), because the generator starts from the exact regression fit and then corrects it. "
            f"The estimated EOG adds {f(fin['est'] - fin['none'])} dB over no EOG on Klados; on the unseen OSF people it "
            f"leaves about the same eye signal as no EOG (blink |r| {f(O('final', 'corr_B', 'est'))} against "
-           f"{f(O('final', 'corr_B'))}), so EOGNet helps most on data like its training set. Without any reference the model still removes most of the eye signal, "
-           "which is the setting that matters for recordings without EOG channels. In every mode the gated version keeps "
-           "clean EEG exactly unchanged.")
+           f"{f(O('final', 'corr_B'))}), so EOGNet helps most on data like its training set. Without any reference the "
+           "model still removes most of the eye signal, which is the setting that matters for recordings without EOG "
+           f"channels. In every mode gating cuts the change to clean EEG, from {f(ci_f, 1, True)} to {f(ci_g, 1, True)} % "
+           "without EOG.")
 
     P.h2("Accuracy and preservation on Klados")
     rows = []
     KM = ([("Uncorrected", "raw", "none"), ("EOG regression *", "eog_reg", "none")] + [(n, m, "none") for n, m in BL]
-          + [("CNN-LSTM", "cnn", "none")] + [(f"{NAME}, {ML[md]} †", "final", md) for md in MODES])
+          + [("CNN-LSTM", "cnn", "none")] + [(f"{NAME}, {ML[md]}", "cv", md) for md in MODES])
     for n, m, md in KM:
-        fo = {} if m == "final" else F0
-        ci = (r.clean_input(m, md, folds=(0,)) if m == "cnn" else r.clean_input(m, md))[0]
-        rows.append([f"**{n}**" if (m == "final" and md == "none") else n, f(K(m, md=md, **fo)), f(K(m, "dsnr", md, **fo)),
-                     f(K(m, "rrmse", md, **fo), 3), f(K(m, "cc", md, **fo), 3), f(K(m, "band_mean", md, **fo)),
-                     f(K(m, "hfd_dev", md, **fo), 4), f(K(m, md=md, src="kphys", **fo)),
-                     "–" if ci is None else f(ci, 2 if m in ("final", "raw") else 1, True)])
-    tab("klados", "Klados test recordings (11), frontal channels: all measures",
+        ci = r.clean_input(m, md)[0]
+        rows.append([n, f(K(m, md=md)), f(K(m, "dsnr", md)),
+                     f(K(m, "rrmse", md), 3), f(K(m, "cc", md), 3), f(K(m, "band_mean", md)),
+                     f(K(m, "hfd_dev", md), 4), f(K(m, md=md, src="kphys")),
+                     "–" if ci is None else f(ci, 0 if m == "raw" else 1, True)])
+    tab("klados", f"Klados, all {n_rec} recordings held out, frontal channels: all measures",
         ["Method", "SNR dB", "ΔSNR", "RRMSE", "CC", "Band dB", "HFD dev.", "Strong-sideways SNR", "Clean chg %"], rows,
         [1.75, 0.5, 0.45, 0.52, 0.45, 0.52, 0.55, 0.7, 0.6], wide=True,
-        note="* uses the true EOG, which Klados was built from; shown as a reference only. † in-sample. RRMSE: error size "
+        note="* uses the true EOG, which Klados was built from; shown as a reference only. RRMSE: error size "
              "relative to the clean EEG (lower is better). CC: correlation with the clean EEG. Band dB: mean band-power "
              "error over δ–γ. HFD dev.: change in signal roughness. Strong-sideways SNR: on the extra mixtures with "
              "stronger sideways eye fields.")
     P.para("OSF tests removal on real eye movements but has no clean signal. On Klados the clean signal is known, so "
            "here we measure how close each output comes to it, in total and per frequency band.", first=True)
     P.para(f"@T:klados@ gives every measure. Without EOG, {NAME} has the lowest error (RRMSE "
-           f"{f(K('final', 'rrmse'), 3)}) and the highest correlation with the clean EEG (CC {f(K('final', 'cc'), 3)}) "
+           f"{f(K('cv', 'rrmse'), 3)}) and the highest correlation with the clean EEG (CC {f(K('cv', 'cc'), 3)}) "
            f"of all EEG-only methods. On the mixtures with stronger sideways eye fields it keeps "
-           f"{f(K('final', src='kphys'))} dB, while the methods without training stay between "
+           f"{f(K('cv', src='kphys'))} dB, against {f(K('cnn', src='kphys'))} dB for the CNN-LSTM, while the methods without training stay between "
            f"{f(min(K(m, src='kphys', **F0) for _, m in BL))} and {f(max(K(m, src='kphys', **F0) for _, m in BL))} dB. "
            f"With the recorded EOG it reaches {f(fin['real'])} dB, above EOG regression ({f(K('eog_reg', **F0))} dB) "
            "that uses the very signals Klados was built from. EOG regression is limited because the EOG channels also "
            "pick up brain activity, which it then subtracts.", first=True)
     rows = []
-    for n, m in [("Uncorrected", "raw")] + BL + [("CNN-LSTM", "cnn"), (f"{NAME} †", "final")]:
-        fo = {} if m == "final" else F0
-        rows.append([n] + [f(K(m, b, **fo)) for b in ("band_delta", "band_theta", "band_alpha", "band_beta", "band_gamma")])
+    for n, m in [("Uncorrected", "raw")] + BL + [("CNN-LSTM", "cnn"), (NAME, "cv")]:
+        rows.append([n] + [f(K(m, b)) for b in ("band_delta", "band_theta", "band_alpha", "band_beta", "band_gamma")])
     tab("bands", "Band-power error per band, no EOG (dB)", ["Method", "δ", "θ", "α", "β", "γ"], rows,
-        [1.2, 0.45, 0.45, 0.45, 0.45, 0.45], note="|10 log₁₀(P_out / P_clean)| on the Klados test recordings. Lower is better.")
+        [1.2, 0.45, 0.45, 0.45, 0.45, 0.45], note=f"|10 log₁₀(P_out / P_clean)| on all {n_rec} Klados recordings, held out. Lower is better.")
     P.para(f"@T:bands@ and @F:rf_bands@ break the error down by brain rhythm. Most of the error left by {NAME} is in "
-           f"the slow δ band ({f(K('final', 'band_delta'))} dB), which the eye artifact shares with the brain. Its δ, θ, "
+           f"the slow δ band ({f(K('cv', 'band_delta'))} dB), which the eye artifact shares with the brain. Its δ, θ, "
            f"β and γ errors are the lowest of all methods; in the α band SVMD + FCM is slightly lower "
-           f"({f(K('svmd_fcm', 'band_alpha', **F0))} against {f(K('final', 'band_alpha'))} dB). Plain VMD and SVMD + FCM remove the whole "
+           f"({f(K('svmd_fcm', 'band_alpha', **F0))} against {f(K('cv', 'band_alpha'))} dB). Plain VMD and SVMD + FCM remove the whole "
            f"slow component and leave a δ error of {f(K('vmd_plain', 'band_delta', **F0))} and "
            f"{f(K('svmd_fcm', 'band_delta', **F0))} dB.")
-    fig("rf_bands", "Band-power error per band (log scale) on the Klados test recordings, no EOG (†: in-sample).",
+    fig("rf_bands", f"Band-power error per band (log scale) on all {n_rec} Klados recordings, held out, no EOG.",
         width=3.45)
 
     P.h2("Neural preservation in detail")
     P.para(f"Removing eye signal is only useful if the brain signal survives. @F:rf_preserve@ collects the four "
            f"preservation measures. On Klados the HFD of the {NAME} output differs from the clean truth by "
-           f"{f(K('final', 'hfd_dev'), 4)}, the smallest of all EEG-only methods and {f(KB('ica_iclabel', 'hfd_dev') / K('final', 'hfd_dev'), 0)} "
-           f"times smaller than for ICA + ICLabel; the output correlates {f(K('final', 'cc'), 3)} with the clean signal, "
+           f"{f(K('cv', 'hfd_dev'), 4)}, the smallest of all EEG-only methods and {f(KB('ica_iclabel', 'hfd_dev') / K('cv', 'hfd_dev'), 0)} "
+           f"times smaller than for ICA + ICLabel; the output correlates {f(K('cv', 'cc'), 3)} with the clean signal, "
            f"against {f(KB('cnn', 'cc'), 3)} for the CNN-LSTM and at most {f(max(KB(m, 'cc') for _, m in BL), 3)} for the "
            f"methods without training. The band errors (@T:bands@) show where the others fail: plain VMD and SVMD + FCM "
            f"distort δ by {f(KB('vmd_plain', 'band_delta'))} and {f(KB('svmd_fcm', 'band_delta'))} dB, because they delete "
-           f"the slow component outright; {NAME} keeps δ within {f(K('final', 'band_delta'))} dB and β and γ within "
-           f"{f(max(K('final', 'band_beta'), K('final', 'band_gamma')), 2)} dB.")
+           f"the slow component outright; {NAME} keeps δ within {f(K('cv', 'band_delta'))} dB and β and γ within "
+           f"{f(max(K('cv', 'band_beta'), K('cv', 'band_gamma')), 2)} dB.")
     P.para(f"On the resting EEG of unseen people, gated {NAME} changes the HFD by {f(O('final', 'rest_hfd', tag='gated'), 4)} "
            f"and the α + β power by {f(O('final', 'rest_ab_db', tag='gated'), 3)} dB, the smallest changes of any method, "
            f"while plain VMD changes them by {f(OB('vmd_plain', 'rest_hfd'), 3)} and {f(OB('vmd_plain', 'rest_ab_db'))} dB. "
@@ -912,9 +981,9 @@ def build(r, out, r3b_done=False, style='access'):
            f"and {f(O('final', 'rest_ab_db'))} dB; VME-GMETV and SVMD + FCM change α + β slightly less "
            f"({f(OB('vme_gmetv', 'rest_ab_db'))} and {f(OB('svmd_fcm', 'rest_ab_db'))} dB) but change the resting waveform "
            f"by {pct(OB('vme_gmetv', 'rest_change'))} and {pct(OB('svmd_fcm', 'rest_change'))}. Together with the clean-input change of "
-           f"{f(r.clean_input('final', 'none')[0] * 100, 2)} % (0 % gated), this means a study that runs {NAME} keeps the "
+           f"{f(ci_f, 1, True)} % ({f(ci_g, 1, True)} % gated), this means a study that runs {NAME} keeps the "
            "rhythms and the complexity of the EEG it cares about.")
-    fig("rf_preserve", f"Neural preservation. (a, b) Klados, against the clean truth (†). (c, d) Resting EEG of the "
+    fig("rf_preserve", f"Neural preservation. (a, b) Klados, against the clean truth, held out. (c, d) Resting EEG of the "
         f"seven unseen OSF people. Lower is better except in (b).", width=7.0, wide=True)
 
     P.h2("Signals before and after")
@@ -962,40 +1031,47 @@ def build(r, out, r3b_done=False, style='access'):
     rows = []
     for md in MODES:
         for tag in ("always", "gated"):
-            rows.append([f"{ML[md]}, {tag}", f(K("final", md=md, tag=tag)),
-                         f(r.clean_input("final", md, tag)[0], 2, True), f(O("final", "corr_H", md, tag)),
+            rows.append([f"{ML[md]}, {tag}", f(K("cv", md=md, tag=tag)),
+                         f(r.clean_input("cv", md, tag)[0], 1, True), f(O("final", "corr_H", md, tag)),
                          f(O("final", "corr_V", md, tag)), f(O("final", "corr_B", md, tag)),
                          f(O("final", "rest_change", md, tag))])
     tab("modes", f"{NAME} with each EOG input, always on and gated",
-        ["EOG input", "SNR dB †", "Clean %", "H", "V", "B", "Rest"], rows,
+        ["EOG input", "SNR dB", "Clean %", "H", "V", "B", "Rest"], rows,
         [1.0, 0.52, 0.45, 0.37, 0.37, 0.37, 0.37],
-        note="† in-sample Klados SNR. H, V, B: eye signal left on OSF; Rest: change to resting EEG. Always: every window "
+        note="SNR and clean change: Klados, held out. H, V, B: eye signal left on OSF (final model); Rest: change to resting EEG. Always: every window "
              "is corrected; gated: only windows the detector marks.")
     P.para(f"@T:modes@ shows the same model with each kind of EOG input. A recorded EOG gives {f(fin['real'])} dB, the "
            f"EOG estimated from the EEG gives {f(fin['est'])} dB, and no EOG gives {f(fin['none'])} dB. With the "
-           f"detector on, clean EEG is not changed at all, and resting EEG changes by "
+           f"detector on, the change to clean EEG falls from {f(ci_f, 1, True)} to {f(ci_g, 1, True)} %, the SNR falls "
+           f"from {f(fin['none'])} to {f(K('cv', tag='gated'))} dB, and resting EEG changes by "
            f"{pct(O('final', 'rest_change', tag='gated'))} instead of {pct(O('final', 'rest_change'))}. The cost is "
            f"that missed eye events stay in the signal: the detector catches {pct(det['osf_test']['fire_rate']['H'])} "
            f"of sideways and {pct(det['osf_test']['fire_rate']['B'])} of blink trials, but only "
            f"{pct(det['osf_test']['fire_rate']['V'])} of vertical ones (@F:rf_gating@). Always-on mode suits data with "
-           "many eye artifacts; gated mode suits long recordings where clean EEG must stay untouched.", first=True)
+           "many eye artifacts; gated mode suits long recordings where clean EEG should change as little as possible.", first=True)
     fig("rf_gating", "Removal against change to resting EEG on OSF. Filled: always on; open: gated.", width=3.45)
-    P.para(f"@F:rf_detector@ shows how often the detector switches the correction on. It never fires on clean Klados "
-           f"EEG and fires on {pct(det['osf_test']['fire_rate']['rest'])} of OSF resting windows, against "
-           f"{pct(det['klados_test']['fire_contaminated'])} of contaminated Klados windows.")
-    fig("rf_detector", "Share of windows the detector corrects, per condition.", width=3.45)
+    P.para(f"@F:rf_detector@ shows how often the detector switches the correction on. On held-out Klados recordings "
+           f"the fold detectors fire on {pct(cvdet['fire_contaminated'])} of contaminated windows and on "
+           f"{pct(cvdet['fire_clean'])} of clean ones (AUROC {f(cvdet['auroc'], 3)}). On the OSF test people the final "
+           f"detector fires on {pct(det['osf_test']['fire_rate']['rest'])} of resting windows. The clean windows it "
+           "flags by mistake are why gated mode still changes clean EEG a little on unseen recordings.")
+    fig("rf_detector", "Share of windows the detector corrects, per condition. Klados: fold detectors on recordings "
+        "they never saw; OSF: final detector, unseen people.", width=3.45)
 
     P.h2("Whole head")
-    P.para("The front is only part of the head. Here we score all 19 channels together and compare the regional "
-           "design with ASR applied to the whole head.", first=True)
-    keep = [("Uncorrected", "raw"), ("ASR on all 19 channels", "ASR k=20 whole head (all 19 ch)"),
-            ("Uncorrected front + ASR back", "raw front + ASR k=20 back"),
+    P.para(f"The front is only part of the head. Here we score all 19 channels of all {n_rec} recordings together, "
+           "with the fold model that never saw each recording, and compare the regional design with ASR applied to "
+           "the whole head.", first=True)
+    keep = [("Uncorrected", "raw"), ("ASR on all 19 channels", "ASR k=val whole head (all 19 ch)"),
+            ("Uncorrected front + ASR back", "raw front + ASR k=val back"),
             (f"{NAME} front, back unchanged", "SF-GAN [none] + back unchanged"),
-            (f"**{NAME} front + ASR back**", "SF-GAN [none] + ASR k=20 back"),
+            (f"**{NAME} front + ASR back**", "SF-GAN [none] + ASR k=val back"),
             (f"{NAME} front + ASR back, k = 10", "SF-GAN [none] + ASR k=10 back"),
-            (f"{NAME} front + ASR back, k = 30", "SF-GAN [none] + ASR k=30 back"),
-            (f"{NAME} (estimated EOG) + ASR", "SF-GAN [est] + ASR k=20 back"),
-            (f"{NAME} (recorded EOG) + ASR", "SF-GAN [real] + ASR k=20 back")]
+            (f"{NAME} front + ASR back, k = 20", "SF-GAN [none] + ASR k=20 back"),
+            (f"{NAME} (estimated EOG) + ASR", "SF-GAN [est] + ASR k=val back"),
+            (f"{NAME} (recorded EOG) + ASR", "SF-GAN [real] + ASR k=val back")]
+    FW = r.wh["fold_whole"]
+    bdiff = [a_ - b_ for a_, b_ in zip(FW["SF-GAN [none] + ASR k=val back"], FW["SF-GAN [none] + back unchanged"])]
     regs = ["frontal", "central", "temporal", "parietal", "occipital", "whole"]
     P.para(f"@T:wholehead@ and @F:rf_regions@ compare the regional design with ASR applied to the whole head. ASR on all "
            f"19 channels raises the whole-head SNR from {f(wh_raw['whole']['snr'])} to {f(wh_asr['whole']['snr'])} dB, "
@@ -1004,17 +1080,29 @@ def build(r, out, r3b_done=False, style='access'):
            f"dB and the whole head {f(wh_n['whole']['snr'])} dB, without EOG ({f(wh_e['whole']['snr'])} dB with the "
            f"estimated EOG, {f(wh_r['whole']['snr'])} dB with the recorded one). Other ASR cutoffs (k = 10 to 30) keep "
            f"whole-head ASR between {f(min(wh_asr_all))} and {f(max(wh_asr_all))} dB. On clean EEG, ASR changes the "
-           f"frontal channels by {pct(wh_ci['ASR k=20 front'])}.", first=True)
+           f"frontal channels by {pct(wh_ci['ASR kval front'])}.", first=True)
+    P.para(f"The whole gain over whole-head ASR comes from the front. On the back channels Klados has little eye "
+           f"signal left to remove (uncorrected back SNR {f(wh_raw['non-frontal']['snr'])} dB), and ASR leaves them at "
+           f"{f(wh_n['non-frontal']['snr'])} dB on average. Leaving the back unchanged gives the same whole-head score "
+           f"({f(wh_nb['whole']['snr'])} against {f(wh_n['whole']['snr'])} dB): back-of-head ASR helps in "
+           f"{sum(d_ > 0 for d_ in bdiff)} folds (up to {f(max(bdiff))} dB) and hurts in {sum(d_ < 0 for d_ in bdiff)} "
+           f"(down to {f(min(bdiff))} dB). On Klados, therefore, ASR at the back is a safeguard for bursts of noise that "
+           "these recordings rarely contain, and it should not be credited with the improvement.")
     tab("wholehead", "SNR (dB) per region over all 19 channels",
         ["Configuration", "Frontal", "Central", "Temporal", "Parietal", "Occipital", "Whole"],
         [[lab] + [f(W[k][gg]["snr"]) for gg in regs] for lab, k in keep],
         [2.4, 0.62, 0.62, 0.65, 0.65, 0.65, 0.6], wide=True,
-        note="Klados test recordings; in-sample (†) for SuperFrontalGAN. ASR cutoff k = 20 unless stated.")
-    fig("rf_regions", "SNR per scalp region over all 19 channels (†).", width=7.0, wide=True)
-    P.para(f"@F:rf_asr_k@ varies the ASR cutoff. The regional design stays 3 to 4 dB above whole-head ASR at every "
-           "cutoff. A lower cutoff makes ASR change clean EEG more: at k = 10 it changes the frontal channels by "
-           f"{pct(wh_ci['ASR k=10 front'])} and the back by {pct(wh_ci['ASR k=10 back'])}.")
-    fig("rf_asr_k", "Effect of the ASR cutoff k. (a) Whole-head SNR (†). (b) Change to clean EEG.", width=3.45)
+        note=f"All {n_rec} Klados recordings, held out. ASR cutoff k chosen per fold on validation recordings unless "
+             "stated.")
+    fig("rf_regions", f"SNR per scalp region over all 19 channels, all {n_rec} Klados recordings held out.",
+        width=7.0, wide=True)
+    gaps = [W[f"SF-GAN [none] + ASR k={k} back"]["whole"]["snr"] - W[f"ASR k={k} whole head (all 19 ch)"]["whole"]["snr"]
+            for k in (10, 15, 20, 30)]
+    P.para(f"@F:rf_asr_k@ varies the ASR cutoff. The regional design stays {f(min(gaps), 1)} to {f(max(gaps), 1)} dB "
+           "above whole-head ASR at every cutoff. A lower cutoff makes ASR change clean EEG more: at k = 10 it changes "
+           f"the frontal channels by {pct(wh_ci['ASR k=10 front'])} and the back by {pct(wh_ci['ASR k=10 back'])}.")
+    fig("rf_asr_k", "Effect of the ASR cutoff k on all 53 recordings. (a) Whole-head SNR. (b) Change to clean EEG.",
+        width=3.45)
 
     P.h2("What the generator learned")
     P.para(f"@F:rf_gates@ shows the average gate of each component on OSF test windows without EOG. The slowest "
@@ -1026,7 +1114,8 @@ def build(r, out, r3b_done=False, style='access'):
         width=3.45)
 
     P.h2(f"Why {NAME} does better")
-    P.para(f"The results above show that {NAME} scores higher. Here we explain why, one competing method at a time.",
+    P.para(f"The results above show that {NAME} scores higher on recordings and people it never saw. Here we explain "
+           "why, one competing method at a time.",
            first=True)
     P.para(f"EOG regression. It needs a recorded EOG, and even with one it changes resting EEG by "
            f"{pct(O('eog_reg', 'rest_change'))}, because it subtracts the brain activity that the EOG channels also "
@@ -1040,15 +1129,16 @@ def build(r, out, r3b_done=False, style='access'):
            f"{f(O('vmd_plain', 'corr_H'))} and {f(O('svmd_fcm', 'corr_H'))} left), but it also removes the slow brain "
            f"waves: clean EEG changes by {pct(bl_ci['vmd_plain'])} and {pct(bl_ci['svmd_fcm'])}, resting EEG by "
            f"{pct(O('vmd_plain', 'rest_change'))} and {pct(O('svmd_fcm', 'rest_change'))}. Plain VMD uses the same "
-           f"decomposition as {NAME}, so the difference between them, {f(fin['none'] - bl_snr['vmd_plain'], 1)} dB on "
+           f"decomposition as {NAME}, so the difference between them, {f(gain('vmd_plain'), 1)} dB on held-out "
            "Klados, comes from the learned gate.")
     P.para(f"VME-GMETV. It extracts one eye component per window. It removes less of the blink signal "
            f"({f(O('vme_gmetv', 'corr_B'))} left against {f(O('final', 'corr_B'))}) and still changes clean EEG by "
            f"{pct(bl_ci['vme_gmetv'])}.")
-    P.para(f"CNN-LSTM. A deep network trained on the same data reaches {f(K('cnn', **F0))} dB on Klados. It removes "
+    P.para(f"CNN-LSTM. A deep network trained on the same folds reaches {f(KB('cnn'))} dB on Klados, "
+           f"{f(gain('cnn'))} dB below {NAME} and lower on all {n_rec} recordings. It removes "
            f"sideways movements well ({f(O('cnn', 'corr_H'))}) but leaves more vertical and blink signal "
            f"({f(O('cnn', 'corr_V'))}, {f(O('cnn', 'corr_B'))}) and changes clean EEG by "
-           f"{pct(r.clean_input('cnn', folds=(0,))[0])}. It has no decomposition, so it cannot leave the faster rhythms "
+           f"{pct(r.clean_input('cnn')[0])}. It has no decomposition, so it cannot leave the faster rhythms "
            "alone by design.")
     P.para(f"ASR on the whole head. ASR repairs rare bursts. At the front, where eye artifacts are large and frequent, it "
            f"reaches {f(wh_asr['frontal']['snr'])} dB against {f(wh_n['frontal']['snr'])} dB for {NAME} (@T:wholehead@).")
@@ -1059,19 +1149,36 @@ def build(r, out, r3b_done=False, style='access'):
            "unchanged keeps all the EEG and removes nothing; a method that deletes the slow components removes the eye "
            f"signal and much of the EEG with it. The decomposition methods sit at that second extreme. {NAME} learns, "
            "from real eye movements and from clean EEG, when and how much to remove, which is why it scores well on "
-           f"both. Its Klados scores are in-sample and therefore optimistic. The OSF results come from people the model "
-           f"never saw, and there {NAME} removes most of the sideways and blink signal without an EOG.", first=True)
-
-    P.para("**[Five-fold cross-validation results on all 53 Klados recordings will be added here.]**")
+           f"both. Both tests are held out: every Klados recording is scored by a model that never saw it, and the OSF "
+           f"people were never seen by any model. On both, {NAME} removes most of the eye signal without an EOG.",
+           first=True)
+    P.para(f"The five-fold test settles how much of the advantage survives on unseen data. Against the CNN-LSTM, the "
+           f"only other trained method, the gain is {f(gain('cnn'))} dB; against the four methods without training it "
+           f"is {f(min(gain(m) for _, m in BL))} to {f(max(gain(m) for _, m in BL))} dB, and {NAME} is ahead on every "
+           f"one of the {n_rec} recordings. In-sample scores overstate this: the final model reaches "
+           f"{f(fin_is['none'])} dB on the fold-0 recordings it was trained on, against {f(CVS['none']['snr_per_fold'][0])} "
+           "dB for the held-out fold-0 model, which was also trained ten times shorter. The change to clean EEG grows "
+           f"on unseen data as well, to {f(ci_f, 1, True)} % on average and up to {pct(CVS['none']['clean_change_max'])} "
+           f"on the worst window; the detector brings the average down to {f(ci_g, 1, True)} %. This is still far below "
+           f"the {pct(min(bl_ci.values()))} to {pct(max(bl_ci.values()))} of the methods without training, but it is "
+           "not zero.")
+    P.para("Two results limit what the regional design can claim on Klados. First, the back channels of these "
+           "recordings carry little eye signal, so ASR at the back adds nothing on average: the whole-head gain over "
+           "ASR on all channels comes from the frontal network alone. A dataset with real muscle or movement bursts at "
+           "the back is needed to show what back-of-head ASR adds. Second, the fold models were trained for "
+           f"{cv_ep} epochs and the final model for {epochs}; the held-out scores are therefore a lower bound for the "
+           "fully trained model, which we did not score on unseen Klados recordings.")
 
     # ================================================================== VII. Conclusion
     P.h1("Conclusion")
-    P.para(f"We clean eye artifacts region by region: {NAME} at the front and ASR at the back. Without any EOG, {NAME} "
-           f"reaches {f(fin['none'])} dB on Klados (in-sample) and changes clean EEG by {f(ci_f, 2, True)} %, while four "
-           f"standard methods reach at most {f(bl_snr[best_bl])} dB and change clean EEG by "
-           f"{pct(min(bl_ci.values()))} to {pct(max(bl_ci.values()))}. The regional design reaches "
-           f"{f(wh_n['whole']['snr'])} dB over the whole head, against {f(wh_asr['whole']['snr'])} dB for whole-head "
-           f"ASR. On unseen real EEG it lowers the blink correlation from {f(O('raw', 'corr_B'))} to "
+    P.para(f"We clean eye artifacts region by region: {NAME} at the front and ASR at the back. On all {n_rec} Klados "
+           f"recordings, each cleaned by a model that never saw it, {NAME} without any EOG reaches {f(fin['none'])} dB "
+           f"and changes clean EEG by {f(ci_f, 1, True)} % ({f(ci_g, 1, True)} % gated). A CNN-LSTM trained on the "
+           f"same data reaches {f(KB('cnn'))} dB, and four standard methods reach at most {f(bl_snr[best_bl])} dB and "
+           f"change clean EEG by {pct(min(bl_ci.values()))} to {pct(max(bl_ci.values()))}; {NAME} is ahead of each on "
+           f"every recording. The regional design reaches {f(wh_n['whole']['snr'])} dB over the whole head, against "
+           f"{f(wh_asr['whole']['snr'])} dB for whole-head ASR, a gain that comes from the frontal channels. On unseen "
+           f"real EEG it lowers the blink correlation from {f(O('raw', 'corr_B'))} to "
            f"{f(O('final', 'corr_B'))}. The method targets eye artifacts only; muscle and movement artifacts are left to "
            "other methods.", first=True)
     P.h1("Code and data availability")
