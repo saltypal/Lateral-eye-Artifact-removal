@@ -169,11 +169,43 @@ def v3_cell(jobs, budget=640, epochs=150, extra=()):
         '    log = open(f"/kaggle/working/logs/train_gpu{g}.log", "w")\n'
         '    cmd = [sys.executable, "-u", "-W", "ignore", "train_v3.py", "--prep", "/kaggle/tmp/prep", "--out", "/kaggle/working/runs",\n'
         f'           "--folds", folds, "--arms", arms, "--budget_min", "{budget}", "--epochs", "{epochs}", "--min_epochs", "{min(60, epochs)}"] + {list(extra)!r}\n'
-        '    procs.append(subprocess.Popen(cmd, cwd=CODE, stdout=log, stderr=subprocess.STDOUT))\n'
+        '    procs.append(subprocess.Popen(cmd, cwd=CODE, stdout=log, stderr=subprocess.STDOUT, env=env))\n'
         'for p in procs:\n'
         '    print("exit", p.wait())\n'
         'import glob\n'
         'for f in sorted(glob.glob("/kaggle/working/runs/*/train.log")):\n'
+        '    print(f); print("".join(l for l in open(f) if l.startswith(("TEST", "FOLD FAILED", "eognet {"))))\n')
+
+
+def v3_missing_folds_cell(epochs=50, budget=110):
+    """Finish a stopped 5-fold run: copy the folds that finished (gan3.json is written last) from the attached
+    kernel, train only the others, two processes in parallel. Same settings as the first run."""
+    return (
+        'import glob, shutil, torch\n'
+        'RUNS = Path("/kaggle/working/runs"); RUNS.mkdir(parents=True, exist_ok=True)\n'
+        'Path("/kaggle/working/logs").mkdir(exist_ok=True)\n'
+        'missing = []\n'
+        'for f in range(5):\n'
+        '    hit = [Path(h).parent for h in sorted(glob.glob(f"/kaggle/input/**/runs/fold{f}/gan3.json", recursive=True))]\n'
+        '    hit = [h for h in hit if all((h / n).exists() for n in ("gan3_snrbest.pt", "eognet.pt", "detector.pt"))]\n'
+        '    if hit:\n'
+        '        shutil.copytree(hit[0], RUNS / f"fold{f}", dirs_exist_ok=True, ignore=shutil.ignore_patterns("*_state.pt")); print("fold", f, "reused from", hit[0])\n'
+        '    else:\n'
+        '        missing.append(f)\n'
+        'n_gpu = max(torch.cuda.device_count(), 1); print("train folds", missing, "GPUs", n_gpu, flush=True)\n'
+        'procs = []\n'
+        'for g in range(2):\n'
+        '    folds = ",".join(map(str, missing[g::2]))\n'
+        '    if not folds:\n'
+        '        continue\n'
+        '    env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(g % n_gpu), OMP_NUM_THREADS="2")\n'
+        '    log = open(f"/kaggle/working/logs/train_gpu{g}.log", "w")\n'
+        '    cmd = [sys.executable, "-u", "-W", "ignore", "train_v3.py", "--prep", "/kaggle/tmp/prep", "--out", str(RUNS),\n'
+        f'           "--folds", folds, "--arms", "gan3", "--budget_min", "{budget}", "--epochs", "{epochs}", "--min_epochs", "{min(60, epochs)}"]\n'
+        '    procs.append(subprocess.Popen(cmd, cwd=CODE, stdout=log, stderr=subprocess.STDOUT, env=env))\n'
+        'for p in procs:\n'
+        '    print("exit", p.wait())\n'
+        'for f in sorted(glob.glob(str(RUNS / "*/train.log"))):\n'
         '    print(f); print("".join(l for l in open(f) if l.startswith(("TEST", "FOLD FAILED", "eognet {"))))\n')
 
 
@@ -250,6 +282,9 @@ def stages():
         "cv5": dict(user=USERS["b"], slug="sf3-cv5", title="SF3 CV5", gpu=True, datasets=[DATASET], kernels=[],
                     cells=[prep_cell("3_500"), v3_cell([("gan3", "0,2,4"), ("gan3", "1,3")], epochs=50, budget=110),
                            wholehead_folds_cell()]),
+        "cv5b": dict(user=USERS["b"], slug="sf3-cv5b", title="SF3 CV5b", gpu=True, datasets=[DATASET],
+                     kernels=[f'{USERS["b"]}/sf3-cv5'],
+                     cells=[prep_cell("3_500"), v3_missing_folds_cell(), wholehead_folds_cell()]),
         "whr3c": dict(user=USERS["a"], slug="sf3-wholehead-r3c", title="SF3 Wholehead R3c", gpu=False, datasets=[DATASET],
                       kernels=[f'{USERS["a"]}/sf3-final-r3c'], cells=[prep_cell("3_500"), wholehead_cell("final")]),
         "ex3": dict(user=USERS["a"], slug="sf3-examples-r3c", title="SF3 Examples R3c", gpu=False, datasets=[DATASET],
