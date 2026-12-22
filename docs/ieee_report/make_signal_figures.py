@@ -116,19 +116,17 @@ def fig_osf(ex):
         x = np.array(e0["x"]); eog = np.array(e0["eog"])[eog_i]
         for col, ch in enumerate((F7, F8)):
             ax = fig.add_subplot(gs[3 * r, col]); axe = fig.add_subplot(gs[3 * r + 1, col], sharex=ax)
-            yn = np.array(ex["none"][key]["y"])[ch]; ye = np.array(ex["est"][key]["y"])[ch]
+            yn = np.array(ex["none"][key]["y"])[ch]
             for a, b in removal_spans(x[ch], yn):
                 ax.axvspan(a, b, color=C["shade"], alpha=0.35, lw=0)
             ax.plot(t, x[ch], color=C["before"], lw=0.8, label="before (input)")
-            ax.plot(t, ye, color=C["est"], lw=0.7, alpha=0.9, label="after, estimated EOG")
             ax.plot(t, yn, color=C["none"], lw=0.9, label="after, no EOG")
             axe.plot(t, eog, color=C["eog"], lw=0.8)
             axe.set_yticks([]); axe.spines["left"].set_visible(False)
             axe.text(0.005, 0.85, "HEOG" if eog_i == 0 else "VEOG", transform=axe.transAxes, fontsize=6.5, color=C["eog"],
                      va="top")
             r_b = abs(np.corrcoef(x[ch], eog)[0, 1]); r_n = abs(np.corrcoef(yn, eog)[0, 1])
-            r_e = abs(np.corrcoef(ye, eog)[0, 1])
-            ax.text(0.99, 0.96, f"|r| with EOG: {r_b:.2f} → {r_n:.2f} (no EOG), {r_e:.2f} (est.)",
+            ax.text(0.99, 0.96, f"|r| with EOG: {r_b:.2f} → {r_n:.2f}",
                     transform=ax.transAxes, ha="right", va="top", fontsize=6.3,
                     bbox=dict(fc="white", ec="none", alpha=0.8, pad=1))
             ax.set_title(f"{title}, {NAMES[ch]}", loc="left", fontsize=7.5, fontweight="bold")
@@ -145,7 +143,7 @@ def fig_osf(ex):
                 ax.set_ylabel("µV")
     h, l = fig.axes[0].get_legend_handles_labels()
     h.append(plt.Rectangle((0, 0), 1, 1, color=C["shade"], alpha=0.35)); l.append("removal active (no EOG)")
-    fig.legend(h, l, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 0.995), fontsize=7)
+    fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.995), fontsize=7)
     fig.subplots_adjust(top=0.92)
     savefig(fig, "rf_sig_osf")
 
@@ -175,19 +173,16 @@ def fig_rest(ex, r):
                                                                                      loc="left")
     ax2.legend(fontsize=6.5, loc="lower left")
     ax3 = fig.add_subplot(gs[2])
-    pa = r.osf_part("final", "rest_change", "none"); pg = r.osf_part("final", "rest_change", "none", "gated")
+    pa = r.osf_part("final", "rest_change", "none")
     parts = sorted(pa); xs = np.arange(len(parts))
-    ax3.bar(xs - 0.2, [100 * pa[p] for p in parts], 0.4, color=C["none"], label="always")
-    ax3.bar(xs + 0.2, [100 * pg[p] for p in parts], 0.4, color=C["real"], label="gated")
+    ax3.bar(xs, [100 * pa[p] for p in parts], 0.6, color=C["none"])
     ax3.set_xticks(xs); ax3.set_xticklabels(parts, rotation=45, fontsize=6.3)
     ax3.set_ylabel("Rest change (%)"); ax3.set_title("(c) Final model, per participant", loc="left")
-    ax3.legend(fontsize=6.5)
     savefig(fig, "rf_sig_rest")
 
 
 def fig_klados(ex):
     e = ex["none"]["klados"]; x = np.array(e["x"]); s = np.array(e["s"]); yn = np.array(e["y"])
-    ye = np.array(ex["est"]["klados"]["y"]); yr = np.array(ex["real"]["klados"]["y"])
     t = np.arange(1024) / FS
     fig, ax = plt.subplots(2, 2, figsize=(7.16, 3.3), sharex=True, gridspec_kw=dict(height_ratios=[2.2, 1]))
     for col, ch in enumerate((FP1, F8)):
@@ -195,17 +190,14 @@ def fig_klados(ex):
         a.plot(t, x[ch], color=C["before"], lw=0.8, label="contaminated x")
         a.plot(t, s[ch], color=C["clean"], lw=1.6, alpha=0.45, label="clean truth s")
         a.plot(t, yn[ch], color=C["none"], lw=0.8, label="SuperFrontalGAN, no EOG")
-        a.plot(t, yr[ch], color=C["real"], lw=0.7, ls="--", label="SuperFrontalGAN, real EOG")
         snr = lambda y: 10 * np.log10((s[ch] ** 2).sum() / ((y - s[ch]) ** 2).sum())  # noqa: E731
-        a.set_title(f"{NAMES[ch]}: SNR {snr(x[ch]):.1f} → {snr(yn[ch]):.1f} dB (no EOG), {snr(ye[ch]):.1f} (est.), "
-                    f"{snr(yr[ch]):.1f} (real)", loc="left", fontsize=7)
+        a.set_title(f"{NAMES[ch]}: SNR {snr(x[ch]):.1f} → {snr(yn[ch]):.1f} dB", loc="left", fontsize=7)
         b = ax[1, col]
         b.plot(t, yn[ch] - s[ch], color=C["none"], lw=0.7, label="error, no EOG")
-        b.plot(t, yr[ch] - s[ch], color=C["real"], lw=0.7, label="error, real EOG")
         b.set_xlabel("Time (s)")
         if col == 0:
             a.set_ylabel("µV"); b.set_ylabel("ŝ − s (µV)")
-    ax[0, 0].legend(fontsize=6.3, ncol=2, loc="upper left"); ax[1, 0].legend(fontsize=6.3, ncol=2, loc="upper left")
+    ax[0, 0].legend(fontsize=6.3, ncol=3, loc="upper left")
     fig.tight_layout(h_pad=0.4)
     savefig(fig, "rf_sig_klados")
 

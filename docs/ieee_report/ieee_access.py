@@ -66,10 +66,10 @@ class Paper:
     def front(self, title, authors, affils, abstract, terms, note=None):
         self._p("Paper Title", title)
         self._p("AU", authors)
-        for a in affils:
-            self._p("PI", a)
+        for a in affils:                            # affiliations stacked tightly, a gap before the note
+            self._p("PI", a).paragraph_format.space_after = Pt(2)
         if note:
-            self._p("PI", note)
+            self._p("PI", note).paragraph_format.space_before = Pt(6)
         p = self._p("Abstract"); r = p.add_run("ABSTRACT "); r.bold = True; self._rich(p, abstract)
         p = self._p("IT"); r = p.add_run("INDEX TERMS "); r.bold = True; self._rich(p, terms)
         self._section_break(self.sect_one)          # end of the one-column title block

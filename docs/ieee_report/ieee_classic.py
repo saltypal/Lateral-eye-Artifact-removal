@@ -62,9 +62,13 @@ class Classic(IEEE):
         names = [re.sub(r"\^\{\d\}", "", n).strip().title().replace(" R", " R").replace("And ", "") for n in
                  re.split(r",\s*(?:AND\s+)?|\s+AND\s+", authors)]
         names = [n.replace("Satya Srinivas Paladugu", "Satya Srinivas Paladugu") for n in names if n]
-        t = self.doc.add_table(rows=1, cols=len(names)); t.alignment = WD_TABLE_ALIGNMENT.CENTER; t.autofit = False
+        per = len(names) if len(names) <= 3 else -(-len(names) // -(-len(names) // 3))   # 4 authors: 2 + 2
+        rows = -(-len(names) // per)
+        t = self.doc.add_table(rows=rows, cols=per); t.alignment = WD_TABLE_ALIGNMENT.CENTER; t.autofit = False
         for i, (n, (dept, mail)) in enumerate(zip(names, recs)):
-            c = t.cell(0, i); c.width = Inches(7.25 / len(names))
+            c = t.cell(i // per, i % per); c.width = Inches(7.25 / per)
+            if i >= per:
+                c.paragraphs[0].paragraph_format.space_before = Pt(8)
             cp = c.paragraphs[0]; cp.alignment = WD_ALIGN_PARAGRAPH.CENTER
             _font(cp.add_run(n), 11)
             for line, it in ((dept, True), ("Amrita Vishwa Vidyapeetham", True), ("Bengaluru, India", True), (mail, False)):
