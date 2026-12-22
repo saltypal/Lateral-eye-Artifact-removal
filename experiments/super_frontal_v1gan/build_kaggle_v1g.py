@@ -244,22 +244,28 @@ def wholehead_folds_cell(folds=(0, 1, 2, 3, 4)):
         )
 
 
-def heldout_cell(protocol):
-    """Held-out whole head with the teammate's back-channel methods: every fold model from sf3-cv5b, one protocol."""
+def heldout_cell(protocol, groups=(("ASR,Juggler ASR", ""),)):
+    """Held-out whole head with the teammate's back-channel methods: every fold model from sf3-cv5b, one protocol.
+    groups: (methods, file tag); each group runs on its own, so one that fails does not stop the others."""
     return (
         'import glob\nfrom concurrent.futures import ThreadPoolExecutor\n'
         'subprocess.run([sys.executable, "-m", "pip", "install", "-q", "asrpy==0.0.8", "mne", "mne-denoise==0.0.3", "pyriemann"], check=True)\n'
-        'os.environ["OMP_NUM_THREADS"] = "1"; PY = [sys.executable, "-u", "-W", "ignore", "heldout_regional.py"]\n'
+        'os.environ["OPENBLAS_NUM_THREADS"] = os.environ["MKL_NUM_THREADS"] = os.environ["OMP_NUM_THREADS"] = "1"\n'
+        'PY = [sys.executable, "-u", "-W", "ignore", "heldout_regional.py"]\n'
         'run(PY + ["filter", "--klados", str(klados), "--prep", "/kaggle/tmp/prep", "--out", "/kaggle/tmp/hp"], "filter.log")\n'
         + ('KD, PREP, EXTRA = "/kaggle/tmp/hp/klados", "/kaggle/tmp/hp/prep", []\n' if protocol == "hp" else
            'KD, PREP, EXTRA = str(klados), "/kaggle/tmp/prep", ["--hp_klados", "/kaggle/tmp/hp/klados"]\n') +
-        'run(PY + ["asr", "--klados", KD, "--out", "/kaggle/tmp/asr.npz"], "asr.log")\n'
-        'def fold(f):\n'
-        '    src = str(Path(sorted(glob.glob(f"/kaggle/input/**/runs/fold{f}/gan3_snrbest.pt", recursive=True))[0]).parent)\n'
-        f'    run(PY + ["eval", "--klados", KD, "--prep", PREP, "--asr", "/kaggle/tmp/asr.npz", "--run", src, "--fold", str(f), "--protocol", "{protocol}",\n'
-        f'              "--out", f"/kaggle/working/heldout_{protocol}_fold{{f}}.json"] + EXTRA, f"eval_fold{{f}}.log")\n'
-        'with ThreadPoolExecutor(2) as ex:\n'
-        '    list(ex.map(fold, range(5)))\n')
+        f'for METHODS, TAG in {list(groups)!r}:\n'
+        '    def fold(f):\n'
+        '        src = str(Path(sorted(glob.glob(f"/kaggle/input/**/runs/fold{f}/gan3_snrbest.pt", recursive=True))[0]).parent)\n'
+        f'        run(PY + ["eval", "--klados", KD, "--prep", PREP, "--asr", f"/kaggle/tmp/asr{{TAG}}.npz", "--run", src, "--fold", str(f), "--protocol", "{protocol}",\n'
+        f'                  "--out", f"/kaggle/working/heldout_{protocol}{{TAG}}_fold{{f}}.json"] + EXTRA, f"eval{{TAG}}_fold{{f}}.log")\n'
+        '    try:\n'
+        '        run(PY + ["asr", "--klados", KD, "--out", f"/kaggle/tmp/asr{TAG}.npz", "--methods", METHODS], f"asr{TAG}.log")\n'
+        '        with ThreadPoolExecutor(2) as ex:\n'
+        '            list(ex.map(fold, range(5)))\n'
+        '    except RuntimeError as err:\n'
+        '        print("GROUP FAILED", METHODS, err)\n')
 
 
 def pe_cell(arms, base=False):
@@ -305,6 +311,10 @@ def stages():
                      cells=[prep_cell("3_500"), v3_missing_folds_cell(), wholehead_folds_cell()]),
         **{f"ho_{p}": dict(user=USERS["b"], slug=f"sf3-heldout-{p}", title=f"SF3 Heldout {p.capitalize()}", gpu=False, datasets=[DATASET],
                            kernels=[f'{USERS["b"]}/sf3-cv5b'], cells=[prep_cell("3_500"), heldout_cell(p)]) for p in ("raw", "hp")},
+        **{f"hv_{p}": dict(user=USERS["b"], slug=f"sf3-heldout-variants-{p}", title=f"SF3 Heldout Variants {p.capitalize()}", gpu=False,
+                           datasets=[DATASET], kernels=[f'{USERS["b"]}/sf3-cv5b'],
+                           cells=[prep_cell("3_500"), heldout_cell(p, (("ASR (clean_rawdata),rASR,rASR-windowed,Adaptive ASR", "_variants"), ("E-ASR", "_easr")))])
+           for p in ("raw", "hp")},
         "whr3c": dict(user=USERS["a"], slug="sf3-wholehead-r3c", title="SF3 Wholehead R3c", gpu=False, datasets=[DATASET],
                       kernels=[f'{USERS["a"]}/sf3-final-r3c'], cells=[prep_cell("3_500"), wholehead_cell("final")]),
         "ex3": dict(user=USERS["a"], slug="sf3-examples-r3c", title="SF3 Examples R3c", gpu=False, datasets=[DATASET],

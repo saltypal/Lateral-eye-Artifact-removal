@@ -11,7 +11,7 @@ Two protocols:
   python heldout_regional.py asr    --klados DIR --out asr.npz             asrpy + Juggler on all 53 recordings
   python heldout_regional.py eval   --klados DIR --prep DIR --asr asr.npz --run FOLD_DIR --fold F --out FILE.json
 
-Back methods: asrpy and Juggler ASR (k = 10, 15, 20, 30) on whole 19-channel recordings; EOG regression per window on
+Back methods: ASR variants (k = 10, 15, 20, 30; E-ASR only its paper's k = 17) on whole 19-channel recordings; EOG regression per window on
 EOGNet's estimate (no EOG at run time) or on the recorded EOG ("real": oracle). "gated" = the output is used only in
 windows where the fold's eye detector fires. Settings must be picked on the "val" block, never on the test block.
 """
@@ -63,13 +63,31 @@ def one_asr(job):
         from wholehead_v3 import asr_recording
         y = asr_recording(x, k)
     else:
-        from mne_denoise.asr import JugglerASR
+        from mne_denoise.asr import ASR, AdaptiveASR, JugglerASR
+        k_ = float(k)
+        make = {"Juggler ASR": lambda: JugglerASR(sfreq=200, cutoff=k_, random_state=0),
+                "ASR (clean_rawdata)": lambda: ASR(sfreq=200, cutoff=k_, method="standard"),
+                "rASR": lambda: ASR(sfreq=200, cutoff=k_, method="riemannian", experimental=True),
+                "rASR-windowed": lambda: ASR(sfreq=200, cutoff=k_, method="riemannian_windowed"),
+                "Adaptive ASR": lambda: AdaptiveASR(sfreq=200, cutoff=k_, variant="psw")}
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            y = JugglerASR(sfreq=200, cutoff=float(k), random_state=0).fit_transform(x.astype(np.float64))
+            y = (np.stack([embedded_asr(c, k_) for c in x.astype(np.float64)]) if name == "E-ASR" else
+                 make[name]().fit_transform(x.astype(np.float64)))
     y = np.asarray(y, np.float32)
     assert y.shape == x.shape and np.isfinite(y).all(), job[:4]
     return f"{name}|{k}|{kind}|{r}", y, time.time() - t
+
+
+def embedded_asr(c, k, M=36):
+    """E-ASR (Hazarika et al., Sensors 2024): one channel -> M delayed copies -> standard ASR -> average the copies back."""
+    from mne_denoise.asr import ASR
+    H = np.lib.stride_tricks.sliding_window_view(c, len(c) - M + 1).copy()      # (M, T-M+1), row m starts at sample m
+    Y = ASR(sfreq=200, cutoff=k, method="standard", regularization=1e-4).fit_transform(H)  # copies are nearly collinear: 1e-8 blows up
+    out, n = np.zeros(len(c)), np.zeros(len(c))
+    for m in range(M):
+        out[m:m + Y.shape[1]] += Y[m]; n[m:m + Y.shape[1]] += 1
+    return out / n
 
 
 def cmd_asr(a):
@@ -77,7 +95,9 @@ def cmd_asr(a):
     patch_asrpy()
     A = {"x": np.load(Path(a.klados) / "klados_contaminated_eeg.npy"), "s": np.load(Path(a.klados) / "klados_pure_eeg.npy")}
     recs = [int(r) for r in a.recs.split(",")] if a.recs else range(len(A["x"]))
-    jobs = [(n, k, kind, r, A[kind][r].astype(np.float32)) for n in ("ASR", "Juggler ASR") for k in a.ks for kind in A for r in recs]
+    jobs = [(n, k, kind, r, A[kind][r].astype(np.float32)) for n in a.methods.split(",") for k in ((17,) if n == "E-ASR" else a.ks)
+            for kind in a.kinds.split(",") for r in recs]
+    jobs.sort(key=lambda j: j[0] != "E-ASR")  # slowest first, so no worker is left with one at the end
     out, secs = {}, {}
     with Pool(a.workers) as p:
         for i, (key, y, s) in enumerate(p.imap_unordered(one_asr, jobs)):
@@ -148,9 +168,8 @@ def cmd_eval(a):
                    for m in ("none", "est", "real")}
         E = {"est": (D["est_full"].numpy(), D["sest_full"].numpy()), "real": (D["e"].numpy(), D["e"].numpy())}
         meth = {f"EOG regression [{m}]": (regress(X, e), regress(S, es)) for m, (e, es) in E.items()}
-        for n in ("ASR", "Juggler ASR"):
-            for k in a.ks:
-                meth[f"{n} k={k}"] = tuple(cut(lambda r, q=q: asr[f"{n}|{k}|{q}|{r}"]) for q in ("x", "s"))
+        for n, k in sorted({(q.split("|")[0], int(q.split("|")[1])) for q in asr.files}):
+            meth[f"{n} k={k}"] = tuple(cut(lambda r, q=q: asr[f"{n}|{k}|{q}|{r}"]) for q in ("x", "s"))
         for n in list(meth):
             y, ys = meth[n]
             meth["gated " + n] = (np.where(fire[:, None, None], y, X), np.where(fire_s[:, None, None], ys, S))
@@ -195,7 +214,8 @@ if __name__ == "__main__":
     ap.add_argument("--fold", type=int); ap.add_argument("--protocol", default="raw"); ap.add_argument("--recs", default="")
     ap.add_argument("--ks", type=lambda s: tuple(int(k) for k in s.split(",")), default=KS)
     ap.add_argument("--workers", type=int, default=os.cpu_count()); ap.add_argument("--smoke", action="store_true")
-    ap.add_argument("--test_only", action="store_true")
+    ap.add_argument("--methods", default="ASR,Juggler ASR", help="also: ASR (clean_rawdata),rASR,rASR-windowed,Adaptive ASR,E-ASR (k = 17 only)")
+    ap.add_argument("--kinds", default="x,s"); ap.add_argument("--test_only", action="store_true")
     ap.add_argument("--hp_klados", default="", help="raw protocol: also score SF-GAN followed by the high-pass, against this filtered set")
     a = ap.parse_args()
     dict(filter=cmd_filter, asr=cmd_asr, eval=cmd_eval)[a.cmd](a)
