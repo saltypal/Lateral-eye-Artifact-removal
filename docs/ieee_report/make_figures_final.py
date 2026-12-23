@@ -553,10 +553,43 @@ def fig_asr_k(r):
     a2.plot(ks, [100 * ci[f"ASR k={k} front"] for k in ks], "o-", color="#E15759", ms=4, label="ASR, front")
     a2.plot(ks, [100 * ci[f"ASR k={k} back"] for k in ks], "s--", color="#F28E2B", ms=4, label="ASR, back")
     a2.axhline(100 * r.clean_input("cv")[0], color="#4E79A7", lw=1.2, label="SuperFrontalGAN, front")
-    a2.set_xlabel("ASR cutoff k"); a2.set_ylabel("Clean EEG change (%)"); a2.legend(fontsize=5.3)
-    a2.set_title("(b) Damage", loc="left")
+    a2.set_xlabel("ASR cutoff k"); a2.set_ylabel("Clean EEG change (%)"); a2.legend(fontsize=5.3, loc="upper right")
+    a2.set_title("(b) Clean EEG change", loc="left")
     fig.tight_layout(w_pad=0.8)
     savefig(fig, "rf_asr_k")
+
+
+ASR_STUDY = [("asrpy", "asr_calibfree", "#4E79A7", "o-"), ("clean_rawdata port", "asr", "#E15759", "s-"),
+             ("rASR", "rasr", "#59A14F", "^-"), ("rASR, windowed", "rasr_windowed", "#F28E2B", "v--"),
+             ("Adaptive ASR", "adaptive_asr", "#B07AA1", "D-"), ("Juggler ASR", "juggler_asr", "#9C755F", "P-"),
+             ("E-ASR (k = 17)", "easr", "#222222", "*")]
+
+
+def fig_asr_study(r):
+    """Cutoff sweep of the seven ASR variants under the standard protocol (0.5 Hz high-pass first)."""
+    tb = getattr(r, "tb", {})
+    if not all(m in tb for _, m, _, _ in ASR_STUDY):
+        return
+    ref = tb["asr_calibfree"]["reference_rows"]["identity_hp"]
+    panels = [("frontal_snr", "(a) Front SNR (dB)", 1, ref["frontal_snr"]),
+              ("back_snr", "(b) Back SNR (dB)", 1, ref["back_snr"]),
+              ("osf_B", "(c) OSF blink |r| left, front", 1, ref["osf_B"]),
+              ("clean_change_front", "(d) Clean EEG change, front (%)", 100, 0.0)]
+    fig, axs = plt.subplots(1, 4, figsize=(7.0, 2.05))
+    for ax, (key, title, sc, rv) in zip(axs, panels):
+        for lab, m, col, st in ASR_STUDY:
+            sw = tb[m]["k_sweep"]; ks = sorted(sw, key=float)
+            xs = [float(k) for k in ks]; ys = [sc * sw[k][key] for k in ks]
+            ax.plot(xs, ys, st, color=col, ms=3.2 if st != "*" else 7, lw=1.0, label=lab)
+            kc = float(tb[m]["k"]); kk = [k for k in ks if float(k) == kc][0]
+            ax.plot([kc], [sc * sw[kk][key]], "o", ms=7, mfc="none", mec=col, mew=0.9)
+        ax.axhline(sc * rv, color="#888888", lw=0.9, ls=":", label="input after high-pass" if key != "clean_change_front" else None)
+        ax.set_title(title, loc="left", fontsize=7.2); ax.set_xlabel("ASR cutoff k"); ax.set_xticks([5, 10, 15, 20, 30])
+    h, l = axs[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=8, fontsize=5.8, frameon=False, bbox_to_anchor=(0.5, -0.02),
+               handlelength=1.8, columnspacing=0.9)
+    fig.tight_layout(rect=(0, 0.1, 1, 1), w_pad=0.6)
+    savefig(fig, "rf_asr_study")
 
 
 def fig_cv5(r):

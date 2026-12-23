@@ -31,7 +31,7 @@ from make_signal_figures import final_examples_available  # noqa: E402
 FINAL_SIG = final_examples_available()
 if not FINAL_SIG:
     FIG_ORDER.remove("rf_sig_more")
-ROM = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI"]
+ROM = ieee_access.ROMAN  # table numerals, shared with the layout code
 
 
 def F(name):
@@ -1249,6 +1249,84 @@ def build(r, out, r3b_done=False, style='access'):
                  f"frontal channels, final {NAME}, no EOG. Back: the twelve other channels. The ASR runs were "
                  f"high-passed at 0.5 Hz first, and their uncorrected row is the high-passed signal; {NAME} was not.")
 
+    # ASR study under the standard protocol (0.5 Hz high-pass first): seven variants, cutoff sweep
+    AS = [("asrpy", "asr_calibfree"), ("ASR, clean_rawdata port", "asr"), ("rASR", "rasr"),
+          ("rASR, windowed", "rasr_windowed"), ("Adaptive ASR", "adaptive_asr"), ("Juggler ASR", "juggler_asr"),
+          ("E-ASR", "easr")]
+    TBS = getattr(r, "tb", {})
+    if all(m in TBS for _, m in AS):
+        def rec_mean(d, key):  # mean over all recordings, as everywhere else in the paper
+            return float(np.mean([x for fo in d[key].values() for x in fo["per_recording"]["snr"]]))
+        SW = {m: TBS[m]["k_sweep"] for _, m in AS}
+        KS = {m: [k for k in SW[m] if float(k) == float(TBS[m]["k"])][0] for _, m in AS}
+        ST = {m: {"k": float(TBS[m]["k"]), "front": rec_mean(TBS[m], "klados"), "back": rec_mean(TBS[m], "back"),
+                  "ccf": SW[m][KS[m]]["clean_change_front"], "ccb": SW[m][KS[m]]["clean_change_back"],
+                  "bf": TBS[m]["osf"]["corr_B"], "bb": TBS[m]["osf_back"]["corr_B"],
+                  "rf": TBS[m]["osf"]["rest_change"], "rb": TBS[m]["osf_back"]["rest_change"],
+                  "ms": TBS[m]["runtime_ms_per_window"]} for _, m in AS}
+        REF = TBS["asr_calibfree"]["reference_rows"]["identity_hp"]
+        ref_bb = TBS["asr_calibfree"]["osf_back"]["raw_B"]
+        lab_ = dict((m, n) for n, m in AS)
+        fb = max(ST, key=lambda m: ST[m]["front"]); fw = min(ST, key=lambda m: ST[m]["front"])
+        six = [m for _, m in AS if m != "easr"]
+        over = [(m, k) for m in six for k in SW[m] if SW[m][k]["back_snr"] > REF["back_snr"]]
+        dwin = max(abs(SW["rasr_windowed"][k][q] - SW["asr"][k][q]) for k in SW["asr"] for q in ("frontal_snr", "back_snr"))
+        a5, a30 = SW["asr_calibfree"]["5"], SW["asr_calibfree"]["30"]
+
+        P.h2("ASR Study Under the Standard Protocol")
+        P.para(f"The comparison above gives every method the same input as {NAME}. ASR is usually run after a 0.5 Hz "
+               "high-pass filter, so the seven variants were also tested under that standard protocol: a "
+               "0.5 Hz zero-phase high-pass (fourth-order Butterworth) on every signal and on the clean reference, the "
+               "whole recording with all channels as input, 0.5 s windows, and cutoffs k = 5, 10, 15, 20 and 30. E-ASR "
+               "was run only at k = 17, the value in its paper, because it is slow. One cutoff per variant is chosen on "
+               "the validation data, as the mean of the frontal Klados SNR and one minus the frontal blink correlation "
+               "left on the OSF validation people. Klados is scored over the five folds, so every recording is tested "
+               "once, and OSF on the seven unseen people. The filter alone gives "
+               f"{f(REF['frontal_snr'])} dB at the front and {f(REF['back_snr'])} dB at the back, and leaves the OSF "
+               f"blink correlation at {f(REF['osf_B'], 3)}. @T:asrstudy@ gives each variant at its chosen cutoff and "
+               "@F:rf_asr_study@ the whole sweep.", first=True)
+        tab("asrstudy", "ASR variants under the standard protocol (0.5 Hz high-pass first), EEG only",
+            ["Variant", "k", "Front SNR", "Back SNR", "Clean chg front %", "Clean chg back %", "OSF blink |r| front",
+             "OSF blink |r| back", "OSF rest chg front %", "ms / window"],
+            [["Input after high-pass", "–", f(REF["frontal_snr"]), f(REF["back_snr"]), "0", "0", f(REF["osf_B"], 3),
+              f(ref_bb, 3), "0", "–"]] +
+            [[n, f"{ST[m]['k']:.0f}", f(ST[m]["front"]), f(ST[m]["back"]), f(ST[m]["ccf"], 1, True),
+              f(ST[m]["ccb"], 1, True), f(ST[m]["bf"], 3), f(ST[m]["bb"], 3), f(ST[m]["rf"], 1, True),
+              f"{ST[m]['ms']:,.0f}"] for n, m in AS],
+            [1.45, 0.3, 0.5, 0.5, 0.6, 0.6, 0.62, 0.62, 0.62, 0.55], wide=True,
+            note=f"All {n_rec} Klados recordings over five folds; OSF: the seven unseen people. Every signal and the "
+                 "clean reference are high-passed at 0.5 Hz before scoring. k: cutoff chosen on validation data "
+                 "(E-ASR: fixed at 17, its paper's value). Clean chg: change to clean EEG. OSF rest chg: change to "
+                 "resting EEG at the front. ms / window: run time per 5.1 s window on a CPU.")
+        P.para(f"At the front the best variant is {lab_[fb]}, at {f(ST[fb]['front'])} dB, and the weakest is "
+               f"{lab_[fw]}, at {f(ST[fw]['front'])} dB, against {f(REF['frontal_snr'])} dB for the filtered input. "
+               f"Under the same filter {NAME} reaches {V('hp_order', 'before', 'frontal')} dB when the filter comes "
+               f"first and {V('hp_order', 'after', 'frontal')} dB when it comes last (Section VII). Every ASR variant "
+               "faces the same trade-off, set by the cutoff. A low cutoff removes more of the blinks but changes more "
+               f"clean EEG: asrpy at k = 5 leaves an OSF blink correlation of {f(a5['osf_B'], 3)} and changes clean "
+               f"frontal EEG by {pct(a5['clean_change_front'])}, while at k = 30 it leaves {f(a30['osf_B'], 3)} and "
+               f"changes clean EEG by {pct(a30['clean_change_front'])}. No cutoff gives both low leftover and low "
+               "change, because eye movements are frequent and large at the front, and ASR is built for rare bursts.")
+        P.para("At the back the result matches the held-out comparison. At its chosen cutoff every variant lowers the "
+               f"back SNR below the filtered input, to between {f(min(ST[m]['back'] for m in ST))} and "
+               f"{f(max(ST[m]['back'] for m in ST))} dB against {f(REF['back_snr'])} dB. " +
+               (("Only " + " and ".join(f"{lab_[m]} at k = {float(k):.0f} ({f(SW[m][k]['back_snr'])} dB)" for m, k in over) +
+                 " rise above the filtered input, at cutoffs where they correct little at the front (OSF blink "
+                 "correlation " + " and ".join(f(SW[m][k]['osf_B'], 3) for m, k in over) + "). ") if over else
+                "No cutoff of any variant rises above the filtered input. ") +
+               f"rASR leaves most blinks in place at its chosen cutoff ({f(ST['rasr']['bf'], 3)}). The windowed rASR "
+               f"stays within {f(dwin)} dB of the clean_rawdata port at every cutoff, which shows that averaging only "
+               "the calibration covariances in the Riemannian way changes little.")
+        P.para(f"Six of the variants need {f(min(ST[m]['ms'] for m in six), 0)} to {f(max(ST[m]['ms'] for m in six), 0)} "
+               "ms for a 5.1 s window, well under the window length, so they can run in real time. E-ASR needs "
+               f"{f(ST['easr']['ms'] / 1000, 1)} s, because it builds a delay-embedded matrix for every channel; it "
+               f"changes resting EEG least ({f(ST['easr']['rf'], 1, True)} %) but leaves an OSF blink correlation of "
+               f"{f(ST['easr']['bf'], 3)}.")
+        fig("rf_asr_study", "Cutoff sweep of the seven ASR variants under the standard protocol (0.5 Hz high-pass "
+            "first). Each point is the mean over the five Klados folds; rings mark the cutoff chosen on validation "
+            "data; the dotted line is the filtered input. (a) Frontal SNR. (b) Back SNR. (c) Blink correlation left at "
+            "the front on the unseen OSF people. (d) Change to clean frontal EEG.", width=7.0, wide=True)
+
     P.h2("Analysis of the Learned Gates")
     P.para(f"@F:rf_gates@ shows the average gate of each component on OSF test windows without EOG. The slowest "
            f"component is removed at {f(g['rest'][0])} on resting windows, {f(g['V'][0])} on vertical, "
@@ -1361,9 +1439,10 @@ def build(r, out, r3b_done=False, style='access'):
            f"{pct(O('eog_reg', 'rest_change'))}, because it also subtracts the brain activity that the EOG channels pick "
            f"up. Over the whole head the regional design reaches {f(wh_e['whole']['snr'])} dB with the estimated EOG and "
            f"{f(wh_r['whole']['snr'])} dB with the recorded one, against {f(wh_n['whole']['snr'])} dB with the EEG only.")
-    fig("rf_modes", f"{NAME} with the recorded EOG (upper bound), the EOG estimated by EOGNet, and no EOG, always on "
-        "(solid) and gated (hatched). (a) Held-out Klados SNR. (b) Change to clean EEG. (c–e) EOG correlation left on "
-        "OSF for sideways, vertical and blink trials. (f) Change to resting EEG.", width=7.0, wide=True)
+    fig("rf_modes", f"EOG input modes of {NAME}: recorded EOG (upper bound), EOG estimated by EOGNet, and no EOG. "
+        "Solid bars: always on; hatched bars: gated by the detector. (a) Held-out Klados SNR (dB). (b) Change to clean "
+        "EEG (%). (c)–(e) Residual correlation |r| on OSF with the HEOG, the VEOG and the blink signal. (f) Change to "
+        "resting EEG on OSF (%).", width=7.0, wide=True)
 
     P.h2("Sensitivity to the ASR Cutoff")
     gaps = [W[f"SF-GAN [none] + ASR k={k} back"]["whole"]["snr"] - W[f"ASR k={k} whole head (all 19 ch)"]["whole"]["snr"]
@@ -1446,6 +1525,14 @@ def build(r, out, r3b_done=False, style='access'):
            "files by docs/ieee_report/build_final_report.py.", first=True)
 
     P.references([REFS[k] for k in ORDER])
+    cp = P.doc.core_properties                      # document properties shown by Word (File > Info)
+    cp.title = "Regional Approach for EOG Artifact Removal"
+    cp.author = "Satya Srinivas Paladugu; K. V. Jahnvi Shashi; Sunita R; Manju Khanna"
+    cp.last_modified_by = "Satya Srinivas Paladugu"
+    cp.subject = "EEG eye artifact removal: SuperFrontalGAN on frontal channels and ASR on the rest of the head"
+    cp.keywords = ("EEG; eye artifact removal; EEG-only correction; variational mode decomposition; "
+                   "generative adversarial network; artifact subspace reconstruction")
+    cp.comments = ""
     P.save(out)
     print("saved", out)
     unused = [k for k in REFS if k not in ORDER]

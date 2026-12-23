@@ -13,7 +13,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
 
-ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI"]
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV"]
 
 
 class Paper:
@@ -109,10 +109,26 @@ class Paper:
     def figure(self, path, caption, width=3.45, wide=False):
         if wide:
             self._section_break(self.sect_final)
-        p = self.doc.add_paragraph(style="Figure Caption"); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        if wide:
+            # A wide figure and its caption sit in one borderless, unsplittable table cell, so they move to a new page
+            # together; as loose paragraphs after a section break, LibreOffice drew the caption over the picture.
+            t = self.doc.add_table(rows=1, cols=1); t.alignment = WD_TABLE_ALIGNMENT.CENTER; t.autofit = False
+            trPr = t.rows[0]._tr.get_or_add_trPr(); cs = OxmlElement("w:cantSplit"); trPr.append(cs)
+            mar = OxmlElement("w:tblCellMar")
+            for side in ("left", "right"):
+                m = OxmlElement(f"w:{side}"); m.set(qn("w:w"), "0"); m.set(qn("w:type"), "dxa"); mar.append(m)
+            t._tbl.tblPr.append(mar)
+            cell = t.cell(0, 0); cell.width = Inches(width)
+            p = cell.paragraphs[0]; p.style = self.doc.styles["Figure Caption"]
+            cap = cell.add_paragraph(style="Fig Caption"); self._rich(cap, caption)
+        else:
+            p = self.doc.add_paragraph(style="Figure Caption")
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.keep_with_next = True; p.paragraph_format.space_before = Pt(6)
+        p.paragraph_format.line_spacing = 1.0
         p.add_run().add_picture(str(path), width=Inches(width))
-        self._p("Fig Caption", caption)
+        if not wide:
+            self._p("Fig Caption", caption)
         self.fig += 1
         if wide:
             self._section_break(self.sect_one)
@@ -167,4 +183,13 @@ class Paper:
             self._p("References", r)
 
     def save(self, path):
+        for name, lvl in (("H1", 0), ("H1_List (Space)", 0), ("H1_List (No Space)", 0), ("H2_First", 1), ("H2_Cont", 1),
+                          ("H3", 2)):
+            try:
+                pPr = self.doc.styles[name].element.get_or_add_pPr()
+            except KeyError:
+                continue
+            for o in pPr.findall(qn("w:outlineLvl")):
+                pPr.remove(o)
+            o = OxmlElement("w:outlineLvl"); o.set(qn("w:val"), str(lvl)); pPr.append(o)
         self.doc.save(str(path))

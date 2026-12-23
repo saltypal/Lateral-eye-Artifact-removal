@@ -12,6 +12,12 @@ import ieee_docx
 from ieee_docx import IEEE, ROMAN, _font
 
 
+def _outline(p, lvl):
+    """Mark a paragraph as a heading of level lvl (0 = top) so Word's navigation pane and TOC see it."""
+    pPr = p._p.get_or_add_pPr(); o = OxmlElement("w:outlineLvl"); o.set(qn("w:val"), str(lvl)); pPr.append(o)
+    return p
+
+
 class Classic(IEEE):
     def __init__(self, *_):
         super().__init__()
@@ -94,24 +100,24 @@ class Classic(IEEE):
         p = self.doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.space_before = Pt(8); p.paragraph_format.space_after = Pt(4); p.paragraph_format.keep_with_next = True
         self._n1 += 1; self._n2 = 0
-        _font(p.add_run(f"{ROMAN[self._n1 - 1]}. "), 10); _font(p.add_run(text), 10, caps=True)
+        _font(p.add_run(f"{ROMAN[self._n1 - 1]}. "), 10); _font(p.add_run(text), 10, caps=True); _outline(p, 0)
 
     def h2(self, text):
         self._leave_wide()
         p = self.doc.add_paragraph()
         p.paragraph_format.space_before = Pt(4); p.paragraph_format.space_after = Pt(2); p.paragraph_format.keep_with_next = True
-        _font(p.add_run(f"{chr(65 + self._n2)}. {text}"), 10, italic=True)
+        _font(p.add_run(f"{chr(65 + self._n2)}. {text}"), 10, italic=True); _outline(p, 1)
         self._n2 += 1
 
     def h3(self, text):
         self._leave_wide()
         p = self.doc.add_paragraph(); p.paragraph_format.keep_with_next = True
-        _font(p.add_run(text), 10, italic=True)
+        _font(p.add_run(text), 10, italic=True); _outline(p, 2)
 
     def heading(self, text):                      # used by IEEE.references
         p = self.doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.space_before = Pt(8); p.paragraph_format.space_after = Pt(4); p.paragraph_format.keep_with_next = True
-        _font(p.add_run(text), 10, caps=True)
+        _font(p.add_run(text), 10, caps=True); _outline(p, 0)
 
     def para(self, text, first=False):
         self._leave_wide()
