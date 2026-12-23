@@ -1420,7 +1420,7 @@ def build(r, out, r3b_done=False, style='access'):
             if not var_helps else
             f"and the best variant, {var_lab[var_best]}, adds {f(var_gain[var_best])} dB. ") +
            "We keep ASR there because it needs no training and no eye-signal estimate, calibrates on the recording "
-           "itself and is the standard method, but methods other than ASR should be explored for the back channels. "
+           "itself and is the standard method. A better back stage, possibly built on methods other than ASR, is left to future work. "
            "A dataset with real muscle or movement bursts at the back is also needed to show what back-of-head ASR "
            f"adds. Second, the fold models were trained for {cv_ep} epochs and the final model for {epochs}. Held-out "
            f"performance after {epochs} epochs was not measured and could be higher or lower. Third, the method "
@@ -1437,7 +1437,7 @@ def build(r, out, r3b_done=False, style='access'):
            f"{f(O('final', 'corr_B'))}. Over the whole head the regional design reaches {f(wh_n['whole']['snr'])} dB, "
            f"against {f(wh_asr['whole']['snr'])} dB for whole-head ASR, " +
            ("a gain that comes from the frontal channels; on these recordings none of the seven ASR variants we "
-            "tested reliably adds to it at the back, and other back-of-head methods remain to be explored." if not var_helps else
+            "tested reliably adds to it at the back, and a better back stage is left to future work." if not var_helps else
             f"and {var_lab[var_best]} at the back adds {f(var_gain[var_best])} dB."), first=True)
     P.h1("Code and data availability")
     P.para("Code, result files and figure sources are at github.com/saltypal/Lateral-eye-Artifact-removal. Klados and "
