@@ -302,8 +302,6 @@ def build(r, out, r3b_done=False, style='access'):
     HSN = {"asrpy": "ASR", "asr_cr": "ASR (clean_rawdata)", "rasr": "rASR", "rasr_win": "rASR-windowed",
            "adaptive": "Adaptive ASR", "juggler": "Juggler ASR", "easr": "E-ASR"}
     RG = HS["raw"]["regional"]["none"] if HS else {}
-    P6F = EXP / "teammate_phase6" / "phase6_summary.json"
-    P6 = {row["setting"]: row for row in json.loads(P6F.read_text())["rows"]} if P6F.exists() else {}
     gvs = {k_: RG[f"gated {n_}"]["vs_back_unchanged"] for k_, n_ in HSN.items() if f"gated {n_}" in RG}
     g_gain = {k_: v_["gain_db"] for k_, v_ in gvs.items()}
     g_holm = holm({k_: v_["p"] for k_, v_ in gvs.items()}) if gvs else {}
@@ -432,7 +430,7 @@ def build(r, out, r3b_done=False, style='access'):
     P.h2("Why work region by region")
     P.para("The eye signal depends on where the electrode is. On the Klados frontal channels the input SNR is between −4 "
            "and +1 dB, so the eye artifact is as large as the EEG. On the other twelve channels the eye signal is about "
-           "17 dB weaker. At the back there is little to remove and the main risk is damage. A single rule for the whole "
+           "17 dB weaker, so at the back the main risk is damaging clean EEG. A single rule for the whole "
            f"head fails one of the two: ASR on all 19 channels reaches only {f(wh_asr['frontal']['snr'])} dB at the front "
            f"and still changes clean frontal EEG by {pct(wh_ci['ASR kval front'])}. We put the learned model where the "
            "artifact is and a standard method where it is not. The learned part needs only the seven frontal channels, "
@@ -662,7 +660,7 @@ def build(r, out, r3b_done=False, style='access'):
     P.h2("Back of the head")
     P.para("The twelve central, temporal, parietal and occipital channels pose a different problem. On Klados their "
            f"input SNR is {f(raw_rg['non-frontal']['snr'])} dB, against {f(raw_rg['frontal']['snr'])} dB at the front, "
-           "and the eye signal there is about 17 dB weaker. Little eye signal is left to remove, so the main risk is "
+           "and the eye signal there is about 17 dB weaker, so the main risk is "
            "damaging good EEG. A method for the back should leave the signal alone unless something clearly abnormal "
            "appears.", first=True)
     P.para(f"We use ASR {c('mullen', 'chang')} here because its properties fit this job. It needs no EOG and no "
@@ -675,8 +673,7 @@ def build(r, out, r3b_done=False, style='access'):
            "and tested on frontal channels only; nothing in its training shows it what a clean occipital channel "
            f"looks like. ASR is also the standard method for this job in EEG pipelines {c('chang', 'blum')}, and it "
            "needs no eye-signal estimate, so the back stage does not depend on EOGNet. These are reasons to choose "
-           "ASR, not evidence that it scores best there: Section VI measures what it adds, and Section VII tests an "
-           "alternative that scores higher on Klados.")
+           "ASR, not evidence that it scores best there, and Section VI measures what it adds.")
     P.para("ASR variants differ mainly in how they choose calibration data and how they handle covariance. Clean "
            "calibration data is the weak point when eye movements run through a whole recording, because stretches "
            "without eye activity may be short. We therefore compare seven variants:")
@@ -1159,8 +1156,8 @@ def build(r, out, r3b_done=False, style='access'):
            f"frequent for it. With {NAME} at the front and ASR at the back, the front reaches {f(wh_n['frontal']['snr'])} "
            f"dB and the whole head {f(wh_n['whole']['snr'])} dB. On clean EEG, ASR changes the frontal channels by "
            f"{pct(wh_ci['ASR kval front'])}.", first=True)
-    P.para(f"The whole gain over whole-head ASR comes from the front. On the back channels Klados has little eye "
-           f"signal left to remove (uncorrected back SNR {f(wh_raw['non-frontal']['snr'])} dB), and ASR leaves them at "
+    P.para(f"The whole gain over whole-head ASR comes from the front. The back channels of Klados start at "
+           f"{f(wh_raw['non-frontal']['snr'])} dB before cleaning, and ASR leaves them at "
            f"{f(wh_n['non-frontal']['snr'])} dB on average. Leaving the back unchanged gives the same whole-head score "
            f"({f(wh_nb['whole']['snr'])} against {f(wh_n['whole']['snr'])} dB): back-of-head ASR helps in "
            f"{sum(d_ > 0 for d_ in bdiff)} folds (up to {f(max(bdiff))} dB) and hurts in {sum(d_ < 0 for d_ in bdiff)} "
@@ -1216,10 +1213,9 @@ def build(r, out, r3b_done=False, style='access'):
                ("".join(f"{var_lab[k_]} is reliably worse ({f(var_gain[k_])} dB, Holm p = {sci(var_holm[k_])}). "
                         for k_ in ew)) +
                f"Gated versions, which correct only the windows the detector marks, do not pass the correction either: "
-               f"the best, gated {var_lab[g_best]}, adds {f(g_gain[g_best])} dB (Holm p = {f(g_holm[g_best], 2)}). "
-               "On Klados the back channels carry little eye signal, so there is little for any ASR to repair.",
+               f"the best, gated {var_lab[g_best]}, adds {f(g_gain[g_best])} dB (Holm p = {f(g_holm[g_best], 2)}).",
                first=True)
-        P.para(f"The regional design still beats every variant used on its own. With {NAME} at the front, the whole "
+        P.para(f"The regional design still beats each variant applied to the whole head. With {NAME} at the front, the whole "
                f"head reaches {f(min(VAR['variants'][k_]['regional']['whole'] for k_ in var_gain))} to "
                f"{f(max(VAR['variants'][k_]['regional']['whole'] for k_ in var_gain))} dB whichever variant runs at the "
                f"back; the same variants on all 19 channels reach {f(min(vwh(k_, 'whole') for k_ in var_gain))} to "
@@ -1368,46 +1364,6 @@ def build(r, out, r3b_done=False, style='access'):
         "(solid) and gated (hatched). (a) Held-out Klados SNR. (b) Change to clean EEG. (c–e) EOG correlation left on "
         "OSF for sideways, vertical and blink trials. (f) Change to resting EEG.", width=7.0, wide=True)
 
-    P.h2("Estimated-EOG regression at the back")
-    ER = VAR["est_reg_back"]; erv = ER["vs_back_unchanged"]
-    GR = RG["gated EOG regression [est]"]; grv = GR["vs_back_unchanged"]
-    WR = HS["raw"]["whole_head"]
-    P.para("The back channels can also be cleaned by regressing out the EOG that EOGNet estimates from the frontal "
-           f"EEG. This keeps the method EEG-only. With {NAME} at the front, plain regression at the back gives a back "
-           f"SNR of {f(ER['non-frontal'])} dB and a whole-head SNR of {f(ER['whole'])} dB, against "
-           f"{V('back_unchanged', 'non-frontal')} and {V('back_unchanged', 'whole')} dB with the back unchanged: "
-           f"{f(erv['gain_db'])} dB more, higher on {erv['won']} of {erv['n']} recordings (p = {sci(erv['p'])}). "
-           f"It changes clean back EEG by {pct(ER['clean_back'])}. Gated by the detector, regression reaches "
-           f"{f(GR['back'])} dB at the back and {f(GR['whole'])} dB over the whole head ({f(grv['gain_db'])} dB more, "
-           f"{grv['won']} of {grv['n']} recordings, p = {sci(grv['p'])}) and changes clean back EEG by only "
-           f"{pct(HS['raw']['clean_input']['gated EOG regression [est]']['back'])}.", first=True)
-    P.para(f"Gated regression alone on all 19 channels reaches {f(WR['gated EOG regression [est]']['whole'])} dB, more "
-           f"than {NAME} with any ASR variant at the back (at most "
-           f"{f(max(VAR['variants'][k_]['regional']['whole'] for k_ in var_gain))} dB). At the front, though, "
-           f"{NAME} is better ({f(wh_nb['frontal']['snr'])} against {f(WR['gated EOG regression [est]']['frontal'])} dB), "
-           f"and {NAME} at the front with gated regression at the back beats regression alone by "
-           f"{f(GR['whole'] - WR['gated EOG regression [est]']['whole'])} dB. One caveat favours regression here: "
-           "Klados was made by adding scaled EOG to clean EEG, which is exactly the model regression assumes.")
-    if P6:
-        oa, og = P6["ASR k=10"]["osf_test"], P6["gated ASR k=10"]["osf_test"]
-        orr, ogr = P6["EOG regression [est]"]["osf_test"], P6["gated EOG regression [est]"]["osf_test"]
-        P.para("We also ran these back stages on the seven unseen OSF people, with the final EOGNet and detector, "
-               "which never saw them. These runs use unfiltered data, as the rest of our results do; their uncorrected "
-               "scores match ours exactly. ASR (asrpy, k = 10, chosen on the validation people) leaves a blink |r| of "
-               f"{f(oa['back_B'], 3)} on the back channels and changes resting back EEG by {f(oa['back_rest_change'], 1, True)} %; "
-               f"gated by the detector, {f(og['back_B'], 3)} and {f(og['back_rest_change'], 1, True)} %. Regression on the "
-               f"estimated EOG leaves the least blink signal, {f(orr['back_B'], 3)}, but changes resting back EEG by "
-               f"{f(orr['back_rest_change'], 1, True)} %. "
-               f"Gated regression leaves {f(ogr['back_B'], 3)} and changes resting EEG by "
-               f"{f(ogr['back_rest_change'], 1, True)} %. On real eye movements, then, gated regression removes more blink "
-               "signal than either ASR row and changes resting EEG less than plain ASR, though more than gated ASR; "
-               "ungated regression changes resting EEG too much to be safe.")
-    P.para(f"We keep ASR as the back stage of the proposed method. Gated regression scores higher on Klados "
-           f"({f(GR['whole'])} against {f(wh_n['whole']['snr'])} dB over the whole head), but Klados favours regression, "
-           "and regression depends on the EOG that EOGNet estimates from the frontal channels, so an error there "
-           "would spread to every channel. ASR needs no training and no eye-signal estimate, calibrates on each "
-           "recording, and is the standard method. Estimated-EOG regression remains a strong alternative.")
-
     P.h2("ASR cutoff")
     gaps = [W[f"SF-GAN [none] + ASR k={k} back"]["whole"]["snr"] - W[f"ASR k={k} whole head (all 19 ch)"]["whole"]["snr"]
             for k in (10, 15, 20, 30)]
@@ -1456,21 +1412,17 @@ def build(r, out, r3b_done=False, style='access'):
            f"on the worst window. This is still far below the {pct(min(bl_ci.values()))} to {pct(max(bl_ci.values()))} "
            "of the published methods, but it is not zero. The detector can bring the average down further at "
            "some cost in eye removal (Section VII).")
-    P.para("Several results limit what the regional design can claim. First, the back channels of the Klados "
-           "recordings carry little eye signal. Plain ASR at the back adds nothing on average, " +
+    P.para("Several results limit what the regional design can claim. First, the back stage is the weak part of "
+           "the design. Plain ASR at the back adds nothing on average, " +
            ("and none of the seven ASR variants improves it once the test is corrected for multiple comparisons "
             f"(best: {var_lab[var_best]}, +{f(var_gain[var_best])} dB, Holm p = {f(var_holm[var_best], 2)}), so the "
             "whole-head gain over ASR on all channels comes from the frontal network. "
             if not var_helps else
             f"and the best variant, {var_lab[var_best]}, adds {f(var_gain[var_best])} dB. ") +
-           f"Regression on the EOG estimated by EOGNet does help at the back ({f(VAR['est_reg_back']['vs_back_unchanged']['gain_db'])} dB "
-           f"plain, {f(RG['gated EOG regression [est]']['vs_back_unchanged']['gain_db'])} dB gated), but Klados was "
-           "built by adding scaled EOG to clean EEG, which suits regression. On the unseen OSF people gated regression "
-           "also removes more blink signal at the back than ASR, while ungated regression changes resting EEG "
-           "heavily (Section VII). We keep ASR because it needs no training "
-           "and no eye-signal estimate, calibrates on the recording itself and is the standard method; regression is "
-           "an alternative, not part of the proposed method. A dataset with real muscle or movement bursts at the "
-           f"back is needed to show what back-of-head ASR adds. Second, the fold models were trained for {cv_ep} epochs and the final model for {epochs}. Held-out "
+           "We keep ASR there because it needs no training and no eye-signal estimate, calibrates on the recording "
+           "itself and is the standard method, but methods other than ASR should be explored for the back channels. "
+           "A dataset with real muscle or movement bursts at the back is also needed to show what back-of-head ASR "
+           f"adds. Second, the fold models were trained for {cv_ep} epochs and the final model for {epochs}. Held-out "
            f"performance after {epochs} epochs was not measured and could be higher or lower. Third, the method "
            "targets eye artifacts only; muscle and movement artifacts at the front are left to other methods.")
 
@@ -1485,9 +1437,7 @@ def build(r, out, r3b_done=False, style='access'):
            f"{f(O('final', 'corr_B'))}. Over the whole head the regional design reaches {f(wh_n['whole']['snr'])} dB, "
            f"against {f(wh_asr['whole']['snr'])} dB for whole-head ASR, " +
            ("a gain that comes from the frontal channels; on these recordings none of the seven ASR variants we "
-            "tested reliably adds to it at the back. Gated regression on the EOG estimated by EOGNet scores higher at "
-            "the back on Klados and removes slightly more blink signal on the unseen OSF people, so it is a strong "
-            "alternative back stage; we keep ASR, which needs no training and no eye-signal estimate." if not var_helps else
+            "tested reliably adds to it at the back, and other back-of-head methods remain to be explored." if not var_helps else
             f"and {var_lab[var_best]} at the back adds {f(var_gain[var_best])} dB."), first=True)
     P.h1("Code and data availability")
     P.para("Code, result files and figure sources are at github.com/saltypal/Lateral-eye-Artifact-removal. Klados and "
