@@ -193,7 +193,7 @@ def fig_training(r):
         f.add(Box(X(e0), 370, X(e1) - X(e0), 38, rounded=False, sw=1.3), Text(X(e0) + 3, 370, X(e1) - X(e0) - 6, 38, lr, size=12.5))
     f.add(Text(10, 420, 1020, 20, "Evaluation uses EMA weights (decay 0.998). Each stage keeps two checkpoints (best pre-registered "
                                   "score, best validation SNR)", size=12.5, align="left"))
-    f.add(Text(10, 440, 1020, 20, "and the next stage resumes from the best-SNR weights. The final model is the best-SNR checkpoint of r3c.",
+    f.add(Text(10, 440, 1020, 20, "and the next stage resumes from the best-SNR weights. The final model is the best-SNR checkpoint of stage 4.",
                size=12.5, align="left"))
     save_diagram(f)
 
@@ -335,9 +335,9 @@ def fig_klados(r):
 
 def fig_osf(r):
     meth = [("Uncorr.", "raw", "none"), ("ICA+ICLabel", "ica_iclabel", "none"), ("VME-GMETV", "vme_gmetv", "none"),
-            ("Plain VMD", "vmd_plain", "none"), ("SVMD+FCM", "svmd_fcm", "none"), ("CNN-LSTM", "cnn", "none"),
-            ("SuperFrontalGAN", "final", "none")]
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(WIDE, 2.6), gridspec_kw=dict(width_ratios=[1.5, 1]))
+            ("Plain VMD", "vmd_plain", "none"), ("SVMD+FCM", "svmd_fcm", "none"),
+            *[(MN[m], m, "none") for m in NEW], ("CNN-LSTM", "cnn", "none"), ("SuperFrontalGAN", "final", "none")]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(WIDE, 2.8), gridspec_kw=dict(width_ratios=[1.4, 1]))
     vals = {c: [r.osf(m, f"corr_{k}", md) for _, m, md in meth] for c, k in (("horizontal", "H"), ("vertical", "V"), ("blink", "B"))}
     _bars(a1, [n for n, _, _ in meth], list(vals), vals, ylabel="|r| with EOG (eye left, lower better)", label_rot=35,
           colors=["#4E79A7", "#F28E2B", "#E15759"])
@@ -420,6 +420,8 @@ def fig_main(r):
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(WIDE, 2.5), gridspec_kw=dict(width_ratios=[1.25, 1]))
     pts = [("ICA+ICLabel", "ica_iclabel", "always", "#9C755F", "D"), ("VME-GMETV", "vme_gmetv", "always", "#E15759", "P"),
            ("Plain VMD", "vmd_plain", "always", "#F28E2B", "s"), ("SVMD+FCM", "svmd_fcm", "always", "#EDC948", "^"),
+           ("ARMBR", "armbr", "always", MC["armbr"], "v"), ("k-means+SSA", "kmeans_ssa", "always", MC["kmeans_ssa"], "<"),
+           ("EEGOAR-Net", "eegoarnet", "always", MC["eegoarnet"], ">"), ("IC-U-Net", "icunet", "always", MC["icunet"], "h"),
            ("CNN-LSTM", "cnn", "always", "#76B7B2", "X"),
            ("SuperFrontalGAN", "cv", "always", "#4E79A7", "o")]
     for lab, m, tag, col, mk in pts:
@@ -428,7 +430,7 @@ def fig_main(r):
         a1.plot(x, y, mk, ms=6.5, mfc="white" if tag == "gated" else col, mec=col, mew=1.4, label=lab, ls="none")
     a1.axhline(r.kl("raw"), color="#9A9A9A", lw=0.8, ls=":", label="uncorrected")
     a1.set_xlabel("Change to clean EEG (%, lower is better)"); a1.set_ylabel("Klados SNR (dB, higher is better)")
-    a1.set_xlim(-4, 80); a1.set_ylim(-3, 12.5); a1.legend(fontsize=5.6, loc="upper right", ncol=2)
+    a1.set_xlim(-4, 92); a1.set_ylim(-3, 14.5); a1.legend(fontsize=5.0, loc="upper right", ncol=3)
     a1.set_title("(a) Removal against damage (Klados, held out)", loc="left")
     if r.wh:
         W = r.wh["rows"]
@@ -462,15 +464,18 @@ def fig_gates(r):
 
 # ------------------------------------------------------------------------------------------ extra result plots
 MC = {"raw": "#BAB0AC", "ica_iclabel": "#9C755F", "vme_gmetv": "#E15759", "vmd_plain": "#F28E2B", "svmd_fcm": "#EDC948",
-      "cnn": "#76B7B2", "final": "#4E79A7", "cv": "#4E79A7"}
+      "cnn": "#76B7B2", "final": "#4E79A7", "cv": "#4E79A7", "armbr": "#D37295", "kmeans_ssa": "#59A14F",
+      "eegoarnet": "#B07AA1", "icunet": "#79706E"}
 MN = {"raw": "Uncorrected", "ica_iclabel": "ICA+ICLabel", "vme_gmetv": "VME-GMETV", "vmd_plain": "Plain VMD",
-      "svmd_fcm": "SVMD+FCM", "cnn": "CNN-LSTM", "final": "SuperFrontalGAN", "cv": "SuperFrontalGAN"}
+      "svmd_fcm": "SVMD+FCM", "cnn": "CNN-LSTM", "final": "SuperFrontalGAN", "cv": "SuperFrontalGAN",
+      "armbr": "ARMBR", "kmeans_ssa": "k-means+SSA", "eegoarnet": "EEGOAR-Net", "icunet": "IC-U-Net"}
+NEW = ["armbr", "kmeans_ssa", "eegoarnet", "icunet"]     # further baselines (frontal channels, held-out folds)
 
 
 def fig_recs(r):
     """SNR per Klados recording for every EEG-only method (all 53, each scored by a model that never saw it)."""
-    ms = ["raw", "ica_iclabel", "vme_gmetv", "vmd_plain", "svmd_fcm", "cnn", "cv"]
-    fig, ax = plt.subplots(figsize=(COL, 2.4))
+    ms = ["raw", "ica_iclabel", "vme_gmetv", "vmd_plain", "svmd_fcm", *NEW, "cnn", "cv"]
+    fig, ax = plt.subplots(figsize=(WIDE, 2.3))
     rng = np.random.default_rng(0)
     for i, m in enumerate(ms):
         v = list(r.kl_rec(m).values())
@@ -484,26 +489,26 @@ def fig_recs(r):
 
 def fig_bands(r):
     """Band-power error per frequency band on the Klados test recordings."""
-    ms = ["ica_iclabel", "vme_gmetv", "vmd_plain", "svmd_fcm", "cnn", "cv"]
+    ms = ["ica_iclabel", "vme_gmetv", "vmd_plain", "svmd_fcm", *NEW, "cnn", "cv"]
     bands = [("band_delta", "δ"), ("band_theta", "θ"), ("band_alpha", "α"), ("band_beta", "β"), ("band_gamma", "γ")]
-    fig, ax = plt.subplots(figsize=(COL, 2.3))
+    fig, ax = plt.subplots(figsize=(WIDE, 2.3))
     xs = np.arange(len(bands)); w = 0.8 / len(ms)
     for i, m in enumerate(ms):
         v = [r.kl(m, b) for b, _ in bands]
         ax.bar(xs - 0.4 + w * (i + 0.5), v, w * 0.92, color=MC[m], label=MN[m])
     ax.set_yscale("log"); ax.set_xticks(xs); ax.set_xticklabels([n for _, n in bands])
-    ax.set_ylabel("Band-power error (dB, lower better)"); ax.legend(fontsize=5.6, ncol=2, loc="upper right")
+    ax.set_ylabel("Band-power error (dB, lower better)"); ax.legend(fontsize=5.6, ncol=4, loc="upper right")
     ax.set_ylim(None, ax.get_ylim()[1] * 8)
     savefig(fig, "rf_bands")
 
 
 def fig_cost(r):
     """Run time per window against change to clean EEG."""
-    rows = [(m, r.ms(m), 100 * r.clean_input(m)[0]) for m in ("ica_iclabel", "vme_gmetv", "vmd_plain", "svmd_fcm")]
+    rows = [(m, r.ms(m), 100 * r.clean_input(m)[0]) for m in ("ica_iclabel", "vme_gmetv", "vmd_plain", "svmd_fcm", *NEW)]
     if r.wh:
         sf = 1000 * r.wh["seconds"]["sfgan_none_per_window"] + r.ms("vmd_plain")
         rows.append(("cv", sf, 100 * r.clean_input("cv")[0]))
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(COL, 2.2), sharey=True)
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(COL, 2.7), sharey=True)
     ys = np.arange(len(rows))
     for y, (m, t, c) in zip(ys, rows):
         a1.barh(y, t, color=MC[m]); a2.barh(y, max(c, 0.05), color=MC[m])
@@ -541,7 +546,7 @@ def fig_asr_k(r):
     W = r.wh["rows"]; ks = [10, 15, 20, 30]; ci = r.wh["clean_input_change"]
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(COL, 2.1))
     a1.plot(ks, [W[f"ASR k={k} whole head (all 19 ch)"]["whole"]["snr"] for k in ks], "o-", color="#E15759", ms=4, label="ASR, whole head")
-    for md, col, lab in (("none", "#4E79A7", "regional, no EOG"), ("est", "#B07AA1", "regional, est. EOG"), ("real", "#59A14F", "regional, real EOG")):
+    for md, col, lab in (("none", "#4E79A7", "regional, no EOG"), ("est", "#B07AA1", "regional, est. EOG")):
         a1.plot(ks, [W[f"SF-GAN [{md}] + ASR k={k} back"]["whole"]["snr"] for k in ks], "o-", color=col, ms=4, label=lab)
     a1.set_xlabel("ASR cutoff k"); a1.set_ylabel("Whole-head SNR (dB)"); a1.set_ylim(5, 16.5); a1.legend(fontsize=5.0, loc="upper left", ncol=2)
     a1.set_title("(a) SNR", loc="left")
@@ -560,13 +565,13 @@ def fig_cv5(r):
         return
     sf = r.kl_rec("cv")
     base = [("ica_iclabel", "ICA+ICLabel"), ("vme_gmetv", "VME-GMETV"), ("vmd_plain", "Plain VMD"),
-            ("svmd_fcm", "SVMD+FCM"), ("cnn", "CNN-LSTM")]
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(WIDE, 2.6), gridspec_kw=dict(width_ratios=[1, 1.5]))
+            ("svmd_fcm", "SVMD+FCM"), *[(m, MN[m]) for m in NEW], ("cnn", "CNN-LSTM")]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(WIDE, 3.0), gridspec_kw=dict(width_ratios=[1, 1.5]))
     # (a) same recording, two methods: every point under the diagonal is a recording SuperFrontalGAN wins
     lo, hi = -4, 15
     a1.fill_between([lo, hi], [lo, hi], hi, color="#F2F2F2", lw=0)
     a1.plot([lo, hi], [lo, hi], color="#555555", lw=0.8, ls="--")
-    for m, col, mk in (("svmd_fcm", MC["svmd_fcm"], "^"), ("cnn", MC["cnn"], "o")):
+    for m, col, mk in (("ica_iclabel", MC["ica_iclabel"], "D"), ("cnn", MC["cnn"], "o")):
         b = r.kl_rec(m); k = sorted(sf)
         a1.scatter([sf[i] for i in k], [b[i] for i in k], s=12, marker=mk, color=col, edgecolor="white", lw=0.3,
                    label=f"{MN[m]}: {sum(sf[i] > b[i] for i in k)}/{len(k)} below", zorder=3)
@@ -585,7 +590,7 @@ def fig_cv5(r):
         a2.text(d.max() + 0.4, i, f"+{d.mean():.1f} dB, {int((d > 0).sum())}/{len(d)}", va="center", fontsize=5.6)
     a2.axvline(0, color="#E15759", lw=0.9, ls=":")
     a2.set_yticks(range(len(base))); a2.set_yticklabels([lab for _, lab in base], fontsize=6.3)
-    a2.set_xlim(-1.5, 16); a2.set_xlabel("SNR gain of SuperFrontalGAN (dB)")
+    a2.set_xlim(-2.5, 19); a2.set_xlabel("SNR gain of SuperFrontalGAN (dB)")
     a2.set_title("(b) Gain per recording (no EOG)", loc="left")
     fig.tight_layout(w_pad=1.0)
     savefig(fig, "rf_cv5")
@@ -680,7 +685,7 @@ def fig_inference():
 
 
 BLM = [("ICA+ICLabel", "ica_iclabel"), ("VME-GMETV", "vme_gmetv"), ("Plain VMD", "vmd_plain"), ("SVMD+FCM", "svmd_fcm"),
-       ("CNN-LSTM", "cnn")]
+       *[(MN[m], m) for m in NEW], ("CNN-LSTM", "cnn")]
 
 
 def _metric_rows(r):
@@ -701,8 +706,8 @@ def fig_preserve(r):
               ("(b) Klados correlation with clean", lambda kl, o, c: kl("cc"), "{:.2f}"),
               ("(c) OSF rest: HFD change", lambda kl, o, c: o("rest_hfd"), "{:.3f}"),
               ("(d) OSF rest: α+β change (dB)", lambda kl, o, c: o("rest_ab_db"), "{:.2f}")]
-    fig, ax = plt.subplots(1, 4, figsize=(WIDE, 2.5))
-    cols = [PAL[1], PAL[2], PAL[3], PAL[6], PAL[5], PAL[0], "#9DB9D6"]
+    fig, ax = plt.subplots(1, 4, figsize=(WIDE, 3.0))
+    cols = [MC[m] for _, m in BLM] + [MC["cv"]]
     for a, (t, g, fmt) in zip(ax, panels):
         v = [g(kl, o, c) for _, kl, o, c in rows]
         a.barh(range(len(rows)), v, color=cols)
@@ -715,19 +720,28 @@ def fig_preserve(r):
     savefig(fig, "rf_preserve")
 
 
-def fig_scorecard(r):
+def scorecard(r):
+    """-> (method names, measure names, values V, ranks R) for the twelve-measure scorecard (rank 1 = best)."""
     rows = _metric_rows(r)
-    M = [("Klados SNR", lambda kl, o, c: kl("snr"), 1, "{:.1f}"), ("CC", lambda kl, o, c: kl("cc"), 1, "{:.2f}"),
+    V = np.array([[g(kl, o, c) for _, g, _, _ in SC_M] for _, kl, o, c in rows])
+    R = np.zeros_like(V)
+    for j, (_, _, sgn, _) in enumerate(SC_M):
+        order = np.argsort(-sgn * V[:, j]); R[order, j] = np.arange(1, len(rows) + 1)
+    return [n for n, *_ in rows], [m[0] for m in SC_M], V, R
+
+
+SC_M = [("Klados SNR", lambda kl, o, c: kl("snr"), 1, "{:.1f}"), ("CC", lambda kl, o, c: kl("cc"), 1, "{:.2f}"),
          ("RRMSE", lambda kl, o, c: kl("rrmse"), -1, "{:.2f}"), ("HFD dev.", lambda kl, o, c: kl("hfd_dev"), -1, "{:.3f}"),
          ("Band dB", lambda kl, o, c: kl("band_mean"), -1, "{:.2f}"), ("Clean chg %", lambda kl, o, c: 100 * c, -1, "{:.1f}"),
          ("H left", lambda kl, o, c: o("corr_H"), -1, "{:.2f}"), ("V left", lambda kl, o, c: o("corr_V"), -1, "{:.2f}"),
          ("B left", lambda kl, o, c: o("corr_B"), -1, "{:.2f}"), ("Rest chg", lambda kl, o, c: o("rest_change"), -1, "{:.2f}"),
          ("Rest HFD", lambda kl, o, c: o("rest_hfd"), -1, "{:.3f}"), ("Rest α+β", lambda kl, o, c: o("rest_ab_db"), -1, "{:.2f}")]
-    V = np.array([[g(kl, o, c) for _, g, _, _ in M] for _, kl, o, c in rows])
-    R = np.zeros_like(V)
-    for j, (_, _, sgn, _) in enumerate(M):
-        order = np.argsort(-sgn * V[:, j]); R[order, j] = np.arange(1, len(rows) + 1)
-    fig, ax = plt.subplots(figsize=(WIDE, 2.6))
+
+
+def fig_scorecard(r):
+    M = SC_M; rows = _metric_rows(r)
+    _, _, V, R = scorecard(r)
+    fig, ax = plt.subplots(figsize=(WIDE, 3.4))
     ax.imshow(R, cmap="RdYlGn_r", vmin=1, vmax=len(rows), aspect="auto")
     for i in range(V.shape[0]):
         for j, (_, _, _, fmt) in enumerate(M):
@@ -772,7 +786,7 @@ def fig_modes(r):
 
 
 KLCORR = Path(__file__).resolve().parents[2] / "results" / "kaggle_v3final_r3c" / "klados_eogcorr.json"
-KLC_ROWS = [("Uncorrected", "raw", "-"), ("ICA+ICLabel", "ica_iclabel", "-"), ("VME-GMETV", "vme_gmetv", "-"),
+KLC_ROWS = [("Uncorrected", "raw", "-"), ("VME-GMETV", "vme_gmetv", "-"),
             ("Plain VMD", "vmd_plain", "-"), ("SVMD+FCM", "svmd_fcm", "-"), ("CNN-LSTM, no EOG", "cnnlstm", "none"),
             ("SuperFrontalGAN, no EOG", "sfgan_r3c", "none_always")]
 
@@ -786,7 +800,7 @@ def fig_klcorr():
     rows = KLC_ROWS
     OURS, CNN, BASE, RAW = "#1F5FA8", "#F28E2B", "#8C8C8C", "#E15759"
     col = lambda n: OURS if "SuperFrontal" in n else CNN if "CNN" in n else RAW if "Uncorr" in n else BASE  # noqa: E731
-    mk = {"no EOG": "o", "est. EOG": "s", "real EOG": "^"}
+    mk = {"no EOG": "o"}
     fig = plt.figure(figsize=(WIDE, 2.9))
     gs = fig.add_gridspec(1, 2, width_ratios=[1, 1.25], wspace=0.55)
     a = fig.add_subplot(gs[0]); b = fig.add_subplot(gs[1])

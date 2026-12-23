@@ -83,10 +83,17 @@ class Results:
         for d in (EXP / "baselines_out", REPO / "results" / "baselines_out"):
             for p in sorted(d.glob("*.json")) if d.exists() else []:
                 self.ext[p.stem] = _j(p)
+        # frontal-channel baselines rerun on the held-out folds (ICA + ICLabel with least-squares back-projection
+        # replaces the older average-reference version; four further published methods)
+        TB = EXP / "teammate_baselines"
+        for m in ("ica_iclabel", "armbr", "eegoarnet", "kmeans_ssa", "icunet"):
+            if (TB / f"{m}.json").exists():
+                self.ext[m] = _j(TB / f"{m}.json")
+        self.tb = {p.stem: _j(p) for p in sorted(TB.glob("*.json"))} if TB.exists() else {}
         st = stages or [("Stage 1 (150 ep)", EXP / "kaggle_v3final/runs/final/gan3.json"),
-                        ("r1 (+50)", REPO / "results/kaggle_v3final_r1/runs/final/gan3.json"),
-                        ("r2 (+50)", REPO / "results/kaggle_v3final_r2/runs/final/gan3.json"),
-                        ("r3c (+250)", REPO / "results/kaggle_v3final_r3c/runs/final/gan3.json")]
+                        ("Stage 2 +50", REPO / "results/kaggle_v3final_r1/runs/final/gan3.json"),
+                        ("Stage 3 +50", REPO / "results/kaggle_v3final_r2/runs/final/gan3.json"),
+                        ("Stage 4 +250", REPO / "results/kaggle_v3final_r3c/runs/final/gan3.json")]
         self.stages = [(n, _j(p)) for n, p in st if _j(p)]
 
     # ------------------------------------------------------------------------------------------ raw blocks
