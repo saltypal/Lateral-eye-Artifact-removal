@@ -72,24 +72,24 @@ REFS = {
     "jiang": "X. Jiang, G.-B. Bian, and Z. Tian, “Removal of artifacts from EEG signals: a review,” *Sensors*, vol. 19, no. 5, art. 987, 2019.",
     "gratton": "G. Gratton, M. G. H. Coles, and E. Donchin, “A new method for off-line removal of ocular artifact,” *Electroencephalogr. Clin. Neurophysiol.*, vol. 55, no. 4, pp. 468–484, 1983.",
     "schlogl": "A. Schlögl, C. Keinrath, D. Zimmermann, R. Scherer, R. Leeb, and G. Pfurtscheller, “A fully automated correction method of EOG artifacts in EEG recordings,” *Clin. Neurophysiol.*, vol. 118, no. 1, pp. 98–104, 2007.",
-    "jung": "T.-P. Jung, S. Makeig, C. Humphries, T.-W. Lee, M. J. McKeown, V. Iragui, and T. J. Sejnowski, “Removing electroencephalographic artifacts by blind source separation,” *Psychophysiology*, vol. 37, no. 2, pp. 163–178, 2000.",
+    "jung": "T.-P. Jung *et al.*, “Removing electroencephalographic artifacts by blind source separation,” *Psychophysiology*, vol. 37, no. 2, pp. 163–178, 2000.",
     "eeglab": "A. Delorme and S. Makeig, “EEGLAB: an open source toolbox for analysis of single-trial EEG dynamics including independent component analysis,” *J. Neurosci. Methods*, vol. 134, no. 1, pp. 9–21, 2004.",
-    "mullen": "T. R. Mullen, C. A. E. Kothe, Y. M. Chi, A. Ojeda, T. Kerth, S. Makeig, T.-P. Jung, and G. Cauwenberghs, “Real-time neuroimaging and cognitive monitoring using wearable dry EEG,” *IEEE Trans. Biomed. Eng.*, vol. 62, no. 11, pp. 2553–2567, 2015.",
+    "mullen": "T. R. Mullen *et al.*, “Real-time neuroimaging and cognitive monitoring using wearable dry EEG,” *IEEE Trans. Biomed. Eng.*, vol. 62, no. 11, pp. 2553–2567, 2015.",
     "chang": "C.-Y. Chang, S.-H. Hsu, L. Pion-Tonachini, and T.-P. Jung, “Evaluation of artifact subspace reconstruction for automatic artifact components removal in multi-channel EEG recordings,” *IEEE Trans. Biomed. Eng.*, vol. 67, no. 4, pp. 1114–1121, 2020.",
     "blum": "S. Blum, N. S. J. Jacobsen, M. G. Bleichner, and S. Debener, “A Riemannian modification of artifact subspace reconstruction for EEG artifact handling,” *Front. Hum. Neurosci.*, vol. 13, art. 141, 2019.",
-    "armbr": "L. Alkhoury, G. Scanavini, S. Louviot, A. Radanovic, S. A. Shah, and N. J. Hill, “Artifact-reference multivariate backward regression (ARMBR): a novel method for EEG blink artifact removal with minimal data requirements,” *J. Neural Eng.*, vol. 22, no. 3, 2025, doi: 10.1088/1741-2552/ade566.",
-    "kmssa": "A. K. Maddirala and K. C. Veluvolu, “Eye-blink artifact removal from single channel EEG with k-means and SSA,” *Sci. Rep.*, vol. 11, art. 11043, 2021.",
-    "eegoar": "D. Marcos-Martínez, S. Pérez-Velasco, V. Martínez-Cagigal, E. Santamaría-Vázquez, and R. Hornero, “Calibration-free ocular artifact reduction in EEG signals using a montage-independent deep learning model,” *Biomed. Signal Process. Control*, 2025, doi: 10.1016/j.bspc.2025.108147.",
+    "armbr": "L. Alkhoury, G. Scanavini, S. Louviot, A. Radanovic, S. A. Shah, and N. J. Hill, “Artifact-reference multivariate backward regression (ARMBR): a novel method for EEG blink artifact removal with minimal data requirements,” *J. Neural Eng.*, vol. 22, no. 3, art. 036048, 2025.",
+    "kmssa": "A. K. Maddirala and K. C. Veluvolu, “Eye-blink artifact removal from single channel EEG with k-means and SSA,” *Sci. Rep.*, vol. 11, no. 1, art. 11043, 2021.",
+    "eegoar": "D. Marcos-Martínez, S. Pérez-Velasco, V. Martínez-Cagigal, E. Santamaría-Vázquez, and R. Hornero, “Calibration-free ocular artifact reduction in EEG signals using a montage-independent deep learning model,” *Biomed. Signal Process. Control*, vol. 110, art. 108147, 2025.",
     "icunet": "C.-H. Chuang, K.-Y. Chang, C.-S. Huang, and T.-P. Jung, “IC-U-Net: a U-Net-based denoising autoencoder using mixtures of independent components for automatic EEG artifact removal,” *NeuroImage*, vol. 263, art. 119586, 2022.",
     "holm": "S. Holm, “A simple sequentially rejective multiple test procedure,” *Scand. J. Stat.*, vol. 6, no. 2, pp. 65–70, 1979.",
     "tsai": "B.-Y. Tsai, S. V. S. Diddi, L.-W. Ko, S.-J. Wang, C.-Y. Chang, and T.-P. Jung, “Development of an adaptive artifact subspace reconstruction based on Hebbian/anti-Hebbian learning networks for enhancing BCI performance,” *IEEE Trans. Neural Netw. Learn. Syst.*, vol. 35, no. 1, pp. 348–361, 2024.",
     "juggler": "H. Kim, C.-Y. Chang, C. Kothe, J. R. Iversen, and M. Miyakoshi, “Juggler's ASR: unpacking the principles of artifact subspace reconstruction for revision toward extreme MoBI,” *J. Neurosci. Methods*, vol. 420, art. 110465, 2025.",
     "easr": "D. Hazarika, K. N. Vishnu, R. Ransing, and C. N. Gupta, “Dynamical embedding of single-channel electroencephalogram for artifact subspace reconstruction,” *Sensors*, vol. 24, no. 20, art. 6734, 2024.",
-    "nasr": "S. Sarkar and J. L. Contreras-Vidal, “nASR: an end-to-end trainable neural layer for channel-level EEG artifact subspace reconstruction in real-time BCI,” arXiv:2605.14941, 2026.",
-    "asrpy": "D. Kirchner (DiGyt), “asrpy: artifact subspace reconstruction in Python,” GitHub repository, https://github.com/DiGyt/asrpy.",
+    "asrpy": "D. Gütlin, “asrpy: artifact subspace reconstruction in Python,” software, version 0.0.8, 2026, doi: 10.5281/zenodo.21914532.",
+    "mnedenoise": "S. Esmaeili and H. Abdelhedi, “mne-denoise,” software, version 0.0.3, 2026, https://github.com/mne-tools/mne-denoise.",
     "castellanos": "N. P. Castellanos and V. A. Makarov, “Recovering EEG brain signals: artifact suppression with wavelet enhanced independent component analysis,” *J. Neurosci. Methods*, vol. 158, no. 2, pp. 300–312, 2006.",
     "mammone": "N. Mammone, F. La Foresta, and F. C. Morabito, “Automatic artifact rejection from multichannel scalp EEG by wavelet ICA,” *IEEE Sensors J.*, vol. 12, no. 3, pp. 533–542, 2012.",
-    "huang": "N. E. Huang *et al.*, “The empirical mode decomposition and the Hilbert spectrum for nonlinear and non-stationary time series analysis,” *Proc. R. Soc. Lond. A*, vol. 454, pp. 903–995, 1998.",
+    "huang": "N. E. Huang *et al.*, “The empirical mode decomposition and the Hilbert spectrum for nonlinear and non-stationary time series analysis,” *Proc. R. Soc. Lond. A*, vol. 454, no. 1971, pp. 903–995, 1998.",
     "wu": "Z. Wu and N. E. Huang, “Ensemble empirical mode decomposition: a noise-assisted data analysis method,” *Adv. Adapt. Data Anal.*, vol. 1, no. 1, pp. 1–41, 2009.",
     "vmd": "K. Dragomiretskiy and D. Zosso, “Variational mode decomposition,” *IEEE Trans. Signal Process.*, vol. 62, no. 3, pp. 531–544, 2014.",
     "svmd": "M. Nazari and S. M. Sakhaei, “Successive variational mode decomposition,” *Signal Process.*, vol. 174, art. 107610, 2020.",
@@ -101,7 +101,6 @@ REFS = {
     "rescnn": "W. Sun, Y. Su, X. Wu, and X. Wu, “A novel end-to-end 1D-ResCNN model to remove artifact from EEG signals,” *Neurocomputing*, vol. 404, pp. 108–121, 2020.",
     "denoisenet": "H. Zhang, M. Zhao, C. Wei, D. Mantini, Z. Li, and Q. Liu, “EEGdenoiseNet: a benchmark dataset for deep learning solutions of EEG denoising,” *J. Neural Eng.*, vol. 18, no. 5, art. 056057, 2021.",
     "deepsep": "J. Yu, C. Li, K. Lou, C. Wei, and Q. Liu, “Embedding decomposition for artifacts removal in EEG signals,” *J. Neural Eng.*, vol. 19, no. 2, art. 026052, 2022.",
-    "icunet": "C.-H. Chuang, K.-Y. Chang, C.-S. Huang, and T.-P. Jung, “IC-U-Net: a U-Net-based denoising autoencoder using mixtures of independent components for automatic EEG artifact removal,” *NeuroImage*, vol. 263, art. 119586, 2022.",
     "art": "C.-H. Chuang, K.-Y. Chang, C.-S. Huang, and A.-M. Bessas, “Augmenting brain-computer interfaces with ART: an artifact removal transformer for reconstructing multichannel EEG signals,” *NeuroImage*, vol. 310, art. 121123, 2025.",
     "eegannet": "P. Sawangjai *et al.*, “EEGANet: removal of ocular artifacts from the EEG signal using generative adversarial networks,” *IEEE J. Biomed. Health Inform.*, vol. 26, no. 10, pp. 4913–4924, 2022.",
     "klados": "M. A. Klados and P. D. Bamidis, “A semi-simulated EEG/EOG dataset for the comparison of EOG artifact rejection techniques,” *Data Brief*, vol. 8, pp. 1004–1006, 2016.",
@@ -120,12 +119,12 @@ REFS = {
     "buzsaki": "G. Buzsáki and A. Draguhn, “Neuronal oscillations in cortical networks,” *Science*, vol. 304, no. 5679, pp. 1926–1929, 2004.",
     "accardo": "A. Accardo, M. Affinito, M. Carrozzi, and F. Bouquet, “Use of the fractal dimension for the analysis of electroencephalographic time series,” *Biol. Cybern.*, vol. 77, no. 5, pp. 339–350, 1997.",
     "adam": "D. P. Kingma and J. Ba, “Adam: a method for stochastic optimization,” in *Proc. ICLR*, 2015.",
-    "pix2pix": "P. Isola, J.-Y. Zhu, T. Zhou, and A. A. Efros, “Image-to-image translation with conditional adversarial networks,” in *Proc. CVPR*, 2017, pp. 1125–1134.",
+    "pix2pix": "P. Isola, J.-Y. Zhu, T. Zhou, and A. A. Efros, “Image-to-image translation with conditional adversarial networks,” in *Proc. CVPR*, 2017, pp. 5967–5976.",
     "mognon": "A. Mognon, J. Jovicich, L. Bruzzone, and M. Buiatti, “ADJUST: an automatic EEG artifact detector based on the joint use of spatial and temporal features,” *Psychophysiology*, vol. 48, no. 2, pp. 229–240, 2011.",
     "lins": "O. G. Lins, T. W. Picton, P. Berg, and M. Scherg, “Ocular artifacts in EEG and event-related potentials I: scalp topography,” *Brain Topogr.*, vol. 6, no. 1, pp. 51–63, 1993.",
     "faster": "H. Nolan, R. Whelan, and R. B. Reilly, “FASTER: fully automated statistical thresholding for EEG artifact rejection,” *J. Neurosci. Methods*, vol. 192, no. 1, pp. 152–162, 2010.",
     "schirrmeister": "R. T. Schirrmeister *et al.*, “Deep learning with convolutional neural networks for EEG decoding and visualization,” *Hum. Brain Mapp.*, vol. 38, no. 11, pp. 5391–5420, 2017.",
-    "eegnet": "V. J. Lawhern *et al.*, “EEGNet: a compact convolutional neural network for EEG-based brain–computer interfaces,” *J. Neural Eng.*, vol. 15, no. 5, art. 056013, 2018.",
+    "eegnet": "V. J. Lawhern, A. J. Solon, N. R. Waytowich, S. M. Gordon, C. P. Hung, and B. J. Lance, “EEGNet: a compact convolutional neural network for EEG-based brain–computer interfaces,” *J. Neural Eng.*, vol. 15, no. 5, art. 056013, 2018.",
     "prep": "N. Bigdely-Shamlo, T. Mullen, C. Kothe, K.-M. Su, and K. A. Robbins, “The PREP pipeline: standardized preprocessing for large-scale EEG analysis,” *Front. Neuroinform.*, vol. 9, art. 16, 2015.",
     "fawcett": "T. Fawcett, “An introduction to ROC analysis,” *Pattern Recognit. Lett.*, vol. 27, no. 8, pp. 861–874, 2006.",
     "youden": "W. J. Youden, “Index for rating diagnostic tests,” *Cancer*, vol. 3, no. 1, pp. 32–35, 1950.",
@@ -620,7 +619,7 @@ def build(r, out, r3b_done=False, style='access'):
     P.para("Each step draws 16 Klados windows, 12 OSF eye windows and 8 OSF rest windows, each rescaled by a random factor "
            "between 0.7 and 1.4. Fp1 and Fp2 are dropped from half of the Klados windows so that Klados looks like OSF. "
            "The eye reference for each window is drawn at random from recorded, estimated and none, so the EEG-only mode "
-           f"is trained as much as the others. We use Adam with a cosine learning rate {c('sgdr')} and evaluate an "
+           f"is trained as much as the others. We use Adam {c('adam')} with a cosine learning rate {c('sgdr')} and evaluate an "
            f"exponential moving average of the weights {c('ema')}. After every epoch the model is scored on the Klados "
            "validation recordings and the OSF validation people with a score fixed in advance:", first=True)
     P.equation("score = SNR/10 + (1 − RF) − 2 R_{rest}")
@@ -690,10 +689,10 @@ def build(r, out, r3b_done=False, style='access'):
         f"E-ASR {c('easr')}: a single-channel form that builds a delay-embedded matrix from one channel and runs ASR "
         "on it.",
     ])
-    P.para(f"We also ran nASR {c('nasr')}, a trainable ASR layer, on the back alone. It changed the back SNR by only "
-           f"0.04 dB, so we did not combine it with {NAME}. For every variant the cutoff k is chosen in each fold on "
-           f"that fold's validation recordings (for asrpy, k = {kpf[0]:.0f} in one fold and {kpf[1]:.0f} in the other "
-           "four).")
+    P.para(f"The clean_rawdata port, rASR, rASR windowed, Adaptive ASR and Juggler ASR use the implementations in "
+           f"mne-denoise {c('mnedenoise')}; E-ASR is our delay embedding around its standard ASR. For every variant "
+           f"except E-ASR the cutoff k is chosen in each fold on that fold's validation recordings (for asrpy, k = {kpf[0]:.0f} in one fold and {kpf[1]:.0f} in the other "
+           "four); E-ASR uses k = 17, the value in its paper.")
 
     # ================================================================== III. Data
     P.h1("Experimental setup")
@@ -736,7 +735,7 @@ def build(r, out, r3b_done=False, style='access'):
         "and subtracted, which keeps the input reference.",
         f"Plain VMD {c('vmd')}: the same decomposition as {NAME} (K = 3, α = 500), with the slowest component removed. "
         f"This is {NAME} without the learned gate.",
-        f"SVMD + FCM {c('svmdfcm')}: successive VMD splits each channel; fuzzy c-means (2 clusters) groups the components "
+        f"SVMD + FCM {c('svmdfcm')}: successive VMD {c('svmd')} splits each channel; fuzzy c-means {c('fcm')} (2 clusters) groups the components "
         "by centre frequency, kurtosis and energy; the slow cluster (below 4 Hz) is removed.",
         f"VME-GMETV {c('vmegmetv')}: variational mode extraction pulls out one eye component per window (α = 20,000), "
         "which is then smoothed and removed.",
@@ -1184,7 +1183,8 @@ def build(r, out, r3b_done=False, style='access'):
                       f(vwh(k_, "whole")), V("variants", k_, "clean_back", d=1, p=True)])
     P.para(f"@T:variants@ puts each ASR variant at the back, behind {NAME} at the front, next to the same variant "
            f"applied to the whole head and to {NAME} with the back left unchanged. Every run uses the held-out folds "
-           f"and all {n_rec} recordings, with k chosen on each fold's validation recordings.", first=True)
+           f"and all {n_rec} recordings, with k chosen on each fold's validation recordings (E-ASR: k = 17, the value in "
+           "its paper).", first=True)
     tab("variants", "ASR variants at the back of the head (SNR dB, EEG only)",
         ["Configuration", "Back", "Whole (regional)", "Gain dB", "Rec. won", "Holm p", "Whole (variant on all 19)",
          "Back clean chg %"], vrows, [2.2, 0.5, 0.65, 0.5, 0.5, 0.5, 0.75, 0.65], wide=True,
@@ -1193,7 +1193,8 @@ def build(r, out, r3b_done=False, style='access'):
              "over recordings; Rec. won: recordings where the variant is higher; Holm p: paired Wilcoxon test, Holm "
              "corrected over the seven variants. Variant on all 19: the variant alone on the whole head (for asrpy the "
              "value of @T:wholehead@). Back clean chg: change to clean back EEG. E-ASR gives slightly different output "
-             "from run to run (up to 0.63 dB on one recording, 0.15 dB on average).")
+             "from run to run (up to 0.63 dB on one recording, 0.15 dB on average). k is chosen per fold on validation "
+             "recordings for every variant except E-ASR, which uses k = 17 from its paper.")
     if not var_gain:
         P.para("Results of the seven variants are not available.")
     elif var_helps:
