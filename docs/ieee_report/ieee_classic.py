@@ -9,6 +9,7 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
 
 import ieee_docx
+import omml
 from ieee_docx import IEEE, ROMAN, _font
 
 
@@ -127,13 +128,10 @@ class Classic(IEEE):
         self._leave_wide()
         super().bullets(items, 10)
 
-    def equation(self, text):
+    def equation(self, xml):
         self._leave_wide()
         self.eq += 1
-        p = self._p("Equation"); p.paragraph_format.space_before = Pt(3)
-        self._rich(p, "\t" + text); _font(p.add_run(f"\t({self.eq})"), 10)
-        for r in p.runs[:-1]:
-            r.italic = True
+        omml.numbered(self.doc, xml, self.eq, 3.45)
         return self.eq
 
     # ------------------------------------------------------------------ floats
@@ -161,11 +159,14 @@ class Classic(IEEE):
         self._wide_on(wide)
         super().table(title, header, rows, widths, note, size)
         t = self.doc.tables[-1]
-        lay = OxmlElement("w:tblLayout"); lay.set(qn("w:type"), "fixed"); t._tbl.tblPr.append(lay)
-        for c, w in enumerate(widths):
-            t.columns[c].width = Inches(w)
+        k = min(1.0, (7.2 if wide else 3.45) / sum(widths))
+        omml.set_table(t, [w * k for w in widths]); omml.keep_table(t, bool(note) and not wide)
         self._wide_off(wide)
         return self.tab
+
+    def save(self, path):
+        omml.tidy(self.doc.element); omml.tidy(self.doc.styles.element)
+        super().save(path)
 
     def references(self, refs):
         self._leave_wide()

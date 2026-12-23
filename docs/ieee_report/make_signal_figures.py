@@ -62,7 +62,7 @@ def fig_more(extra):
     windows on Fp1 with the clean truth."""
     t = np.arange(1024) / FS
     rows = [("osf_H", "Sideways", 0), ("osf_V", "Vertical", 1), ("osf_B", "Blink", 1), ("klados", "Klados †", None)]
-    fig, ax = plt.subplots(len(rows), 2, figsize=(7.16, 5.4), sharex=True)
+    fig, ax = plt.subplots(len(rows), 2, figsize=(7.16, 4.5), sharex=True)
     for i, (key, title, ei) in enumerate(rows):
         for j, w in enumerate(extra["none"][key][:2]):
             a = ax[i, j]; x = np.array(w["x"]); y = np.array(w["y"])
@@ -73,8 +73,7 @@ def fig_more(extra):
                 ch = F7 if np.abs(x[F7] - y[F7]).max() >= np.abs(x[F8] - y[F8]).max() else F8
                 eog = np.array(w["eog"])[ei]
                 r0 = abs(np.corrcoef(x[ch], eog)[0, 1]); r1 = abs(np.corrcoef(y[ch], eog)[0, 1])
-                a.text(0.99, 0.95, f"|r| with EOG {r0:.2f} → {r1:.2f}", transform=a.transAxes, ha="right", va="top",
-                       fontsize=6.2, bbox=dict(fc="white", ec="none", alpha=0.8, pad=1))
+                a.set_title(f"|r| with EOG {r0:.2f} → {r1:.2f}", loc="right", fontsize=6.5)
                 lab = f"{title}, window {j + 1}, {NAMES[ch]}"
             for s0, s1 in removal_spans(x[ch], y[ch]):
                 a.axvspan(s0, s1, color=C["shade"], alpha=0.35, lw=0)
@@ -109,8 +108,8 @@ def removal_spans(x, y, min_uv=5.0, frac=0.2, smooth=0.25):
 
 def fig_osf(ex):
     t = np.arange(1024) / FS
-    fig = plt.figure(figsize=(7.16, 6.0))
-    gs = fig.add_gridspec(len(COND) * 3, 2, height_ratios=[3, 1, 0.5] * len(COND), hspace=0.08, wspace=0.12)
+    fig = plt.figure(figsize=(7.16, 4.4))
+    gs = fig.add_gridspec(len(COND) * 3, 2, height_ratios=[3, 1, 1.15] * len(COND), hspace=0.08, wspace=0.12)
     for r, (key, title, eog_i) in enumerate(COND):
         e0 = ex["none"][key]
         x = np.array(e0["x"]); eog = np.array(e0["eog"])[eog_i]
@@ -126,9 +125,7 @@ def fig_osf(ex):
             axe.text(0.005, 0.85, "HEOG" if eog_i == 0 else "VEOG", transform=axe.transAxes, fontsize=6.5, color=C["eog"],
                      va="top")
             r_b = abs(np.corrcoef(x[ch], eog)[0, 1]); r_n = abs(np.corrcoef(yn, eog)[0, 1])
-            ax.text(0.99, 0.96, f"|r| with EOG: {r_b:.2f} → {r_n:.2f}",
-                    transform=ax.transAxes, ha="right", va="top", fontsize=6.3,
-                    bbox=dict(fc="white", ec="none", alpha=0.8, pad=1))
+            ax.set_title(f"|r| with EOG {r_b:.2f} → {r_n:.2f}", loc="right", fontsize=6.5)
             ax.set_title(f"{title}, {NAMES[ch]}", loc="left", fontsize=7.5, fontweight="bold")
             if np.abs(x[ch] - yn).max() < 0.5:
                 ax.text(0.01, 0.04, "output = input (nothing removed)", transform=ax.transAxes, fontsize=6.5,
@@ -144,7 +141,7 @@ def fig_osf(ex):
     h, l = fig.axes[0].get_legend_handles_labels()
     h.append(plt.Rectangle((0, 0), 1, 1, color=C["shade"], alpha=0.35)); l.append("removal active (no EOG)")
     fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.995), fontsize=7)
-    fig.subplots_adjust(top=0.92)
+    fig.subplots_adjust(top=0.895)
     savefig(fig, "rf_sig_osf")
 
 
@@ -152,7 +149,7 @@ def fig_rest(ex, r):
     e = ex["none"]["osf_rest"]; x = np.array(e["x"]); y = np.array(e["y"]); m = np.array(e["mask"])
     t = np.arange(1024) / FS
     fig = plt.figure(figsize=(7.16, 2.2))
-    gs = fig.add_gridspec(1, 3, width_ratios=[1.6, 1, 1.15], wspace=0.35)
+    gs = fig.add_gridspec(1, 3, width_ratios=[1.6, 1, 1.15], wspace=0.5)
     ax = fig.add_subplot(gs[0])
     for k, (ch, off) in enumerate(((F7, 0), (F8, -30))):
         ax.plot(t, x[ch] + off, color=C["before"], lw=1.6, alpha=0.55, label="before" if k == 0 else None)
@@ -197,14 +194,15 @@ def fig_klados(ex):
         b.set_xlabel("Time (s)")
         if col == 0:
             a.set_ylabel("µV"); b.set_ylabel("ŝ − s (µV)")
-    ax[0, 0].legend(fontsize=6.3, ncol=3, loc="upper left")
-    fig.tight_layout(h_pad=0.4)
+    h, l = ax[0, 0].get_legend_handles_labels()
+    fig.legend(h, l, fontsize=7, ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout(h_pad=0.4, rect=(0, 0, 1, 0.94))
     savefig(fig, "rf_sig_klados")
 
 
 def fig_compare(ex, cn):
     t = np.arange(1024) / FS
-    fig, ax = plt.subplots(1, 2, figsize=(7.16, 2.1), sharey=False)
+    fig, ax = plt.subplots(1, 2, figsize=(7.16, 2.3), sharey=False)
     for a, (key, ch, title, eog_i) in zip(ax, (("osf_H", F8, "Horizontal, F8", 0), ("osf_B", F7, "Blink, F7", 1))):
         x = np.array(ex["none"][key]["x"])[ch]; y = np.array(ex["none"][key]["y"])[ch]
         yc = np.array(cn[key]["y"])[ch]; eog = np.array(ex["none"][key]["eog"])[eog_i]
@@ -213,7 +211,8 @@ def fig_compare(ex, cn):
         a.plot(t, yc, color=C["cnn"], lw=0.8, label=f"CNN-LSTM (|r| {r_(yc):.2f})")
         a.plot(t, y, color=C["none"], lw=0.9, label=f"SuperFrontalGAN (|r| {r_(y):.2f})")
         a.set_title(f"{title}, no EOG at inference", loc="left"); a.set_xlabel("Time (s)")
-        a.legend(fontsize=6.3, loc="upper right")
+        a.legend(fontsize=6.3, loc="upper center", bbox_to_anchor=(0.5, -0.3), ncol=3, columnspacing=1.0,
+                 handlelength=1.5)
     ax[0].set_ylabel("µV")
     fig.tight_layout(w_pad=1.5)
     savefig(fig, "rf_sig_compare")

@@ -13,7 +13,11 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
 
+import omml
+
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV"]
+
+TEXT_W, COL_W = 6.95, 3.32          # inches: full text width and one column of the template (with a hair of slack)
 
 
 class Paper:
@@ -76,7 +80,7 @@ class Paper:
 
     # ----------------------------------------------------------------------- body
     def h1(self, text):
-        self._p("H1_List (No Space)" if self.first_h1 else "H1_List (Space)", text.upper())
+        self._p("H1_List (No Space)" if self.first_h1 else "H1_List (Space)", text.upper()).paragraph_format.keep_with_next = True
         self.first_h1 = False; self.first_h2 = True
 
     def h2(self, text):
@@ -86,11 +90,18 @@ class Paper:
         num = OxmlElement("w:numPr"); il = OxmlElement("w:ilvl"); il.set(qn("w:val"), "0")
         ni = OxmlElement("w:numId"); ni.set(qn("w:val"), "0"); num.append(il); num.append(ni)
         p._p.get_or_add_pPr().insert(1, num)
+        if not self._wide_before():      # LibreOffice moves a wide float to a new page when the heading after it is kept
+            p.paragraph_format.keep_with_next = True
         self.h2n += 1
         self.first_h2 = False
 
+    def _wide_before(self):
+        """True when the paragraph before the last one closes a wide figure or table section."""
+        prev = self.doc.paragraphs[-1]._p.getprevious()
+        return prev is not None and prev.find(qn("w:pPr") + "/" + qn("w:sectPr")) is not None
+
     def h3(self, text):
-        self._p("H3", text)
+        self._p("H3", text).paragraph_format.keep_with_next = True
 
     def para(self, text, first=False):
         return self._p("PARA" if first else "PARA_Indent", text)
@@ -100,35 +111,20 @@ class Paper:
             p = self._p("PARA_Indent", "• " + it)
             p.paragraph_format.left_indent = Inches(0.15); p.paragraph_format.first_line_indent = Inches(-0.1)
 
-    def equation(self, text):
+    def equation(self, xml):
         self.eq += 1
-        p = self._p("Equation")
-        self._rich(p, "\t" + text); p.add_run(f"\t({self.eq})")
+        omml.numbered(self.doc, xml, self.eq, COL_W)
         return self.eq
 
     def figure(self, path, caption, width=3.45, wide=False):
         if wide:
             self._section_break(self.sect_final)
-        if wide:
-            # A wide figure and its caption sit in one borderless, unsplittable table cell, so they move to a new page
-            # together; as loose paragraphs after a section break, LibreOffice drew the caption over the picture.
-            t = self.doc.add_table(rows=1, cols=1); t.alignment = WD_TABLE_ALIGNMENT.CENTER; t.autofit = False
-            trPr = t.rows[0]._tr.get_or_add_trPr(); cs = OxmlElement("w:cantSplit"); trPr.append(cs)
-            mar = OxmlElement("w:tblCellMar")
-            for side in ("left", "right"):
-                m = OxmlElement(f"w:{side}"); m.set(qn("w:w"), "0"); m.set(qn("w:type"), "dxa"); mar.append(m)
-            t._tbl.tblPr.append(mar)
-            cell = t.cell(0, 0); cell.width = Inches(width)
-            p = cell.paragraphs[0]; p.style = self.doc.styles["Figure Caption"]
-            cap = cell.add_paragraph(style="Fig Caption"); self._rich(cap, caption)
-        else:
-            p = self.doc.add_paragraph(style="Figure Caption")
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p = self.doc.add_paragraph(style="Figure Caption"); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.keep_with_next = True; p.paragraph_format.space_before = Pt(6)
-        p.paragraph_format.line_spacing = 1.0
-        p.add_run().add_picture(str(path), width=Inches(width))
-        if not wide:
-            self._p("Fig Caption", caption)
+        # never wider than the text area: LibreOffice and Word clip the right edge or misplace the caption otherwise
+        p.add_run().add_picture(str(path), width=Inches(min(width, TEXT_W if wide else COL_W)))
+        c = self._p("Fig Caption", caption)
+        c.paragraph_format.space_before = Pt(4); c.paragraph_format.space_after = Pt(8)
         self.fig += 1
         if wide:
             self._section_break(self.sect_one)
@@ -138,30 +134,32 @@ class Paper:
         if wide:
             self._section_break(self.sect_final)
         self.tab += 1
-        p = self._p("Table Title", f"TABLE {ROMAN[self.tab - 1]}"); p.paragraph_format.keep_with_next = True
-        p = self._p("Table Title", title.upper()); p.paragraph_format.keep_with_next = True
+        # number and title in one paragraph, so a page break can never come between them
+        p = self._p("Table Title", f"TABLE {ROMAN[self.tab - 1]}"); p.runs[-1].add_break(); self._rich(p, title.upper())
+        p.paragraph_format.keep_with_next = True; p.paragraph_format.space_before = Pt(8)
+        p.paragraph_format.space_after = Pt(3)
         t = self.doc.add_table(rows=1 + len(rows), cols=len(header)); t.alignment = WD_TABLE_ALIGNMENT.CENTER
         t.autofit = False
-        for c, w in enumerate(widths):
-            t.columns[c].width = Inches(w)
-        tblW = t._tbl.tblPr.find(qn("w:tblW"))
-        if tblW is None:
-            tblW = OxmlElement("w:tblW"); t._tbl.tblPr.append(tblW)
-        tblW.set(qn("w:w"), str(int(sum(widths) * 1440))); tblW.set(qn("w:type"), "dxa")
-        lay = OxmlElement("w:tblLayout"); lay.set(qn("w:type"), "fixed"); t._tbl.tblPr.append(lay)
+        k = min(1.0, (TEXT_W if wide else COL_W) / sum(widths))
+        omml.set_table(t, [w * k for w in widths])
         for r, vals in enumerate([header] + rows):
             for c, v in enumerate(vals):
-                cell = t.cell(r, c); cell.width = Inches(widths[c])
-                cp = cell.paragraphs[0]; cp.style = self.doc.styles["Normal"]
+                cp = t.cell(r, c).paragraphs[0]; cp.style = self.doc.styles["Normal"]
                 cp.alignment = WD_ALIGN_PARAGRAPH.LEFT if c == 0 else WD_ALIGN_PARAGRAPH.CENTER
                 cp.paragraph_format.space_after = Pt(0); cp.paragraph_format.space_before = Pt(0)
-                txt = str(v); bold = r == 0 or txt.startswith("**")
-                run = cp.add_run(txt.strip("*")); run.font.size = Pt(size); run.bold = bold
+                txt = str(v)
+                self._rich(cp, txt.strip("*"), size)
+                if r == 0 or txt.startswith("**"):
+                    for run in cp.runs:
+                        run.bold = True
         self._rules(t)
+        omml.keep_table(t, bool(note) and not wide)
         if note:
-            n = self._p("Normal"); self._rich(n, note, 7); n.paragraph_format.space_after = Pt(6)
+            n = self._p("Normal"); self._rich(n, note, 7)
+            n.paragraph_format.space_before = Pt(2); n.paragraph_format.space_after = Pt(8)
         else:
-            self.doc.add_paragraph().paragraph_format.space_after = Pt(2)
+            n = self.doc.add_paragraph(); n.paragraph_format.space_after = Pt(0)
+            n.paragraph_format.line_spacing = Pt(8)
         if wide:
             self._section_break(self.sect_one)
         return self.tab
@@ -192,4 +190,32 @@ class Paper:
             for o in pPr.findall(qn("w:outlineLvl")):
                 pPr.remove(o)
             o = OxmlElement("w:outlineLvl"); o.set(qn("w:val"), str(lvl)); pPr.append(o)
+        # "FIGURE n." followed by a space; the template's tab leaves a wide gap from Fig. 10 on
+        for lvl in self.doc.part.numbering_part.element.iter(qn("w:lvl")):
+            st = lvl.find(qn("w:pStyle"))
+            if st is not None and st.get(qn("w:val")) == "FigCaption":
+                suff = OxmlElement("w:suff"); suff.set(qn("w:val"), "space"); st.addnext(suff)
+                tabs = lvl.find(qn("w:pPr")).find(qn("w:tabs"))
+                if tabs is not None:
+                    lvl.find(qn("w:pPr")).remove(tabs)
+        # the template types page numbers as plain digits; make them live PAGE fields
+        for rel in self.doc.part.rels.values():
+            if rel.reltype.endswith("/footer"):
+                for t in list(rel.target_part.element.iter(qn("w:t"))):
+                    if (t.text or "").strip().isdigit():
+                        r = t.getparent(); r.remove(t); prev = r
+                        for kind in ("begin", "instr", "separate", "text", "end"):
+                            n = OxmlElement("w:r")
+                            if r.rPr is not None:
+                                n.append(copy.deepcopy(r.rPr))
+                            if kind == "instr":
+                                e = OxmlElement("w:instrText"); e.text = " PAGE "
+                            elif kind == "text":
+                                e = OxmlElement("w:t"); e.text = "1"
+                            else:
+                                e = OxmlElement("w:fldChar"); e.set(qn("w:fldCharType"), kind)
+                            n.append(e); prev.addnext(n); prev = n
+                    elif "2017" in (t.text or ""):
+                        t.text = t.text.replace("2017", "2026")
+        omml.tidy(self.doc.element); omml.tidy(self.doc.styles.element)
         self.doc.save(str(path))

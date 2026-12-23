@@ -246,7 +246,7 @@ def fig_vmd_example(klados_dir):
         a.set_ylabel(lab, rotation=0, ha="right", va="center", fontsize=7)
         a.set_yticks([]); a.spines["left"].set_visible(False)
         a.set_ylim(-np.abs(x).max() * 1.05, np.abs(x).max() * 1.05)
-    ax[0].text(1.0, 0.95, "red: contaminated, black: clean s", transform=ax[0].transAxes, ha="right", va="top", fontsize=6.5)
+    ax[0].text(1.0, 1.04, "red: contaminated x, grey: clean s", transform=ax[0].transAxes, ha="right", va="bottom", fontsize=6.5)
     ax[-1].set_xlabel("Time (s)")
     fig.subplots_adjust(hspace=0.15)
     savefig(fig, "rf_vmd_example")
@@ -258,7 +258,7 @@ def fig_autovmd(r):
     Ks = sorted({v["K"] for v in tab.values()}); al = sorted({v["alpha"] for v in tab.values()})
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(WIDE, 2.2))
     marks = ["o", "s", "^", "D", "v", "P", "*"]
-    lone = []
+    lone = []; last = 9.0
     for i, K in enumerate(Ks):
         pts = sorted((v["alpha"], v["J"], v["cap_rate"] <= .05 and v["residual"] <= .05) for v in tab.values() if v["K"] == K)
         col = plt.cm.viridis(i / max(len(Ks) - 1, 1))
@@ -266,21 +266,23 @@ def fig_autovmd(r):
         for a_, j, ok in pts:
             a1.plot(a_, j, marks[i % 7], ms=4, mfc=col if ok else "white", mec=col, mew=0.9)
         if len(pts) > 1 and pts[-1][0] == max(al):
-            a1.text(pts[-1][0] * 1.12, pts[-1][1], f"K = {K}", va="center", fontsize=6.5, color=col)
+            ylab = min(pts[-1][1] + 0.03, last - 0.075); last = ylab              # keep the labels apart
+            a1.text(pts[-1][0] * 1.12, ylab, f"K = {K}", va="center", fontsize=6.5, color=col)
         else:
             lone.append(K)
     a1.annotate("selected: K = 3, α = 500", (win["alpha"], win["J"]), (win["alpha"] * 1.25, 0.8),
                 fontsize=6.5, arrowprops=dict(arrowstyle="-", lw=0.6))
-    a1.set_xscale("log"); a1.set_xlabel("Bandwidth penalty α"); a1.set_ylabel("Score J = capture − false")
+    a1.set_xscale("log"); a1.set_xlabel("Bandwidth penalty α"); a1.set_ylabel("Score J")
     if lone:
-        a1.text(2000, 0.06, "K = " + ", ".join(map(str, lone)), ha="center", fontsize=6.5)
+        a1.text(1650, -0.02, "K = " + ", ".join(map(str, lone)), ha="right", va="center", fontsize=6.5)
+    a1.set_xticks(al); a1.set_xticklabels([f"{a:g}" for a in al]); a1.minorticks_off()
     a1.set_ylim(-0.08, 0.88); a1.set_xlim(None, max(al) * 1.6); a1.set_title("(a) autoVMD score per setting (open: excluded)", loc="left")
     for v in tab.values():
         ok = v["cap_rate"] <= .05 and v["residual"] <= .05
         a2.plot(v["false_rest"], v["capture"], "o" if ok else "x", ms=4, mfc="#4E79A7" if ok else "none",
                 mec="#4E79A7" if ok else "#E15759", mew=0.8, color="#E15759")
     a2.plot(win["false_rest"], win["capture"], "o", ms=9, mfc="none", mec="#E15759", mew=1.4)
-    a2.set_xlabel("False: calm EEG energy flagged (rest trials)"); a2.set_ylabel("Capture: eye energy in eye modes")
+    a2.set_xlabel("False: calm EEG energy flagged (rest trials)"); a2.set_ylabel("Capture: eye energy found")
     a2.set_title("(b) Eye capture against brain cost (x: excluded)", loc="left")
     fig.tight_layout(w_pad=2)
     savefig(fig, "rf_autovmd")
@@ -339,12 +341,13 @@ def fig_osf(r):
             *[(MN[m], m, "none") for m in NEW], ("CNN-LSTM", "cnn", "none"), ("SuperFrontalGAN", "final", "none")]
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(WIDE, 2.8), gridspec_kw=dict(width_ratios=[1.4, 1]))
     vals = {c: [r.osf(m, f"corr_{k}", md) for _, m, md in meth] for c, k in (("horizontal", "H"), ("vertical", "V"), ("blink", "B"))}
-    _bars(a1, [n for n, _, _ in meth], list(vals), vals, ylabel="|r| with EOG (eye left, lower better)", label_rot=35,
+    _bars(a1, [n for n, _, _ in meth], list(vals), vals, ylabel="|r| with EOG (lower is better)", label_rot=35,
           colors=["#4E79A7", "#F28E2B", "#E15759"])
-    a1.legend(loc="upper right"); a1.set_title("(a) Eye signal left (no EOG)", loc="left")
+    a1.legend(loc="lower right", bbox_to_anchor=(1.0, 0.99), ncol=3, columnspacing=1.0, handlelength=1.4)
+    a1.set_title("(a) Eye signal left", loc="left")
     vals = {"rest change": [r.osf(m, "rest_change", md) for _, m, md in meth],
             "rest |r| with EOG": [r.osf(m, "rest_corr_max", md) for _, m, md in meth]}
-    _bars(a2, [n for n, _, _ in meth], list(vals), vals, ylabel="Rest trials", label_rot=50, colors=["#76B7B2", "#B07AA1"])
+    _bars(a2, [n for n, _, _ in meth], list(vals), vals, ylabel="Rest change, rest |r|", label_rot=50, colors=["#76B7B2", "#B07AA1"])
     a2.set_ylim(0, 1.0); a2.legend(loc="upper left", ncol=2, fontsize=6.0); a2.set_title("(b) Rest trials (preservation)", loc="left")
     fig.tight_layout(w_pad=1.5)
     savefig(fig, "rf_osf")
@@ -515,8 +518,8 @@ def fig_cost(r):
         a1.text(t * 1.08, y, f"{t:.0f}", va="center", fontsize=5.8); a2.text(max(c, 0.05) * 1.15, y, f"{c:.2g}", va="center", fontsize=5.8)
     a1.set_yticks(ys); a1.set_yticklabels([MN[m] for m, _, _ in rows]); a1.set_xscale("log"); a2.set_xscale("log")
     a1.set_xlim(50, 12000); a2.set_xlim(0.02, 400)
-    a1.set_xlabel("ms per window (CPU)"); a2.set_xlabel("Clean EEG change (%)")
-    a1.set_title("(a) Run time", loc="left"); a2.set_title("(b) Damage", loc="left")
+    a1.set_xlabel("ms per window"); a2.set_xlabel("Change (%)")
+    a1.set_title("(a) Run time", loc="left"); a2.set_title("(b) Clean EEG", loc="left")
     fig.tight_layout(w_pad=0.6)
     savefig(fig, "rf_cost")
 
@@ -544,17 +547,18 @@ def fig_asr_k(r):
     if not r.wh:
         return
     W = r.wh["rows"]; ks = [10, 15, 20, 30]; ci = r.wh["clean_input_change"]
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(COL, 2.1))
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(COL, 2.5))
     a1.plot(ks, [W[f"ASR k={k} whole head (all 19 ch)"]["whole"]["snr"] for k in ks], "o-", color="#E15759", ms=4, label="ASR, whole head")
     for md, col, lab in (("none", "#4E79A7", "regional, no EOG"), ("est", "#B07AA1", "regional, est. EOG")):
         a1.plot(ks, [W[f"SF-GAN [{md}] + ASR k={k} back"]["whole"]["snr"] for k in ks], "o-", color=col, ms=4, label=lab)
-    a1.set_xlabel("ASR cutoff k"); a1.set_ylabel("Whole-head SNR (dB)"); a1.set_ylim(5, 16.5); a1.legend(fontsize=5.0, loc="upper left", ncol=2)
+    a1.set_xlabel("ASR cutoff k"); a1.set_ylabel("Whole-head SNR (dB)"); a1.set_ylim(5, 12)
+    a1.legend(fontsize=6, loc="upper center", bbox_to_anchor=(0.45, -0.3))
     a1.set_title("(a) SNR", loc="left")
     a2.plot(ks, [100 * ci[f"ASR k={k} front"] for k in ks], "o-", color="#E15759", ms=4, label="ASR, front")
     a2.plot(ks, [100 * ci[f"ASR k={k} back"] for k in ks], "s--", color="#F28E2B", ms=4, label="ASR, back")
     a2.axhline(100 * r.clean_input("cv")[0], color="#4E79A7", lw=1.2, label="SuperFrontalGAN, front")
-    a2.set_xlabel("ASR cutoff k"); a2.set_ylabel("Clean EEG change (%)"); a2.legend(fontsize=5.3, loc="upper right")
-    a2.set_title("(b) Clean EEG change", loc="left")
+    a2.set_xlabel("ASR cutoff k"); a2.set_ylabel("Clean EEG change (%)"); a2.legend(fontsize=6, loc="upper center", bbox_to_anchor=(0.45, -0.3))
+    a2.set_title("(b) Clean EEG", loc="left"); a1.set_xticks(ks); a2.set_xticks(ks); a2.set_ylim(0, None)
     fig.tight_layout(w_pad=0.8)
     savefig(fig, "rf_asr_k")
 
@@ -852,17 +856,15 @@ def fig_klcorr():
         a.plot(h, v, shape, ms=6.5 if big else 5, color=col(n), mec="white", mew=0.5, zorder=6 if big else 4)
         if m in ("raw", "ica_iclabel", "vme_gmetv", "vmd_plain", "svmd_fcm") or (m == "cnnlstm" and t == "none"):
             lab = n.replace(", no EOG", "")
-            off, ha = {"raw": ((-6, -2), "right"), "ica_iclabel": ((-6, -3), "right"), "vme_gmetv": ((-6, 2), "right"),
-                       "vmd_plain": ((5, 3), "left"), "svmd_fcm": ((5, -7), "left"), "cnnlstm": ((-6, 2), "right")}[m]
+            off, ha = {"raw": ((6, -2), "left"), "ica_iclabel": ((-6, -3), "right"), "vme_gmetv": ((-6, 2), "right"),
+                       "vmd_plain": ((5, 3), "left"), "svmd_fcm": ((5, -7), "left"), "cnnlstm": ((6, -2), "left")}[m]
             a.annotate(lab, (h, v), xytext=off, textcoords="offset points", fontsize=5.8, color=col(n), ha=ha)
     a.annotate("SuperFrontalGAN", (M["sfgan_r3c"]["none_always"]["corr_H"], M["sfgan_r3c"]["none_always"]["corr_V"]),
                xytext=(7, -3), textcoords="offset points", fontsize=6.2, color=OURS, fontweight="bold")
-    a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(0.005, 0.8); a.set_ylim(0.005, 0.9)
+    a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(0.005, 2.5); a.set_ylim(0.005, 1.0)
     a.set_xlabel("|r| with HEOG"); a.set_ylabel("|r| with VEOG")
     a.set_title("(a) Eye correlation left (log scale)", loc="left")
     from matplotlib.lines import Line2D
-    a.legend(handles=[Line2D([], [], ls="", marker=v, color="#555555", label=k) for k, v in mk.items()],
-             fontsize=5.6, loc="lower right", handletextpad=0.2, borderaxespad=0.2)
     # ---- (b) HEOG and VEOG gap to the floor per method (dumbbell), sorted by mean |gap|
     d = []
     for n, m, t in rows:
