@@ -2,60 +2,60 @@
  "note": "held-out, 53 recordings, 477 windows; mean over recordings (9 windows each); k picked on validation per fold",
  "raw": {
   "raw": {
-   "frontal": -0.469,
-   "back": 11.453,
-   "whole": 7.061,
+   "frontal": -0.469260147438859,
+   "back": 11.453466226469796,
+   "whole": 7.0608829510099484,
    "rows": [
     "raw"
    ]
   },
   "whole_head": {
    "EOG regression [est]": {
-    "frontal": 6.543,
-    "back": 14.607,
-    "whole": 11.636,
+    "frontal": 6.543083091951766,
+    "back": 14.60670348833192,
+    "whole": 11.635896012468159,
     "rows": [
      "EOG regression [est] whole head"
     ]
    },
    "gated EOG regression [est]": {
-    "frontal": 6.279,
-    "back": 15.106,
-    "whole": 11.854,
+    "frontal": 6.278813434097002,
+    "back": 15.105988754416412,
+    "whole": 11.85387145348315,
     "rows": [
      "gated EOG regression [est] whole head"
     ]
    },
    "EOG regression [real]": {
-    "frontal": 16.351,
-    "back": 19.075,
-    "whole": 18.071,
+    "frontal": 16.350992832543714,
+    "back": 19.07492779785732,
+    "whole": 18.07137296784599,
     "rows": [
      "EOG regression [real] whole head"
     ]
    },
    "ASR": {
-    "frontal": 1.619,
-    "back": 11.231,
-    "whole": 7.69,
+    "frontal": 1.6190249008952446,
+    "back": 11.230873476784184,
+    "whole": 7.689666268960485,
     "rows": [
      "ASR k=15 whole head",
      "ASR k=30 whole head"
     ]
    },
    "gated ASR": {
-    "frontal": 2.229,
-    "back": 11.536,
-    "whole": 8.107,
+    "frontal": 2.22898424346492,
+    "back": 11.535658746395471,
+    "whole": 8.106884065664039,
     "rows": [
      "gated ASR k=15 whole head",
      "gated ASR k=30 whole head"
     ]
    },
    "Juggler ASR": {
-    "frontal": 2.821,
-    "back": 11.612,
-    "whole": 8.373,
+    "frontal": 2.820516717040314,
+    "back": 11.611590466409359,
+    "whole": 8.372773728280697,
     "rows": [
      "Juggler ASR k=15 whole head",
      "Juggler ASR k=20 whole head",
@@ -63,69 +63,69 @@
     ]
    },
    "gated Juggler ASR": {
-    "frontal": 3.496,
-    "back": 11.56,
-    "whole": 8.589,
+    "frontal": 3.4964991535218255,
+    "back": 11.560357678611323,
+    "whole": 8.589462316261148,
     "rows": [
      "gated Juggler ASR k=10 whole head",
      "gated Juggler ASR k=15 whole head"
     ]
    },
    "ASR (clean_rawdata)": {
-    "frontal": 2.778,
-    "back": 10.826,
-    "whole": 7.861,
+    "frontal": 2.778321827638824,
+    "back": 10.826116480917301,
+    "whole": 7.861139546025474,
     "rows": [
      "ASR (clean_rawdata) k=15 whole head"
     ]
    },
    "gated ASR (clean_rawdata)": {
-    "frontal": 2.806,
-    "back": 11.517,
-    "whole": 8.307,
+    "frontal": 2.805580421719911,
+    "back": 11.516922923753846,
+    "whole": 8.307480892201639,
     "rows": [
      "gated ASR (clean_rawdata) k=15 whole head"
     ]
    },
    "rASR": {
-    "frontal": 0.944,
-    "back": 10.943,
-    "whole": 7.259,
+    "frontal": 0.9440867980274389,
+    "back": 10.942626782183376,
+    "whole": 7.2589542584599185,
     "rows": [
      "rASR k=10 whole head",
      "rASR k=20 whole head"
     ]
    },
    "gated rASR": {
-    "frontal": 1.312,
-    "back": 11.632,
-    "whole": 7.83,
+    "frontal": 1.312265486228016,
+    "back": 11.631806202654568,
+    "whole": 7.829870243117495,
     "rows": [
      "gated rASR k=10 whole head",
      "gated rASR k=15 whole head"
     ]
    },
    "rASR-windowed": {
-    "frontal": 2.76,
-    "back": 10.742,
-    "whole": 7.801,
+    "frontal": 2.7597765739796296,
+    "back": 10.741753915570817,
+    "whole": 7.80102520506337,
     "rows": [
      "rASR-windowed k=15 whole head"
     ]
    },
    "gated rASR-windowed": {
-    "frontal": 2.873,
-    "back": 11.284,
-    "whole": 8.185,
+    "frontal": 2.872644016202891,
+    "back": 11.284226925867909,
+    "whole": 8.185222503149285,
     "rows": [
      "gated rASR-windowed k=10 whole head",
      "gated rASR-windowed k=15 whole head"
     ]
    },
    "Adaptive ASR": {
-    "frontal": 1.998,
-    "back": 11.526,
-    "whole": 8.016,
+    "frontal": 1.9981427208151457,
+    "back": 11.526410885576931,
+    "whole": 8.015996343684646,
     "rows": [
      "Adaptive ASR k=15 whole head",
      "Adaptive ASR k=20 whole head",
@@ -133,26 +133,26 @@
     ]
    },
    "gated Adaptive ASR": {
-    "frontal": 2.239,
-    "back": 11.842,
-    "whole": 8.304,
+    "frontal": 2.2389673745294787,
+    "back": 11.842049004896632,
+    "whole": 8.304071614202464,
     "rows": [
      "gated Adaptive ASR k=15 whole head",
      "gated Adaptive ASR k=20 whole head"
     ]
    },
    "E-ASR": {
-    "frontal": 2.021,
-    "back": 10.482,
-    "whole": 7.365,
+    "frontal": 2.0209351664865918,
+    "back": 10.482222656034073,
+    "whole": 7.364906095108896,
     "rows": [
      "E-ASR k=17 whole head"
     ]
    },
    "gated E-ASR": {
-    "frontal": 1.979,
-    "back": 10.904,
-    "whole": 7.616,
+    "frontal": 1.9793644670467332,
+    "back": 10.90363051756373,
+    "whole": 7.615743002801572,
     "rows": [
      "gated E-ASR k=17 whole head"
     ]
@@ -161,17 +161,17 @@
   "regional": {
    "none": {
     "back unchanged": {
-     "frontal": 8.2,
-     "back": 11.453,
-     "whole": 10.255,
+     "frontal": 8.200213922644561,
+     "back": 11.453466226469796,
+     "whole": 10.254899807696072,
      "rows": [
       "SF-GAN [none] + back unchanged"
      ]
     },
     "EOG regression [est]": {
-     "frontal": 8.2,
-     "back": 14.607,
-     "whole": 12.246,
+     "frontal": 8.200213922644561,
+     "back": 14.60670348833192,
+     "whole": 12.246417972276795,
      "rows": [
       "SF-GAN [none] + EOG regression [est] back"
      ],
@@ -183,9 +183,9 @@
      }
     },
     "gated EOG regression [est]": {
-     "frontal": 8.2,
-     "back": 15.106,
-     "whole": 12.562,
+     "frontal": 8.200213922644561,
+     "back": 15.105988754416412,
+     "whole": 12.561755954094654,
      "rows": [
       "SF-GAN [none] + gated EOG regression [est] back"
      ],
@@ -197,9 +197,9 @@
      }
     },
     "EOG regression [real]": {
-     "frontal": 8.2,
-     "back": 19.075,
-     "whole": 15.068,
+     "frontal": 8.200213922644561,
+     "back": 19.07492779785732,
+     "whole": 15.06845441854225,
      "rows": [
       "SF-GAN [none] + EOG regression [real] back"
      ],
@@ -211,9 +211,9 @@
      }
     },
     "ASR": {
-     "frontal": 8.2,
-     "back": 11.418,
-     "whole": 10.232,
+     "frontal": 8.200213922644561,
+     "back": 11.417819104104671,
+     "whole": 10.232385671363687,
      "rows": [
       "SF-GAN [none] + ASR k=20 back",
       "SF-GAN [none] + ASR k=30 back"
@@ -226,9 +226,9 @@
      }
     },
     "gated ASR": {
-     "frontal": 8.2,
-     "back": 11.69,
-     "whole": 10.404,
+     "frontal": 8.200213922644561,
+     "back": 11.690055298355391,
+     "whole": 10.404324396601263,
      "rows": [
       "SF-GAN [none] + gated ASR k=20 back",
       "SF-GAN [none] + gated ASR k=30 back"
@@ -241,9 +241,9 @@
      }
     },
     "Juggler ASR": {
-     "frontal": 8.2,
-     "back": 11.778,
-     "whole": 10.46,
+     "frontal": 8.200213922644561,
+     "back": 11.77800829905384,
+     "whole": 10.459873775266251,
      "rows": [
       "SF-GAN [none] + Juggler ASR k=15 back",
       "SF-GAN [none] + Juggler ASR k=20 back",
@@ -257,9 +257,9 @@
      }
     },
     "gated Juggler ASR": {
-     "frontal": 8.2,
-     "back": 12.068,
-     "whole": 10.643,
+     "frontal": 8.200213922644561,
+     "back": 12.067720701109689,
+     "whole": 10.642850003152523,
      "rows": [
       "SF-GAN [none] + gated Juggler ASR k=15 back",
       "SF-GAN [none] + gated Juggler ASR k=20 back",
@@ -273,9 +273,9 @@
      }
     },
     "ASR (clean_rawdata)": {
-     "frontal": 8.2,
-     "back": 11.098,
-     "whole": 10.031,
+     "frontal": 8.200213922644561,
+     "back": 11.098192115999618,
+     "whole": 10.030516102628887,
      "rows": [
       "SF-GAN [none] + ASR (clean_rawdata) k=15 back",
       "SF-GAN [none] + ASR (clean_rawdata) k=20 back",
@@ -289,9 +289,9 @@
      }
     },
     "gated ASR (clean_rawdata)": {
-     "frontal": 8.2,
-     "back": 11.549,
-     "whole": 10.315,
+     "frontal": 8.200213922644561,
+     "back": 11.548977393024373,
+     "whole": 10.31522256023479,
      "rows": [
       "SF-GAN [none] + gated ASR (clean_rawdata) k=15 back",
       "SF-GAN [none] + gated ASR (clean_rawdata) k=20 back",
@@ -305,9 +305,9 @@
      }
     },
     "rASR": {
-     "frontal": 8.2,
-     "back": 10.943,
-     "whole": 9.932,
+     "frontal": 8.200213922644561,
+     "back": 10.942626782183376,
+     "whole": 9.932264444962987,
      "rows": [
       "SF-GAN [none] + rASR k=10 back",
       "SF-GAN [none] + rASR k=20 back"
@@ -320,9 +320,9 @@
      }
     },
     "gated rASR": {
-     "frontal": 8.2,
-     "back": 11.605,
-     "whole": 10.351,
+     "frontal": 8.200213922644561,
+     "back": 11.604895348818797,
+     "whole": 10.350539261440062,
      "rows": [
       "SF-GAN [none] + gated rASR k=10 back",
       "SF-GAN [none] + gated rASR k=20 back"
@@ -335,9 +335,9 @@
      }
     },
     "rASR-windowed": {
-     "frontal": 8.2,
-     "back": 11.151,
-     "whole": 10.064,
+     "frontal": 8.200213922644561,
+     "back": 11.150969761722493,
+     "whole": 10.063849197243744,
      "rows": [
       "SF-GAN [none] + rASR-windowed k=20 back",
       "SF-GAN [none] + rASR-windowed k=30 back"
@@ -350,9 +350,9 @@
      }
     },
     "gated rASR-windowed": {
-     "frontal": 8.2,
-     "back": 11.502,
-     "whole": 10.285,
+     "frontal": 8.200213922644561,
+     "back": 11.50156232995807,
+     "whole": 10.28527618804068,
      "rows": [
       "SF-GAN [none] + gated rASR-windowed k=15 back",
       "SF-GAN [none] + gated rASR-windowed k=20 back",
@@ -366,9 +366,9 @@
      }
     },
     "Adaptive ASR": {
-     "frontal": 8.2,
-     "back": 11.593,
-     "whole": 10.343,
+     "frontal": 8.200213922644561,
+     "back": 11.592855552457413,
+     "whole": 10.342935148275123,
      "rows": [
       "SF-GAN [none] + Adaptive ASR k=20 back",
       "SF-GAN [none] + Adaptive ASR k=30 back"
@@ -381,9 +381,9 @@
      }
     },
     "gated Adaptive ASR": {
-     "frontal": 8.2,
-     "back": 11.817,
-     "whole": 10.485,
+     "frontal": 8.200213922644561,
+     "back": 11.817429461569157,
+     "whole": 10.484771260675394,
      "rows": [
       "SF-GAN [none] + gated Adaptive ASR k=20 back",
       "SF-GAN [none] + gated Adaptive ASR k=30 back"
@@ -396,9 +396,9 @@
      }
     },
     "E-ASR": {
-     "frontal": 8.2,
-     "back": 10.482,
-     "whole": 9.641,
+     "frontal": 8.200213922644561,
+     "back": 10.482222656034073,
+     "whole": 9.641482758072188,
      "rows": [
       "SF-GAN [none] + E-ASR k=17 back"
      ],
@@ -410,9 +410,9 @@
      }
     },
     "gated E-ASR": {
-     "frontal": 8.2,
-     "back": 10.904,
-     "whole": 9.908,
+     "frontal": 8.200213922644561,
+     "back": 10.90363051756373,
+     "whole": 9.907635041002957,
      "rows": [
       "SF-GAN [none] + gated E-ASR k=17 back"
      ],
@@ -426,17 +426,17 @@
    },
    "est": {
     "back unchanged": {
-     "frontal": 8.566,
-     "back": 11.453,
-     "whole": 10.39,
+     "frontal": 8.566054704054347,
+     "back": 11.453466226469796,
+     "whole": 10.389683147646346,
      "rows": [
       "SF-GAN [est] + back unchanged"
      ]
     },
     "EOG regression [est]": {
-     "frontal": 8.566,
-     "back": 14.607,
-     "whole": 12.381,
+     "frontal": 8.566054704054347,
+     "back": 14.60670348833192,
+     "whole": 12.381201240251649,
      "rows": [
       "SF-GAN [est] + EOG regression [est] back"
      ],
@@ -448,9 +448,9 @@
      }
     },
     "gated EOG regression [est]": {
-     "frontal": 8.566,
-     "back": 15.106,
-     "whole": 12.697,
+     "frontal": 8.566054704054347,
+     "back": 15.105988754416412,
+     "whole": 12.696539285047999,
      "rows": [
       "SF-GAN [est] + gated EOG regression [est] back"
      ],
@@ -462,9 +462,9 @@
      }
     },
     "EOG regression [real]": {
-     "frontal": 8.566,
-     "back": 19.075,
-     "whole": 15.203,
+     "frontal": 8.566054704054347,
+     "back": 19.07492779785732,
+     "whole": 15.203237641532466,
      "rows": [
       "SF-GAN [est] + EOG regression [real] back"
      ],
@@ -476,9 +476,9 @@
      }
     },
     "ASR": {
-     "frontal": 8.566,
-     "back": 11.418,
-     "whole": 10.367,
+     "frontal": 8.566054704054347,
+     "back": 11.417819104104671,
+     "whole": 10.367169065295526,
      "rows": [
       "SF-GAN [est] + ASR k=20 back",
       "SF-GAN [est] + ASR k=30 back"
@@ -491,9 +491,9 @@
      }
     },
     "gated ASR": {
-     "frontal": 8.566,
-     "back": 11.69,
-     "whole": 10.539,
+     "frontal": 8.566054704054347,
+     "back": 11.690055298355391,
+     "whole": 10.539107673573044,
      "rows": [
       "SF-GAN [est] + gated ASR k=20 back",
       "SF-GAN [est] + gated ASR k=30 back"
@@ -506,9 +506,9 @@
      }
     },
     "Juggler ASR": {
-     "frontal": 8.566,
-     "back": 11.778,
-     "whole": 10.595,
+     "frontal": 8.566054704054347,
+     "back": 11.77800829905384,
+     "whole": 10.594657007253394,
      "rows": [
       "SF-GAN [est] + Juggler ASR k=15 back",
       "SF-GAN [est] + Juggler ASR k=20 back",
@@ -522,9 +522,9 @@
      }
     },
     "gated Juggler ASR": {
-     "frontal": 8.566,
-     "back": 12.068,
-     "whole": 10.778,
+     "frontal": 8.566054704054347,
+     "back": 12.067720701109689,
+     "whole": 10.777633235139668,
      "rows": [
       "SF-GAN [est] + gated Juggler ASR k=15 back",
       "SF-GAN [est] + gated Juggler ASR k=20 back",
@@ -538,9 +538,9 @@
      }
     },
     "ASR (clean_rawdata)": {
-     "frontal": 8.566,
-     "back": 11.098,
-     "whole": 10.165,
+     "frontal": 8.566054704054347,
+     "back": 11.098192115999618,
+     "whole": 10.165299406591451,
      "rows": [
       "SF-GAN [est] + ASR (clean_rawdata) k=15 back",
       "SF-GAN [est] + ASR (clean_rawdata) k=20 back",
@@ -554,9 +554,9 @@
      }
     },
     "gated ASR (clean_rawdata)": {
-     "frontal": 8.566,
-     "back": 11.549,
-     "whole": 10.45,
+     "frontal": 8.566054704054347,
+     "back": 11.548977393024373,
+     "whole": 10.450005855200425,
      "rows": [
       "SF-GAN [est] + gated ASR (clean_rawdata) k=15 back",
       "SF-GAN [est] + gated ASR (clean_rawdata) k=20 back",
@@ -570,9 +570,9 @@
      }
     },
     "rASR": {
-     "frontal": 8.566,
-     "back": 10.943,
-     "whole": 10.067,
+     "frontal": 8.566054704054347,
+     "back": 10.942626782183376,
+     "whole": 10.067047739928624,
      "rows": [
       "SF-GAN [est] + rASR k=10 back",
       "SF-GAN [est] + rASR k=20 back"
@@ -585,9 +585,9 @@
      }
     },
     "gated rASR": {
-     "frontal": 8.566,
-     "back": 11.605,
-     "whole": 10.485,
+     "frontal": 8.566054704054347,
+     "back": 11.604895348818797,
+     "whole": 10.485322745341175,
      "rows": [
       "SF-GAN [est] + gated rASR k=10 back",
       "SF-GAN [est] + gated rASR k=20 back"
@@ -600,9 +600,9 @@
      }
     },
     "rASR-windowed": {
-     "frontal": 8.566,
-     "back": 11.151,
-     "whole": 10.199,
+     "frontal": 8.566054704054347,
+     "back": 11.150969761722493,
+     "whole": 10.198632627163294,
      "rows": [
       "SF-GAN [est] + rASR-windowed k=20 back",
       "SF-GAN [est] + rASR-windowed k=30 back"
@@ -615,9 +615,9 @@
      }
     },
     "gated rASR-windowed": {
-     "frontal": 8.566,
-     "back": 11.502,
-     "whole": 10.42,
+     "frontal": 8.566054704054347,
+     "back": 11.50156232995807,
+     "whole": 10.420059527990952,
      "rows": [
       "SF-GAN [est] + gated rASR-windowed k=15 back",
       "SF-GAN [est] + gated rASR-windowed k=20 back",
@@ -631,9 +631,9 @@
      }
     },
     "Adaptive ASR": {
-     "frontal": 8.566,
-     "back": 11.593,
-     "whole": 10.478,
+     "frontal": 8.566054704054347,
+     "back": 11.592855552457413,
+     "whole": 10.477718389259195,
      "rows": [
       "SF-GAN [est] + Adaptive ASR k=20 back",
       "SF-GAN [est] + Adaptive ASR k=30 back"
@@ -646,9 +646,9 @@
      }
     },
     "gated Adaptive ASR": {
-     "frontal": 8.566,
-     "back": 11.817,
-     "whole": 10.62,
+     "frontal": 8.566054704054347,
+     "back": 11.817429461569157,
+     "whole": 10.61955448366561,
      "rows": [
       "SF-GAN [est] + gated Adaptive ASR k=20 back",
       "SF-GAN [est] + gated Adaptive ASR k=30 back"
@@ -661,9 +661,9 @@
      }
     },
     "E-ASR": {
-     "frontal": 8.566,
-     "back": 10.482,
-     "whole": 9.776,
+     "frontal": 8.566054704054347,
+     "back": 10.482222656034073,
+     "whole": 9.7762661430071,
      "rows": [
       "SF-GAN [est] + E-ASR k=17 back"
      ],
@@ -675,9 +675,9 @@
      }
     },
     "gated E-ASR": {
-     "frontal": 8.566,
-     "back": 10.904,
-     "whole": 10.042,
+     "frontal": 8.566054704054347,
+     "back": 10.90363051756373,
+     "whole": 10.042418488916361,
      "rows": [
       "SF-GAN [est] + gated E-ASR k=17 back"
      ],
@@ -691,17 +691,17 @@
    },
    "real": {
     "back unchanged": {
-     "frontal": 13.554,
-     "back": 11.453,
-     "whole": 12.227,
+     "frontal": 13.5541016740619,
+     "back": 11.453466226469796,
+     "whole": 12.227384603248453,
      "rows": [
       "SF-GAN [real] + back unchanged"
      ]
     },
     "EOG regression [est]": {
-     "frontal": 13.554,
-     "back": 14.607,
-     "whole": 14.219,
+     "frontal": 13.5541016740619,
+     "back": 14.60670348833192,
+     "whole": 14.218902767829174,
      "rows": [
       "SF-GAN [real] + EOG regression [est] back"
      ],
@@ -713,9 +713,9 @@
      }
     },
     "gated EOG regression [est]": {
-     "frontal": 13.554,
-     "back": 15.106,
-     "whole": 14.534,
+     "frontal": 13.5541016740619,
+     "back": 15.105988754416412,
+     "whole": 14.534240920588655,
      "rows": [
       "SF-GAN [real] + gated EOG regression [est] back"
      ],
@@ -727,9 +727,9 @@
      }
     },
     "EOG regression [real]": {
-     "frontal": 13.554,
-     "back": 19.075,
-     "whole": 17.041,
+     "frontal": 13.5541016740619,
+     "back": 19.07492779785732,
+     "whole": 17.040939546980947,
      "rows": [
       "SF-GAN [real] + EOG regression [real] back"
      ],
@@ -741,9 +741,9 @@
      }
     },
     "ASR": {
-     "frontal": 13.554,
-     "back": 11.418,
-     "whole": 12.205,
+     "frontal": 13.5541016740619,
+     "back": 11.417819104104671,
+     "whole": 12.204870619863835,
      "rows": [
       "SF-GAN [real] + ASR k=20 back",
       "SF-GAN [real] + ASR k=30 back"
@@ -756,9 +756,9 @@
      }
     },
     "gated ASR": {
-     "frontal": 13.554,
-     "back": 11.69,
-     "whole": 12.377,
+     "frontal": 13.5541016740619,
+     "back": 11.690055298355391,
+     "whole": 12.376809210147497,
      "rows": [
       "SF-GAN [real] + gated ASR k=20 back",
       "SF-GAN [real] + gated ASR k=30 back"
@@ -771,9 +771,9 @@
      }
     },
     "Juggler ASR": {
-     "frontal": 13.554,
-     "back": 11.778,
-     "whole": 12.432,
+     "frontal": 13.5541016740619,
+     "back": 11.77800829905384,
+     "whole": 12.43235854382785,
      "rows": [
       "SF-GAN [real] + Juggler ASR k=15 back",
       "SF-GAN [real] + Juggler ASR k=20 back",
@@ -787,9 +787,9 @@
      }
     },
     "gated Juggler ASR": {
-     "frontal": 13.554,
-     "back": 12.068,
-     "whole": 12.615,
+     "frontal": 13.5541016740619,
+     "back": 12.067720701109689,
+     "whole": 12.615334834692613,
      "rows": [
       "SF-GAN [real] + gated Juggler ASR k=15 back",
       "SF-GAN [real] + gated Juggler ASR k=20 back",
@@ -803,9 +803,9 @@
      }
     },
     "ASR (clean_rawdata)": {
-     "frontal": 13.554,
-     "back": 11.098,
-     "whole": 12.003,
+     "frontal": 13.5541016740619,
+     "back": 11.098192115999618,
+     "whole": 12.003000826205847,
      "rows": [
       "SF-GAN [real] + ASR (clean_rawdata) k=15 back",
       "SF-GAN [real] + ASR (clean_rawdata) k=20 back",
@@ -819,9 +819,9 @@
      }
     },
     "gated ASR (clean_rawdata)": {
-     "frontal": 13.554,
-     "back": 11.549,
-     "whole": 12.288,
+     "frontal": 13.5541016740619,
+     "back": 11.548977393024373,
+     "whole": 12.287707328796387,
      "rows": [
       "SF-GAN [real] + gated ASR (clean_rawdata) k=15 back",
       "SF-GAN [real] + gated ASR (clean_rawdata) k=20 back",
@@ -835,9 +835,9 @@
      }
     },
     "rASR": {
-     "frontal": 13.554,
-     "back": 10.943,
-     "whole": 11.905,
+     "frontal": 13.5541016740619,
+     "back": 10.942626782183376,
+     "whole": 11.904749177536875,
      "rows": [
       "SF-GAN [real] + rASR k=10 back",
       "SF-GAN [real] + rASR k=20 back"
@@ -850,9 +850,9 @@
      }
     },
     "gated rASR": {
-     "frontal": 13.554,
-     "back": 11.605,
-     "whole": 12.323,
+     "frontal": 13.5541016740619,
+     "back": 11.604895348818797,
+     "whole": 12.323024038998586,
      "rows": [
       "SF-GAN [real] + gated rASR k=10 back",
       "SF-GAN [real] + gated rASR k=20 back"
@@ -865,9 +865,9 @@
      }
     },
     "rASR-windowed": {
-     "frontal": 13.554,
-     "back": 11.151,
-     "whole": 12.036,
+     "frontal": 13.5541016740619,
+     "back": 11.150969761722493,
+     "whole": 12.0363340827654,
      "rows": [
       "SF-GAN [real] + rASR-windowed k=20 back",
       "SF-GAN [real] + rASR-windowed k=30 back"
@@ -880,9 +880,9 @@
      }
     },
     "gated rASR-windowed": {
-     "frontal": 13.554,
-     "back": 11.502,
-     "whole": 12.258,
+     "frontal": 13.5541016740619,
+     "back": 11.50156232995807,
+     "whole": 12.257760974596131,
      "rows": [
       "SF-GAN [real] + gated rASR-windowed k=15 back",
       "SF-GAN [real] + gated rASR-windowed k=20 back",
@@ -896,9 +896,9 @@
      }
     },
     "Adaptive ASR": {
-     "frontal": 13.554,
-     "back": 11.593,
-     "whole": 12.315,
+     "frontal": 13.5541016740619,
+     "back": 11.592855552457413,
+     "whole": 12.315419889845938,
      "rows": [
       "SF-GAN [real] + Adaptive ASR k=20 back",
       "SF-GAN [real] + Adaptive ASR k=30 back"
@@ -911,9 +911,9 @@
      }
     },
     "gated Adaptive ASR": {
-     "frontal": 13.554,
-     "back": 11.817,
-     "whole": 12.457,
+     "frontal": 13.5541016740619,
+     "back": 11.817429461569157,
+     "whole": 12.457256011243137,
      "rows": [
       "SF-GAN [real] + gated Adaptive ASR k=20 back",
       "SF-GAN [real] + gated Adaptive ASR k=30 back"
@@ -926,9 +926,9 @@
      }
     },
     "E-ASR": {
-     "frontal": 13.554,
-     "back": 10.482,
-     "whole": 11.614,
+     "frontal": 13.5541016740619,
+     "back": 10.482222656034073,
+     "whole": 11.613967508639929,
      "rows": [
       "SF-GAN [real] + E-ASR k=17 back"
      ],
@@ -940,9 +940,9 @@
      }
     },
     "gated E-ASR": {
-     "frontal": 13.554,
-     "back": 10.904,
-     "whole": 11.88,
+     "frontal": 13.5541016740619,
+     "back": 10.90363051756373,
+     "whole": 11.880119872543046,
      "rows": [
       "SF-GAN [real] + gated E-ASR k=17 back"
      ],
@@ -1026,9 +1026,9 @@
    }
   },
   "best_back_by_validation": {
-   "frontal": 8.2,
-   "back": 15.061,
-   "whole": 12.534,
+   "frontal": 8.200213922644561,
+   "back": 15.061273088995016,
+   "whole": 12.533514472673524,
    "rows": [
     "SF-GAN [none] + EOG regression [est] back",
     "SF-GAN [none] + gated EOG regression [est] back"
@@ -1152,51 +1152,51 @@
  },
  "hp": {
   "raw": {
-   "frontal": 3.736,
-   "back": 15.955,
-   "whole": 11.453,
+   "frontal": 3.7358756430868834,
+   "back": 15.954922748061845,
+   "whole": 11.453168464156816,
    "rows": [
     "raw"
    ]
   },
   "whole_head": {
    "EOG regression [est]": {
-    "frontal": 6.908,
-    "back": 15.71,
-    "whole": 12.467,
+    "frontal": 6.9083270036949305,
+    "back": 15.709624281469381,
+    "whole": 12.467041024621928,
     "rows": [
      "EOG regression [est] whole head"
     ]
    },
    "gated EOG regression [est]": {
-    "frontal": 6.071,
-    "back": 16.971,
-    "whole": 12.955,
+    "frontal": 6.071027971663565,
+    "back": 16.971226926119822,
+    "whole": 12.955364029362517,
     "rows": [
      "gated EOG regression [est] whole head"
     ]
    },
    "EOG regression [real]": {
-    "frontal": 17.769,
-    "back": 20.684,
-    "whole": 19.61,
+    "frontal": 17.769129501198822,
+    "back": 20.68396465733366,
+    "whole": 19.610078091891307,
     "rows": [
      "EOG regression [real] whole head"
     ]
    },
    "ASR": {
-    "frontal": 5.552,
-    "back": 14.457,
-    "whole": 11.176,
+    "frontal": 5.552132982128072,
+    "back": 14.45693135711382,
+    "whole": 11.176216134485209,
     "rows": [
      "ASR k=10 whole head",
      "ASR k=30 whole head"
     ]
    },
    "gated ASR": {
-    "frontal": 5.131,
-    "back": 15.791,
-    "whole": 11.863,
+    "frontal": 5.131153682492814,
+    "back": 15.790539093737332,
+    "whole": 11.863396968481675,
     "rows": [
      "gated ASR k=10 whole head",
      "gated ASR k=15 whole head",
@@ -1204,27 +1204,27 @@
     ]
    },
    "Juggler ASR": {
-    "frontal": 6.066,
-    "back": 16.02,
-    "whole": 12.353,
+    "frontal": 6.066235610898936,
+    "back": 16.019662767086388,
+    "whole": 12.352610893969265,
     "rows": [
      "Juggler ASR k=20 whole head",
      "Juggler ASR k=30 whole head"
     ]
    },
    "gated Juggler ASR": {
-    "frontal": 5.33,
-    "back": 16.307,
-    "whole": 12.263,
+    "frontal": 5.33029267697964,
+    "back": 16.30749482928582,
+    "whole": 12.263262370847306,
     "rows": [
      "gated Juggler ASR k=20 whole head",
      "gated Juggler ASR k=30 whole head"
     ]
    },
    "ASR (clean_rawdata)": {
-    "frontal": 5.787,
-    "back": 15.067,
-    "whole": 11.648,
+    "frontal": 5.7873091585231276,
+    "back": 15.067020605195243,
+    "whole": 11.648179459121993,
     "rows": [
      "ASR (clean_rawdata) k=15 whole head",
      "ASR (clean_rawdata) k=20 whole head",
@@ -1232,9 +1232,9 @@
     ]
    },
    "gated ASR (clean_rawdata)": {
-    "frontal": 5.259,
-    "back": 15.697,
-    "whole": 11.851,
+    "frontal": 5.258500361217643,
+    "back": 15.697068979155343,
+    "whole": 11.851280428328604,
     "rows": [
      "gated ASR (clean_rawdata) k=10 whole head",
      "gated ASR (clean_rawdata) k=15 whole head",
@@ -1242,27 +1242,27 @@
     ]
    },
    "rASR": {
-    "frontal": 4.041,
-    "back": 15.315,
-    "whole": 11.162,
+    "frontal": 4.0410775575997695,
+    "back": 15.315437460845372,
+    "whole": 11.161725943943239,
     "rows": [
      "rASR k=10 whole head",
      "rASR k=20 whole head"
     ]
    },
    "gated rASR": {
-    "frontal": 4.241,
-    "back": 15.995,
-    "whole": 11.665,
+    "frontal": 4.24099890901795,
+    "back": 15.995206095137686,
+    "whole": 11.664708686324785,
     "rows": [
      "gated rASR k=10 whole head",
      "gated rASR k=20 whole head"
     ]
    },
    "rASR-windowed": {
-    "frontal": 5.897,
-    "back": 14.95,
-    "whole": 11.615,
+    "frontal": 5.897010535564062,
+    "back": 14.950279883618625,
+    "whole": 11.614864961156306,
     "rows": [
      "rASR-windowed k=15 whole head",
      "rASR-windowed k=20 whole head",
@@ -1270,9 +1270,9 @@
     ]
    },
    "gated rASR-windowed": {
-    "frontal": 5.237,
-    "back": 15.753,
-    "whole": 11.879,
+    "frontal": 5.237181933421009,
+    "back": 15.753398022561703,
+    "whole": 11.87900256210903,
     "rows": [
      "gated rASR-windowed k=10 whole head",
      "gated rASR-windowed k=15 whole head",
@@ -1280,9 +1280,9 @@
     ]
    },
    "Adaptive ASR": {
-    "frontal": 5.869,
-    "back": 15.276,
-    "whole": 11.81,
+    "frontal": 5.869080131346324,
+    "back": 15.276215103437316,
+    "whole": 11.810428394461578,
     "rows": [
      "Adaptive ASR k=10 whole head",
      "Adaptive ASR k=15 whole head",
@@ -1290,9 +1290,9 @@
     ]
    },
    "gated Adaptive ASR": {
-    "frontal": 5.232,
-    "back": 16.085,
-    "whole": 12.087,
+    "frontal": 5.2323373308721575,
+    "back": 16.085167147078604,
+    "whole": 12.086755833535824,
     "rows": [
      "gated Adaptive ASR k=10 whole head",
      "gated Adaptive ASR k=15 whole head",
@@ -1300,17 +1300,17 @@
     ]
    },
    "E-ASR": {
-    "frontal": 5.642,
-    "back": 14.415,
-    "whole": 11.183,
+    "frontal": 5.641943662796381,
+    "back": 14.4147843594821,
+    "whole": 11.182685150290435,
     "rows": [
      "E-ASR k=17 whole head"
     ]
    },
    "gated E-ASR": {
-    "frontal": 5.002,
-    "back": 15.418,
-    "whole": 11.581,
+    "frontal": 5.001986542400324,
+    "back": 15.418380287458312,
+    "whole": 11.580761423650777,
     "rows": [
      "gated E-ASR k=17 whole head"
     ]
@@ -1319,17 +1319,17 @@
   "regional": {
    "none": {
     "back unchanged": {
-     "frontal": 7.682,
-     "back": 15.955,
-     "whole": 12.907,
+     "frontal": 7.682281634717618,
+     "back": 15.954922748061845,
+     "whole": 12.90710756913671,
      "rows": [
       "SF-GAN [none] + back unchanged"
      ]
     },
     "EOG regression [est]": {
-     "frontal": 7.682,
-     "back": 15.71,
-     "whole": 12.752,
+     "frontal": 7.682281634717618,
+     "back": 15.709624281469381,
+     "whole": 12.752182366713038,
      "rows": [
       "SF-GAN [none] + EOG regression [est] back"
      ],
@@ -1341,9 +1341,9 @@
      }
     },
     "gated EOG regression [est]": {
-     "frontal": 7.682,
-     "back": 16.971,
-     "whole": 13.549,
+     "frontal": 7.682281634717618,
+     "back": 16.971226926119822,
+     "whole": 13.548983897802964,
      "rows": [
       "SF-GAN [none] + gated EOG regression [est] back"
      ],
@@ -1355,9 +1355,9 @@
      }
     },
     "EOG regression [real]": {
-     "frontal": 7.682,
-     "back": 20.684,
-     "whole": 15.894,
+     "frontal": 7.682281634717618,
+     "back": 20.68396465733366,
+     "whole": 15.893870965489802,
      "rows": [
       "SF-GAN [none] + EOG regression [real] back"
      ],
@@ -1369,9 +1369,9 @@
      }
     },
     "ASR": {
-     "frontal": 7.682,
-     "back": 15.443,
-     "whole": 12.584,
+     "frontal": 7.682281634717618,
+     "back": 15.442639854719054,
+     "whole": 12.583560061904619,
      "rows": [
       "SF-GAN [none] + ASR k=15 back",
       "SF-GAN [none] + ASR k=20 back",
@@ -1385,9 +1385,9 @@
      }
     },
     "gated ASR": {
-     "frontal": 7.682,
-     "back": 15.813,
-     "whole": 12.818,
+     "frontal": 7.682281634717618,
+     "back": 15.81320865199251,
+     "whole": 12.817603660079667,
      "rows": [
       "SF-GAN [none] + gated ASR k=10 back",
       "SF-GAN [none] + gated ASR k=15 back",
@@ -1402,9 +1402,9 @@
      }
     },
     "Juggler ASR": {
-     "frontal": 7.682,
-     "back": 16.402,
-     "whole": 13.189,
+     "frontal": 7.682281634717618,
+     "back": 16.401934011927192,
+     "whole": 13.189430596693507,
      "rows": [
       "SF-GAN [none] + Juggler ASR k=30 back"
      ],
@@ -1416,9 +1416,9 @@
      }
     },
     "gated Juggler ASR": {
-     "frontal": 7.682,
-     "back": 16.327,
-     "whole": 13.142,
+     "frontal": 7.682281634717618,
+     "back": 16.326891611207206,
+     "whole": 13.142035304375415,
      "rows": [
       "SF-GAN [none] + gated Juggler ASR k=20 back",
       "SF-GAN [none] + gated Juggler ASR k=30 back"
@@ -1431,9 +1431,9 @@
      }
     },
     "ASR (clean_rawdata)": {
-     "frontal": 7.682,
-     "back": 15.339,
-     "whole": 12.518,
+     "frontal": 7.682281634717618,
+     "back": 15.338893854393149,
+     "whole": 12.51803655444451,
      "rows": [
       "SF-GAN [none] + ASR (clean_rawdata) k=20 back",
       "SF-GAN [none] + ASR (clean_rawdata) k=30 back"
@@ -1446,9 +1446,9 @@
      }
     },
     "gated ASR (clean_rawdata)": {
-     "frontal": 7.682,
-     "back": 15.896,
-     "whole": 12.87,
+     "frontal": 7.682281634717618,
+     "back": 15.895989265082017,
+     "whole": 12.869886299349227,
      "rows": [
       "SF-GAN [none] + gated ASR (clean_rawdata) k=15 back",
       "SF-GAN [none] + gated ASR (clean_rawdata) k=30 back"
@@ -1461,9 +1461,9 @@
      }
     },
     "rASR": {
-     "frontal": 7.682,
-     "back": 15.315,
-     "whole": 12.503,
+     "frontal": 7.682281634717618,
+     "back": 15.315437460845372,
+     "whole": 12.503222258585804,
      "rows": [
       "SF-GAN [none] + rASR k=10 back",
       "SF-GAN [none] + rASR k=20 back"
@@ -1476,9 +1476,9 @@
      }
     },
     "gated rASR": {
-     "frontal": 7.682,
-     "back": 15.995,
-     "whole": 12.933,
+     "frontal": 7.682281634717618,
+     "back": 15.995206095137686,
+     "whole": 12.932549773522144,
      "rows": [
       "SF-GAN [none] + gated rASR k=10 back",
       "SF-GAN [none] + gated rASR k=20 back"
@@ -1491,9 +1491,9 @@
      }
     },
     "rASR-windowed": {
-     "frontal": 7.682,
-     "back": 15.332,
-     "whole": 12.513,
+     "frontal": 7.682281634717618,
+     "back": 15.331644679015538,
+     "whole": 12.513458494870168,
      "rows": [
       "SF-GAN [none] + rASR-windowed k=20 back",
       "SF-GAN [none] + rASR-windowed k=30 back"
@@ -1506,9 +1506,9 @@
      }
     },
     "gated rASR-windowed": {
-     "frontal": 7.682,
-     "back": 15.894,
-     "whole": 12.868,
+     "frontal": 7.682281634717618,
+     "back": 15.893587337349945,
+     "whole": 12.868369336398143,
      "rows": [
       "SF-GAN [none] + gated rASR-windowed k=15 back",
       "SF-GAN [none] + gated rASR-windowed k=30 back"
@@ -1521,9 +1521,9 @@
      }
     },
     "Adaptive ASR": {
-     "frontal": 7.682,
-     "back": 15.808,
-     "whole": 12.814,
+     "frontal": 7.682281634717618,
+     "back": 15.807737476420852,
+     "whole": 12.814148183138865,
      "rows": [
       "SF-GAN [none] + Adaptive ASR k=20 back",
       "SF-GAN [none] + Adaptive ASR k=30 back"
@@ -1536,9 +1536,9 @@
      }
     },
     "gated Adaptive ASR": {
-     "frontal": 7.682,
-     "back": 16.127,
-     "whole": 13.016,
+     "frontal": 7.682281634717618,
+     "back": 16.127250563423587,
+     "whole": 13.015946190312224,
      "rows": [
       "SF-GAN [none] + gated Adaptive ASR k=15 back",
       "SF-GAN [none] + gated Adaptive ASR k=20 back",
@@ -1552,9 +1552,9 @@
      }
     },
     "E-ASR": {
-     "frontal": 7.682,
-     "back": 14.415,
-     "whole": 11.934,
+     "frontal": 7.682281634717618,
+     "back": 14.4147843594821,
+     "whole": 11.934388538576522,
      "rows": [
       "SF-GAN [none] + E-ASR k=17 back"
      ],
@@ -1566,9 +1566,9 @@
      }
     },
     "gated E-ASR": {
-     "frontal": 7.682,
-     "back": 15.418,
-     "whole": 12.568,
+     "frontal": 7.682281634717618,
+     "back": 15.418380287458312,
+     "whole": 12.5682386452297,
      "rows": [
       "SF-GAN [none] + gated E-ASR k=17 back"
      ],
@@ -1582,17 +1582,17 @@
    },
    "est": {
     "back unchanged": {
-     "frontal": 7.982,
-     "back": 15.955,
-     "whole": 13.018,
+     "frontal": 7.9823486085207955,
+     "back": 15.954922748061845,
+     "whole": 13.017658566528896,
      "rows": [
       "SF-GAN [est] + back unchanged"
      ]
     },
     "EOG regression [est]": {
-     "frontal": 7.982,
-     "back": 15.71,
-     "whole": 12.863,
+     "frontal": 7.9823486085207955,
+     "back": 15.709624281469381,
+     "whole": 12.862733328117514,
      "rows": [
       "SF-GAN [est] + EOG regression [est] back"
      ],
@@ -1604,9 +1604,9 @@
      }
     },
     "gated EOG regression [est]": {
-     "frontal": 7.982,
-     "back": 16.971,
-     "whole": 13.66,
+     "frontal": 7.9823486085207955,
+     "back": 16.971226926119822,
+     "whole": 13.659534760241238,
      "rows": [
       "SF-GAN [est] + gated EOG regression [est] back"
      ],
@@ -1618,9 +1618,9 @@
      }
     },
     "EOG regression [real]": {
-     "frontal": 7.982,
-     "back": 20.684,
-     "whole": 16.004,
+     "frontal": 7.9823486085207955,
+     "back": 20.68396465733366,
+     "whole": 16.00442195388506,
      "rows": [
       "SF-GAN [est] + EOG regression [real] back"
      ],
@@ -1632,9 +1632,9 @@
      }
     },
     "ASR": {
-     "frontal": 7.982,
-     "back": 15.443,
-     "whole": 12.694,
+     "frontal": 7.9823486085207955,
+     "back": 15.442639854719054,
+     "whole": 12.694111356195414,
      "rows": [
       "SF-GAN [est] + ASR k=15 back",
       "SF-GAN [est] + ASR k=20 back",
@@ -1648,9 +1648,9 @@
      }
     },
     "gated ASR": {
-     "frontal": 7.982,
-     "back": 15.813,
-     "whole": 12.928,
+     "frontal": 7.9823486085207955,
+     "back": 15.81320865199251,
+     "whole": 12.928154801422695,
      "rows": [
       "SF-GAN [est] + gated ASR k=10 back",
       "SF-GAN [est] + gated ASR k=15 back",
@@ -1665,9 +1665,9 @@
      }
     },
     "Juggler ASR": {
-     "frontal": 7.982,
-     "back": 16.402,
-     "whole": 13.3,
+     "frontal": 7.9823486085207955,
+     "back": 16.401934011927192,
+     "whole": 13.299981639070332,
      "rows": [
       "SF-GAN [est] + Juggler ASR k=30 back"
      ],
@@ -1679,9 +1679,9 @@
      }
     },
     "gated Juggler ASR": {
-     "frontal": 7.982,
-     "back": 16.327,
-     "whole": 13.253,
+     "frontal": 7.9823486085207955,
+     "back": 16.326891611207206,
+     "whole": 13.252586310764528,
      "rows": [
       "SF-GAN [est] + gated Juggler ASR k=20 back",
       "SF-GAN [est] + gated Juggler ASR k=30 back"
@@ -1694,9 +1694,9 @@
      }
     },
     "ASR (clean_rawdata)": {
-     "frontal": 7.982,
-     "back": 15.339,
-     "whole": 12.629,
+     "frontal": 7.9823486085207955,
+     "back": 15.338893854393149,
+     "whole": 12.62858761481519,
      "rows": [
       "SF-GAN [est] + ASR (clean_rawdata) k=20 back",
       "SF-GAN [est] + ASR (clean_rawdata) k=30 back"
@@ -1709,9 +1709,9 @@
      }
     },
     "gated ASR (clean_rawdata)": {
-     "frontal": 7.982,
-     "back": 15.896,
-     "whole": 12.98,
+     "frontal": 7.9823486085207955,
+     "back": 15.895989265082017,
+     "whole": 12.980437251756776,
      "rows": [
       "SF-GAN [est] + gated ASR (clean_rawdata) k=15 back",
       "SF-GAN [est] + gated ASR (clean_rawdata) k=30 back"
@@ -1724,9 +1724,9 @@
      }
     },
     "rASR": {
-     "frontal": 7.982,
-     "back": 15.315,
-     "whole": 12.614,
+     "frontal": 7.9823486085207955,
+     "back": 15.315437460845372,
+     "whole": 12.613773237984136,
      "rows": [
       "SF-GAN [est] + rASR k=10 back",
       "SF-GAN [est] + rASR k=20 back"
@@ -1739,9 +1739,9 @@
      }
     },
     "gated rASR": {
-     "frontal": 7.982,
-     "back": 15.995,
-     "whole": 13.043,
+     "frontal": 7.9823486085207955,
+     "back": 15.995206095137686,
+     "whole": 13.043100644957345,
      "rows": [
       "SF-GAN [est] + gated rASR k=10 back",
       "SF-GAN [est] + gated rASR k=20 back"
@@ -1754,9 +1754,9 @@
      }
     },
     "rASR-windowed": {
-     "frontal": 7.982,
-     "back": 15.332,
-     "whole": 12.624,
+     "frontal": 7.9823486085207955,
+     "back": 15.331644679015538,
+     "whole": 12.624009357308442,
      "rows": [
       "SF-GAN [est] + rASR-windowed k=20 back",
       "SF-GAN [est] + rASR-windowed k=30 back"
@@ -1769,9 +1769,9 @@
      }
     },
     "gated rASR-windowed": {
-     "frontal": 7.982,
-     "back": 15.894,
-     "whole": 12.979,
+     "frontal": 7.9823486085207955,
+     "back": 15.893587337349945,
+     "whole": 12.978920387771895,
      "rows": [
       "SF-GAN [est] + gated rASR-windowed k=15 back",
       "SF-GAN [est] + gated rASR-windowed k=30 back"
@@ -1784,9 +1784,9 @@
      }
     },
     "Adaptive ASR": {
-     "frontal": 7.982,
-     "back": 15.808,
-     "whole": 12.925,
+     "frontal": 7.9823486085207955,
+     "back": 15.807737476420852,
+     "whole": 12.924699351472675,
      "rows": [
       "SF-GAN [est] + Adaptive ASR k=20 back",
       "SF-GAN [est] + Adaptive ASR k=30 back"
@@ -1799,9 +1799,9 @@
      }
     },
     "gated Adaptive ASR": {
-     "frontal": 7.982,
-     "back": 16.127,
-     "whole": 13.126,
+     "frontal": 7.9823486085207955,
+     "back": 16.127250563423587,
+     "whole": 13.126497250682903,
      "rows": [
       "SF-GAN [est] + gated Adaptive ASR k=15 back",
       "SF-GAN [est] + gated Adaptive ASR k=20 back",
@@ -1815,9 +1815,9 @@
      }
     },
     "E-ASR": {
-     "frontal": 7.982,
-     "back": 14.415,
-     "whole": 12.045,
+     "frontal": 7.9823486085207955,
+     "back": 14.4147843594821,
+     "whole": 12.0449395989472,
      "rows": [
       "SF-GAN [est] + E-ASR k=17 back"
      ],
@@ -1829,9 +1829,9 @@
      }
     },
     "gated E-ASR": {
-     "frontal": 7.982,
-     "back": 15.418,
-     "whole": 12.679,
+     "frontal": 7.9823486085207955,
+     "back": 15.418380287458312,
+     "whole": 12.678789363717133,
      "rows": [
       "SF-GAN [est] + gated E-ASR k=17 back"
      ],
@@ -1845,17 +1845,17 @@
    },
    "real": {
     "back unchanged": {
-     "frontal": 16.435,
-     "back": 15.955,
-     "whole": 16.132,
+     "frontal": 16.43500070751838,
+     "back": 15.954922748061845,
+     "whole": 16.131793256075877,
      "rows": [
       "SF-GAN [real] + back unchanged"
      ]
     },
     "EOG regression [est]": {
-     "frontal": 16.435,
-     "back": 15.71,
-     "whole": 15.977,
+     "frontal": 16.43500070751838,
+     "back": 15.709624281469381,
+     "whole": 15.976867981676785,
      "rows": [
       "SF-GAN [real] + EOG regression [est] back"
      ],
@@ -1867,9 +1867,9 @@
      }
     },
     "gated EOG regression [est]": {
-     "frontal": 16.435,
-     "back": 16.971,
-     "whole": 16.774,
+     "frontal": 16.43500070751838,
+     "back": 16.971226926119822,
+     "whole": 16.77366962072984,
      "rows": [
       "SF-GAN [real] + gated EOG regression [est] back"
      ],
@@ -1881,9 +1881,9 @@
      }
     },
     "EOG regression [real]": {
-     "frontal": 16.435,
-     "back": 20.684,
-     "whole": 19.119,
+     "frontal": 16.43500070751838,
+     "back": 20.68396465733366,
+     "whole": 19.11855708428149,
      "rows": [
       "SF-GAN [real] + EOG regression [real] back"
      ],
@@ -1895,9 +1895,9 @@
      }
     },
     "ASR": {
-     "frontal": 16.435,
-     "back": 15.443,
-     "whole": 15.808,
+     "frontal": 16.43500070751838,
+     "back": 15.442639854719054,
+     "whole": 15.808246126714742,
      "rows": [
       "SF-GAN [real] + ASR k=15 back",
       "SF-GAN [real] + ASR k=20 back",
@@ -1911,9 +1911,9 @@
      }
     },
     "gated ASR": {
-     "frontal": 16.435,
-     "back": 15.813,
-     "whole": 16.042,
+     "frontal": 16.43500070751838,
+     "back": 15.81320865199251,
+     "whole": 16.042289679905153,
      "rows": [
       "SF-GAN [real] + gated ASR k=10 back",
       "SF-GAN [real] + gated ASR k=15 back",
@@ -1928,9 +1928,9 @@
      }
     },
     "Juggler ASR": {
-     "frontal": 16.435,
-     "back": 16.402,
-     "whole": 16.414,
+     "frontal": 16.43500070751838,
+     "back": 16.401934011927192,
+     "whole": 16.414116463571226,
      "rows": [
       "SF-GAN [real] + Juggler ASR k=30 back"
      ],
@@ -1942,9 +1942,9 @@
      }
     },
     "gated Juggler ASR": {
-     "frontal": 16.435,
-     "back": 16.327,
-     "whole": 16.367,
+     "frontal": 16.43500070751838,
+     "back": 16.326891611207206,
+     "whole": 16.366721081283856,
      "rows": [
       "SF-GAN [real] + gated Juggler ASR k=20 back",
       "SF-GAN [real] + gated Juggler ASR k=30 back"
@@ -1957,9 +1957,9 @@
      }
     },
     "ASR (clean_rawdata)": {
-     "frontal": 16.435,
-     "back": 15.339,
-     "whole": 15.743,
+     "frontal": 16.43500070751838,
+     "back": 15.338893854393149,
+     "whole": 15.742722871168604,
      "rows": [
       "SF-GAN [real] + ASR (clean_rawdata) k=20 back",
       "SF-GAN [real] + ASR (clean_rawdata) k=30 back"
@@ -1972,9 +1972,9 @@
      }
     },
     "gated ASR (clean_rawdata)": {
-     "frontal": 16.435,
-     "back": 15.896,
-     "whole": 16.095,
+     "frontal": 16.43500070751838,
+     "back": 15.895989265082017,
+     "whole": 16.09457215723002,
      "rows": [
       "SF-GAN [real] + gated ASR (clean_rawdata) k=15 back",
       "SF-GAN [real] + gated ASR (clean_rawdata) k=30 back"
@@ -1987,9 +1987,9 @@
      }
     },
     "rASR": {
-     "frontal": 16.435,
-     "back": 15.315,
-     "whole": 15.728,
+     "frontal": 16.43500070751838,
+     "back": 15.315437460845372,
+     "whole": 15.727908044491175,
      "rows": [
       "SF-GAN [real] + rASR k=10 back",
       "SF-GAN [real] + rASR k=20 back"
@@ -2002,9 +2002,9 @@
      }
     },
     "gated rASR": {
-     "frontal": 16.435,
-     "back": 15.995,
-     "whole": 16.157,
+     "frontal": 16.43500070751838,
+     "back": 15.995206095137686,
+     "whole": 16.15723543347053,
      "rows": [
       "SF-GAN [real] + gated rASR k=10 back",
       "SF-GAN [real] + gated rASR k=20 back"
@@ -2017,9 +2017,9 @@
      }
     },
     "rASR-windowed": {
-     "frontal": 16.435,
-     "back": 15.332,
-     "whole": 15.738,
+     "frontal": 16.43500070751838,
+     "back": 15.331644679015538,
+     "whole": 15.738144352750957,
      "rows": [
       "SF-GAN [real] + rASR-windowed k=20 back",
       "SF-GAN [real] + rASR-windowed k=30 back"
@@ -2032,9 +2032,9 @@
      }
     },
     "gated rASR-windowed": {
-     "frontal": 16.435,
-     "back": 15.894,
-     "whole": 16.093,
+     "frontal": 16.43500070751838,
+     "back": 15.893587337349945,
+     "whole": 16.09305523926357,
      "rows": [
       "SF-GAN [real] + gated rASR-windowed k=15 back",
       "SF-GAN [real] + gated rASR-windowed k=30 back"
@@ -2047,9 +2047,9 @@
      }
     },
     "Adaptive ASR": {
-     "frontal": 16.435,
-     "back": 15.808,
-     "whole": 16.039,
+     "frontal": 16.43500070751838,
+     "back": 15.807737476420852,
+     "whole": 16.038834481869102,
      "rows": [
       "SF-GAN [real] + Adaptive ASR k=20 back",
       "SF-GAN [real] + Adaptive ASR k=30 back"
@@ -2062,9 +2062,9 @@
      }
     },
     "gated Adaptive ASR": {
-     "frontal": 16.435,
-     "back": 16.127,
-     "whole": 16.241,
+     "frontal": 16.43500070751838,
+     "back": 16.127250563423587,
+     "whole": 16.240632003208376,
      "rows": [
       "SF-GAN [real] + gated Adaptive ASR k=15 back",
       "SF-GAN [real] + gated Adaptive ASR k=20 back",
@@ -2078,9 +2078,9 @@
      }
     },
     "E-ASR": {
-     "frontal": 16.435,
-     "back": 14.415,
-     "whole": 15.159,
+     "frontal": 16.43500070751838,
+     "back": 14.4147843594821,
+     "whole": 15.15907465736821,
      "rows": [
       "SF-GAN [real] + E-ASR k=17 back"
      ],
@@ -2092,9 +2092,9 @@
      }
     },
     "gated E-ASR": {
-     "frontal": 16.435,
-     "back": 15.418,
-     "whole": 15.793,
+     "frontal": 16.43500070751838,
+     "back": 15.418380287458312,
+     "whole": 15.792924449128925,
      "rows": [
       "SF-GAN [real] + gated E-ASR k=17 back"
      ],
@@ -2178,9 +2178,9 @@
    }
   },
   "best_back_by_validation": {
-   "frontal": 7.682,
-   "back": 16.538,
-   "whole": 13.276,
+   "frontal": 7.682281634717618,
+   "back": 16.538340010732973,
+   "whole": 13.275581647764962,
    "rows": [
     "SF-GAN [none] + gated EOG regression [est] back",
     "SF-GAN [none] + gated Juggler ASR k=20 back",

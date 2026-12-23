@@ -52,7 +52,7 @@ def main():
     FAM = [f for f in FAM if "regression" in f or all(any(n.startswith(f"{f} k=") for n in j["rows"]) for p in F for j in F[p])]
 
     def cell(p, names):
-        return {g: round(float(rec(p, names, g).mean()), 3) for g in ("frontal", "back", "whole")} | dict(rows=sorted(set(names)))
+        return {g: float(rec(p, names, g).mean()) for g in ("frontal", "back", "whole")} | dict(rows=sorted(set(names)))
 
     def paired(a, b):
         return dict(gain_db=float((a - b).mean()), won=int((a > b).sum()), n=53, p=float(wilcoxon(a - b).pvalue))
