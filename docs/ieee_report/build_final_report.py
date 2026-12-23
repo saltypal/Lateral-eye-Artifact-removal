@@ -302,6 +302,8 @@ def build(r, out, r3b_done=False, style='access'):
     HSN = {"asrpy": "ASR", "asr_cr": "ASR (clean_rawdata)", "rasr": "rASR", "rasr_win": "rASR-windowed",
            "adaptive": "Adaptive ASR", "juggler": "Juggler ASR", "easr": "E-ASR"}
     RG = HS["raw"]["regional"]["none"] if HS else {}
+    P6F = EXP / "teammate_phase6" / "phase6_summary.json"
+    P6 = {row["setting"]: row for row in json.loads(P6F.read_text())["rows"]} if P6F.exists() else {}
     gvs = {k_: RG[f"gated {n_}"]["vs_back_unchanged"] for k_, n_ in HSN.items() if f"gated {n_}" in RG}
     g_gain = {k_: v_["gain_db"] for k_, v_ in gvs.items()}
     g_holm = holm({k_: v_["p"] for k_, v_ in gvs.items()}) if gvs else {}
@@ -671,8 +673,10 @@ def build(r, out, r3b_done=False, style='access'):
            "whose spread exceeds k standard deviations of the calibration range. All 19 channels go into ASR, and "
            f"only its twelve non-frontal outputs are kept. We do not use {NAME} at the back, because it was trained "
            "and tested on frontal channels only; nothing in its training shows it what a clean occipital channel "
-           "looks like. These are reasons to test ASR at the back, not evidence that it helps there, and Section VI "
-           "measures what it adds.")
+           f"looks like. ASR is also the standard method for this job in EEG pipelines {c('chang', 'blum')}, and it "
+           "needs no eye-signal estimate, so the back stage does not depend on EOGNet. These are reasons to choose "
+           "ASR, not evidence that it scores best there: Section VI measures what it adds, and Section VII tests an "
+           "alternative that scores higher on Klados.")
     P.para("ASR variants differ mainly in how they choose calibration data and how they handle covariance. Clean "
            "calibration data is the weak point when eye movements run through a whole recording, because stretches "
            "without eye activity may be short. We therefore compare seven variants:")
@@ -1383,9 +1387,26 @@ def build(r, out, r3b_done=False, style='access'):
            f"{NAME} is better ({f(wh_nb['frontal']['snr'])} against {f(WR['gated EOG regression [est]']['frontal'])} dB), "
            f"and {NAME} at the front with gated regression at the back beats regression alone by "
            f"{f(GR['whole'] - WR['gated EOG regression [est]']['whole'])} dB. One caveat favours regression here: "
-           "Klados was made by adding scaled EOG to clean EEG, which is exactly the model regression assumes. Whether "
-           "this back stage holds on real recordings is still open, so we report it as an option and do not make it "
-           "part of the proposed method.")
+           "Klados was made by adding scaled EOG to clean EEG, which is exactly the model regression assumes.")
+    if P6:
+        oa, og = P6["ASR k=10"]["osf_test"], P6["gated ASR k=10"]["osf_test"]
+        orr, ogr = P6["EOG regression [est]"]["osf_test"], P6["gated EOG regression [est]"]["osf_test"]
+        P.para("We also ran these back stages on the seven unseen OSF people, with the final EOGNet and detector, "
+               "which never saw them. These runs use unfiltered data, as the rest of our results do; their uncorrected "
+               "scores match ours exactly. ASR (asrpy, k = 10, chosen on the validation people) leaves a blink |r| of "
+               f"{f(oa['back_B'], 3)} on the back channels and changes resting back EEG by {f(oa['back_rest_change'], 1, True)} %; "
+               f"gated by the detector, {f(og['back_B'], 3)} and {f(og['back_rest_change'], 1, True)} %. Regression on the "
+               f"estimated EOG leaves the least blink signal, {f(orr['back_B'], 3)}, but changes resting back EEG by "
+               f"{f(orr['back_rest_change'], 1, True)} %. "
+               f"Gated regression leaves {f(ogr['back_B'], 3)} and changes resting EEG by "
+               f"{f(ogr['back_rest_change'], 1, True)} %. On real eye movements, then, gated regression removes more blink "
+               "signal than either ASR row and changes resting EEG less than plain ASR, though more than gated ASR; "
+               "ungated regression changes resting EEG too much to be safe.")
+    P.para(f"We keep ASR as the back stage of the proposed method. Gated regression scores higher on Klados "
+           f"({f(GR['whole'])} against {f(wh_n['whole']['snr'])} dB over the whole head), but Klados favours regression, "
+           "and regression depends on the EOG that EOGNet estimates from the frontal channels, so an error there "
+           "would spread to every channel. ASR needs no training and no eye-signal estimate, calibrates on each "
+           "recording, and is the standard method. Estimated-EOG regression remains a strong alternative.")
 
     P.h2("ASR cutoff")
     gaps = [W[f"SF-GAN [none] + ASR k={k} back"]["whole"]["snr"] - W[f"ASR k={k} whole head (all 19 ch)"]["whole"]["snr"]
@@ -1444,9 +1465,12 @@ def build(r, out, r3b_done=False, style='access'):
             f"and the best variant, {var_lab[var_best]}, adds {f(var_gain[var_best])} dB. ") +
            f"Regression on the EOG estimated by EOGNet does help at the back ({f(VAR['est_reg_back']['vs_back_unchanged']['gain_db'])} dB "
            f"plain, {f(RG['gated EOG regression [est]']['vs_back_unchanged']['gain_db'])} dB gated), but Klados was "
-           "built by adding scaled EOG to clean EEG, which suits regression, so this needs testing on recordings with "
-           "real back-of-head artifacts. A dataset with real muscle or movement bursts at the back is also needed to "
-           f"show what back-of-head ASR adds. Second, the fold models were trained for {cv_ep} epochs and the final model for {epochs}. Held-out "
+           "built by adding scaled EOG to clean EEG, which suits regression. On the unseen OSF people gated regression "
+           "also removes more blink signal at the back than ASR, while ungated regression changes resting EEG "
+           "heavily (Section VII). We keep ASR because it needs no training "
+           "and no eye-signal estimate, calibrates on the recording itself and is the standard method; regression is "
+           "an alternative, not part of the proposed method. A dataset with real muscle or movement bursts at the "
+           f"back is needed to show what back-of-head ASR adds. Second, the fold models were trained for {cv_ep} epochs and the final model for {epochs}. Held-out "
            f"performance after {epochs} epochs was not measured and could be higher or lower. Third, the method "
            "targets eye artifacts only; muscle and movement artifacts at the front are left to other methods.")
 
@@ -1461,8 +1485,9 @@ def build(r, out, r3b_done=False, style='access'):
            f"{f(O('final', 'corr_B'))}. Over the whole head the regional design reaches {f(wh_n['whole']['snr'])} dB, "
            f"against {f(wh_asr['whole']['snr'])} dB for whole-head ASR, " +
            ("a gain that comes from the frontal channels; on these recordings none of the seven ASR variants we "
-            "tested reliably adds to it at the back. Regression on the estimated EOG does improve the back on Klados "
-            "and is the next back stage to test on real recordings." if not var_helps else
+            "tested reliably adds to it at the back. Gated regression on the EOG estimated by EOGNet scores higher at "
+            "the back on Klados and removes slightly more blink signal on the unseen OSF people, so it is a strong "
+            "alternative back stage; we keep ASR, which needs no training and no eye-signal estimate." if not var_helps else
             f"and {var_lab[var_best]} at the back adds {f(var_gain[var_best])} dB."), first=True)
     P.h1("Code and data availability")
     P.para("Code, result files and figure sources are at github.com/saltypal/Lateral-eye-Artifact-removal. Klados and "
