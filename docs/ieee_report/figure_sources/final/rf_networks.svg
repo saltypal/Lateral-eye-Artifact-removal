@@ -77,16 +77,16 @@
 <text x="911.9" y="235.9" font-family="Liberation Sans, Arial" font-size="12.5">p(eye artifact)</text>
 <text x="912.2" y="250.9" font-family="Liberation Sans, Arial" font-size="12.5">130 k params</text>
 <polyline points="847.1144278606964,239.0 865.2238805970148,239.0" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
-<text x="0.0" y="333.5" font-family="Liberation Sans, Arial" font-size="14.0" font-weight="bold">(d) Judges</text>
-<text x="0.0" y="350.3" font-family="Liberation Sans, Arial" font-size="14.0" font-weight="bold">(training only)</text>
+<text x="0.0" y="333.5" font-family="Liberation Sans, Arial" font-size="14.0" font-weight="bold">(d) Discrimi-</text>
+<text x="0.0" y="350.3" font-family="Liberation Sans, Arial" font-size="14.0" font-weight="bold">nators</text>
 <rect x="125" y="302" width="179.13385826771653" height="70" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
 <text x="178.8" y="326.4" font-family="Liberation Sans, Arial" font-size="12.5">one channel:</text>
 <text x="173.2" y="341.4" font-family="Liberation Sans, Arial" font-size="12.5">output or clean</text>
 <text x="185.9" y="356.4" font-family="Liberation Sans, Arial" font-size="12.5">(1 × 1024)</text>
 <rect x="323.2414698162729" y="302" width="513.5170603674541" height="70" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
-<text x="436.4" y="326.4" font-family="Liberation Sans, Arial" font-size="12.5">D</text>
-<text x="445.4" y="329.5" font-family="Liberation Sans, Arial" font-size="9.0">wave</text>
-<text x="466.5" y="326.4" font-family="Liberation Sans, Arial" font-size="12.5">: SN-Conv1d at 200, 100 and 50 Hz (3 judges)</text>
+<text x="437.1" y="326.4" font-family="Liberation Sans, Arial" font-size="12.5">D</text>
+<text x="446.2" y="329.5" font-family="Liberation Sans, Arial" font-size="9.0">wave</text>
+<text x="467.2" y="326.4" font-family="Liberation Sans, Arial" font-size="12.5">: SN-Conv1d at 200, 100 and 50 Hz (3 scales)</text>
 <text x="434.8" y="341.4" font-family="Liberation Sans, Arial" font-size="12.5">D</text>
 <text x="443.8" y="344.5" font-family="Liberation Sans, Arial" font-size="9.0">spec</text>
 <text x="462.8" y="341.4" font-family="Liberation Sans, Arial" font-size="12.5">: SN-Conv2d on the log-STFT (128-point Hann)</text>

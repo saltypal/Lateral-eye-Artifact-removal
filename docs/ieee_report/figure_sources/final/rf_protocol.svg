@@ -7,7 +7,7 @@
 <polyline points="22,62 328,62" fill="none" stroke="#000" stroke-width="1.0"/>
 <text x="80.4" y="83.5" font-family="Liberation Sans, Arial" font-size="13.5">19 channels, 200 Hz, 27 s each</text>
 <text x="91.3" y="101.0" font-family="Liberation Sans, Arial" font-size="13.5">clean EEG and EOG known</text>
-<text x="101.5" y="118.6" font-family="Liberation Sans, Arial" font-size="13.5">5 groups, split by person</text>
+<text x="89.5" y="118.6" font-family="Liberation Sans, Arial" font-size="13.5">5 folds, grouped by similarity</text>
 <rect x="355" y="10" width="330" height="125" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
 <text x="503.6" y="32.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">OSF</text>
 <text x="440.5" y="51.7" font-family="Liberation Sans, Arial" font-size="13.5">(real EEG, 27 participants)</text>
