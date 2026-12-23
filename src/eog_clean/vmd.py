@@ -8,12 +8,12 @@ and Zosso, DOI 10.1109/TSP.2013.2288675.
 Only positive frequencies need storage. Preserve vmdpy's penultimate-iterate
 return convention for reproducible comparison; this is an offline solver.
 """
+
 import time
 import numpy as np
 
 
-def rolling_decompose(values, modes=5, alpha=1000, fs=200,
-                      tolerance=1e-6, max_iterations=500):
+def rolling_decompose(values, modes=5, alpha=1000, fs=200, tolerance=1e-6, max_iterations=500):
     values = np.asarray(values, dtype=np.float64)
     if values.ndim != 1 or values.size < 32 or not np.isfinite(values).all():
         raise ValueError("VMD needs a finite continuous vector of at least 32 samples")
@@ -22,18 +22,17 @@ def rolling_decompose(values, modes=5, alpha=1000, fs=200,
     if not np.isfinite(tolerance) or tolerance <= 0 or max_iterations < 3:
         raise ValueError("Invalid VMD stopping rule")
     padded = np.pad(values, (0, values.size % 2), mode="edge")
-    scale = float(np.sqrt(np.mean(padded ** 2)))
+    scale = float(np.sqrt(np.mean(padded**2)))
     if scale <= np.finfo(float).tiny:
         raise ValueError("RMS-normalized VMD requires a nonzero signal")
     normalized = padded / scale
     half = normalized.size // 2
-    mirrored = np.concatenate([normalized[:half][::-1], normalized,
-                               normalized[-half:][::-1]])
+    mirrored = np.concatenate([normalized[:half][::-1], normalized, normalized[-half:][::-1]])
     width = mirrored.size
     # Use the reference's exact frequency expression, including rounding.
     frequencies = np.arange(1, width + 1) / width - 0.5 - 1 / width
-    frequencies = frequencies[width // 2:]
-    target_spectrum = np.fft.fftshift(np.fft.fft(mirrored))[width // 2:]
+    frequencies = frequencies[width // 2 :]
+    target_spectrum = np.fft.fftshift(np.fft.fft(mirrored))[width // 2 :]
     previous = np.zeros((modes, frequencies.size), dtype=np.complex128)
     centers = (0.5 / modes) * np.arange(modes)
     accumulator = np.zeros(frequencies.size, dtype=np.complex128)
@@ -63,22 +62,31 @@ def rolling_decompose(values, modes=5, alpha=1000, fs=200,
         previous, centers = current, current_centers
         iterations += 1
     full_spectrum = np.zeros((modes, width), dtype=np.complex128)
-    full_spectrum[:, width // 2:] = returned_spectrum
+    full_spectrum[:, width // 2 :] = returned_spectrum
     reflected_indices = np.arange(1, width // 2 + 1)[::-1]
     full_spectrum[:, reflected_indices] = np.conj(returned_spectrum)
     full_spectrum[:, 0] = np.conj(full_spectrum[:, -1])
     vectors = np.fft.ifft(np.fft.ifftshift(full_spectrum, axes=-1), axis=-1).real
-    vectors = vectors[:, width // 4:3 * width // 4][:, :values.size] * scale
+    vectors = vectors[:, width // 4 : 3 * width // 4][:, : values.size] * scale
     order = np.argsort(returned_centers)
     vectors = vectors[order]
     residual = values - vectors.sum(axis=0)
-    diagnostics = {"centers_hz": (returned_centers[order] * fs).tolist(),
-        "iterations": iterations, "hit_iteration_limit": iterations >= max_iterations - 1,
-        "max_iterations": max_iterations, "last_update_difference": difference,
-        "runtime_s": time.perf_counter() - started, "solver_amplitude_scale": scale,
-        "rms_normalized_stopping": True, "stopping_tolerance": tolerance,
-        "iteration_history_stored": False, "iteration_spectra_buffers": 2,
+    diagnostics = {
+        "centers_hz": (returned_centers[order] * fs).tolist(),
+        "iterations": iterations,
+        "hit_iteration_limit": iterations >= max_iterations - 1,
+        "max_iterations": max_iterations,
+        "last_update_difference": difference,
+        "runtime_s": time.perf_counter() - started,
+        "solver_amplitude_scale": scale,
+        "rms_normalized_stopping": True,
+        "stopping_tolerance": tolerance,
+        "iteration_history_stored": False,
+        "iteration_spectra_buffers": 2,
         "spectral_iterate_storage_bytes": int(2 * previous.nbytes),
-        "residual_ratio": float(np.linalg.norm(residual) / max(np.linalg.norm(values), np.finfo(float).tiny)),
-        "return_convention": "vmdpy 0.2 penultimate iterate"}
+        "residual_ratio": float(
+            np.linalg.norm(residual) / max(np.linalg.norm(values), np.finfo(float).tiny)
+        ),
+        "return_convention": "vmdpy 0.2 penultimate iterate",
+    }
     return vectors.astype(np.float32), residual.astype(np.float32), diagnostics

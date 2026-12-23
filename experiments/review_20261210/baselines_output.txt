@@ -1,0 +1,34 @@
+===== VAL
+identity (raw)                                          F= -0.78 NF= 14.01 ALL=  3.34
+per-window blind OLS regression (no clean, no training) F= 15.77 NF= 20.91 ALL= 18.29
+same-record 10s-prefix blind OLS (causal calibration)   F=  1.72 NF=  1.75 ALL=  1.74
+train-pooled blind OLS coefficients                     F= 24.38 NF= 38.67 ALL= 28.48
+train-supervised linear (clean used on TRAIN only)      F= 24.79 NF= 39.65 ALL= 28.92
+===== TEST
+identity (raw)                                          F= -0.83 NF= 13.16 ALL=  2.83
+per-window blind OLS regression (no clean, no training) F= 14.32 NF= 16.50 ALL= 15.47
+same-record 10s-prefix blind OLS (causal calibration)   F=  0.76 NF=  7.97 ALL=  3.60
+train-pooled blind OLS coefficients                     F= 22.79 NF= 36.40 ALL= 26.43
+train-supervised linear (clean used on TRAIN only)      F= 23.05 NF= 37.00 ALL= 26.71
+true mixing coef FP1 H,V across records: mean [0.05 0.47]  std [2.54988897e-09 1.51021164e-09]
+true coef CV per channel (V axis): [0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
+
+##### UNCENTERED application (no per-window mean removal; data already high-passed)
+===== VAL
+per-window blind OLS, uncentered                        F= 16.36 NF= 20.99 ALL= 18.69
+same-record 9s-prefix blind OLS, uncentered             F=  1.23 NF=  2.24 ALL=  1.84
+train-pooled blind OLS, uncentered (no clean labels)    F= 34.84 NF= 45.50 ALL= 38.61
+train-supervised linear, uncentered                     F=144.95 NF=152.26 ALL=148.10
+===== TEST
+per-window blind OLS, uncentered                        F= 14.94 NF= 16.60 ALL= 15.85
+same-record 9s-prefix blind OLS, uncentered             F=  0.55 NF= 17.09 ALL=  4.32
+train-pooled blind OLS, uncentered (no clean labels)    F= 35.13 NF= 45.14 ALL= 38.45
+train-supervised linear, uncentered                     F=144.40 NF=150.15 ALL=146.89
+
+##### EEG-ONLY at runtime (EOG used only in training to learn the ocular spatial subspace)
+VAL EEG-only SSP: project out train-learned 2D ocular topography F=  0.80 NF= 13.78 ALL=  4.81
+VAL EEG-only ridge-reconstructed EOG then subtract      F=  1.25 NF= 14.47 ALL=  5.28
+TEST EEG-only SSP: project out train-learned 2D ocular topography F=  1.06 NF= 13.26 ALL=  4.60
+TEST EEG-only ridge-reconstructed EOG then subtract     F=  1.55 NF= 14.02 ALL=  5.12
+VAL EEG-only supervised static spatial filter 19x19     F=  7.88 NF= 21.32 ALL= 11.92
+TEST EEG-only supervised static spatial filter 19x19    F=  6.83 NF= 19.68 ALL= 10.43
