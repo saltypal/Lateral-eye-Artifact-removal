@@ -1,0 +1,14 @@
+fold 3 raw                                                  frontal -0.55 non-frontal 11.19 whole 6.86
+fold 3 EOG regression [est] whole head                      frontal 6.01 non-frontal 13.83 whole 10.95
+fold 3 E-ASR k=17 whole head                                frontal 1.83 non-frontal 10.27 whole 7.16
+fold 3 gated EOG regression [est] whole head                frontal 5.83 non-frontal 13.83 whole 10.88
+fold 3 gated E-ASR k=17 whole head                          frontal 1.75 non-frontal 10.33 whole 7.17
+fold 3 SF-GAN [none] + back unchanged                       frontal 8.24 non-frontal 11.19 whole 10.10
+fold 3 SF-GAN [none] + EOG regression [est] back            frontal 8.24 non-frontal 13.83 whole 11.77
+fold 3 SF-GAN [none] + E-ASR k=17 back                      frontal 8.24 non-frontal 10.27 whole 9.52
+fold 3 SF-GAN [none] + gated EOG regression [est] back      frontal 8.24 non-frontal 13.83 whole 11.77
+fold 3 SF-GAN [none] + gated E-ASR k=17 back                frontal 8.24 non-frontal 10.33 whole 9.56
+fold 3 raw, then high-pass                                  frontal 3.42 non-frontal 15.76 whole 11.21
+fold 3 check: raw windows joined, then high-pass            frontal 3.36 non-frontal 15.76 whole 11.19
+fold 3 SF-GAN [none], then high-pass                        frontal 10.79 non-frontal 15.76 whole 13.93
+fold 3 SF-GAN [est], then high-pass                         frontal 11.23 non-frontal 15.76 whole 14.09

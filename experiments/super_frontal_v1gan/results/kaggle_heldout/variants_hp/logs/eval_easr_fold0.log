@@ -1,0 +1,10 @@
+fold 0 raw                                                  frontal 0.33 non-frontal 12.73 whole 8.16
+fold 0 EOG regression [est] whole head                      frontal 6.12 non-frontal 15.15 whole 11.83
+fold 0 E-ASR k=17 whole head                                frontal 3.95 non-frontal 11.73 whole 8.87
+fold 0 gated EOG regression [est] whole head                frontal 3.98 non-frontal 15.27 whole 11.11
+fold 0 gated E-ASR k=17 whole head                          frontal 2.63 non-frontal 12.57 whole 8.91
+fold 0 SF-GAN [none] + back unchanged                       frontal 7.12 non-frontal 12.73 whole 10.66
+fold 0 SF-GAN [none] + EOG regression [est] back            frontal 7.12 non-frontal 15.15 whole 12.19
+fold 0 SF-GAN [none] + E-ASR k=17 back                      frontal 7.12 non-frontal 11.73 whole 10.03
+fold 0 SF-GAN [none] + gated EOG regression [est] back      frontal 7.12 non-frontal 15.27 whole 12.27
+fold 0 SF-GAN [none] + gated E-ASR k=17 back                frontal 7.12 non-frontal 12.57 whole 10.56

@@ -1,0 +1,259 @@
+[{"stream_name":"stderr","time":8.294844977,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":8.294907604,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":9.526589960999999,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.526625334,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.526631124,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.52663514,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.387340355,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.387384765,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.387390678,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.387394672,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":19.254217326,"data":"git b5488b932771fca9883ccd12f38659b092fcdb59 build 20261222T195109Z\n"}
+,{"stream_name":"stdout","time":19.254255653,"data":"python 3.13.18 Linux-6.18.67+-x86_64-with-glibc2.39 cpus 4\n"}
+,{"stream_name":"stdout","time":21.623048425,"data":"torch 2.11.0+cpu cuda False gpus []\n"}
+,{"stream_name":"stdout","time":24.218874578,"data":"extracted klados 5 files\n"}
+,{"stream_name":"stdout","time":35.826733823,"data":"extracted Dataset1_OSF 101 files\n"}
+,{"stream_name":"stdout","time":231.657419333,"data":"klados windows 1431 vmd seconds 135.8 {'3_500': {'cap_rate': 0.09294199860237597, 'median_iterations': 68.0}}\n"}
+,{"stream_name":"stdout","time":235.989194419,"data":"OSF external data study01_p01_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p01_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":238.574160708,"data":"OSF external data study01_p02_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p02_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":241.052748243,"data":"OSF external data study01_p03_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p03_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":243.516133626,"data":"OSF external data study01_p04_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p04_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":245.885290651,"data":"OSF external data study01_p05_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p05_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":248.218230512,"data":"OSF external data study02_p02_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p02_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":250.549660823,"data":"OSF external data study02_p03_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p03_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":252.897771901,"data":"OSF external data study02_p06_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p06_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":255.171873724,"data":"OSF external data study02_p07_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p07_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":257.525212623,"data":"OSF external data study02_p08_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p08_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":259.975181094,"data":"OSF external data study02_p09_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p09_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":262.55728052,"data":"OSF external data study02_p10_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p10_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":265.22994489,"data":"OSF external data study02_p11_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p11_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":267.940800202,"data":"OSF external data study02_p12_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p12_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":270.539697056,"data":"OSF external data study02_p13_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p13_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":273.220697632,"data":"OSF external data study02_p14_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p14_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":275.905235201,"data":"OSF external data study02_p15_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p15_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":278.504093459,"data":"OSF external data study02_p16_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p16_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":281.149955706,"data":"OSF external data study02_p17_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p17_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":283.893681799,"data":"OSF external data study02_p18_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p18_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":286.447572702,"data":"OSF external data study03_p03_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p03_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":289.052312945,"data":"OSF external data study03_p19_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p19_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":291.426674063,"data":"OSF external data study03_p20_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p20_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":293.779379343,"data":"OSF external data study03_p21_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p21_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":296.047213222,"data":"OSF external data study03_p22_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p22_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":298.311802255,"data":"OSF external data study03_p23_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p23_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":300.541726155,"data":"OSF external data study03_p24_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p24_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":303.053364609,"data":"OSF external data study03_p25_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p25_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":305.475987916,"data":"OSF external data study03_p26_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p26_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":307.917240841,"data":"OSF external data study03_p27_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p27_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":309.901874284,"data":"skip study04_p08_prep FileNotFoundError(\"FDT absent: declared='ebs_prep.fdt'; companion='study04_p08_prep.fdt'\")\n"}
+,{"stream_name":"stdout","time":311.545890356,"data":"skip study04_p28_prep FileNotFoundError(\"FDT absent: declared='ebs_prep.fdt'; companion='study04_p28_prep.fdt'\")\n"}
+,{"stream_name":"stdout","time":779.218547736,"data":"osf windows 2822 sessions 30 vmd seconds 467.1 {'3_500': {'cap_rate': 0.16583982990786675, 'median_iterations': 151.0}}\n"}
+,{"stream_name":"stdout","time":785.23383561,"data":"folds from filtered data equal the original folds: False (originals are used)\n"}
+,{"stream_name":"stdout","time":930.209237109,"data":"0 / 848\n"}
+,{"stream_name":"stdout","time":1021.916286875,"data":"100 / 848\n"}
+,{"stream_name":"stdout","time":1113.128244293,"data":"200 / 848\n"}
+,{"stream_name":"stdout","time":1204.288058188,"data":"300 / 848\n"}
+,{"stream_name":"stdout","time":1294.584069784,"data":"400 / 848\n"}
+,{"stream_name":"stdout","time":1477.675461962,"data":"500 / 848\n"}
+,{"stream_name":"stdout","time":1675.419266142,"data":"600 / 848\n"}
+,{"stream_name":"stdout","time":1875.548607922,"data":"700 / 848\n"}
+,{"stream_name":"stdout","time":2075.548417871,"data":"800 / 848\n"}
+,{"stream_name":"stdout","time":2154.878701695,"data":"seconds per recording {'ASR': 3.65, 'Juggler ASR': 7.92}\n"}
+,{"stream_name":"stdout","time":2489.553125452,"data":"fold 0 raw                                                  frontal 0.33 non-frontal 12.73 whole 8.16\n"}
+,{"stream_name":"stdout","time":2489.553234598,"data":"fold 0 EOG regression [est] whole head                      frontal 6.12 non-frontal 15.15 whole 11.83\n"}
+,{"stream_name":"stdout","time":2489.553241428,"data":"fold 0 ASR k=10 whole head                                  frontal 5.54 non-frontal 12.60 whole 10.00\n"}
+,{"stream_name":"stdout","time":2489.553246586,"data":"fold 0 ASR k=15 whole head                                  frontal 4.73 non-frontal 13.34 whole 10.17\n"}
+,{"stream_name":"stdout","time":2489.553251699,"data":"fold 0 ASR k=20 whole head                                  frontal 4.05 non-frontal 14.03 whole 10.35\n"}
+,{"stream_name":"stdout","time":2489.553256499,"data":"fold 0 ASR k=30 whole head                                  frontal 2.44 non-frontal 13.57 whole 9.47\n"}
+,{"stream_name":"stdout","time":2489.553260817,"data":"fold 0 Juggler ASR k=10 whole head                          frontal 5.67 non-frontal 11.89 whole 9.60\n"}
+,{"stream_name":"stdout","time":2489.553265652,"data":"fold 0 Juggler ASR k=15 whole head                          frontal 5.56 non-frontal 13.45 whole 10.54\n"}
+,{"stream_name":"stdout","time":2489.553269851,"data":"fold 0 Juggler ASR k=20 whole head                          frontal 5.23 non-frontal 13.99 whole 10.76\n"}
+,{"stream_name":"stdout","time":2489.553274386,"data":"fold 0 Juggler ASR k=30 whole head                          frontal 4.59 non-frontal 14.75 whole 11.01\n"}
+,{"stream_name":"stdout","time":2489.553278973,"data":"fold 0 gated EOG regression [est] whole head                frontal 3.98 non-frontal 15.27 whole 11.11\n"}
+,{"stream_name":"stdout","time":2489.553298051,"data":"fold 0 gated ASR k=10 whole head                            frontal 3.64 non-frontal 13.60 whole 9.93\n"}
+,{"stream_name":"stdout","time":2489.553301819,"data":"fold 0 gated ASR k=15 whole head                            frontal 3.08 non-frontal 13.78 whole 9.84\n"}
+,{"stream_name":"stdout","time":2489.553305096,"data":"fold 0 gated ASR k=20 whole head                            frontal 2.54 non-frontal 13.92 whole 9.73\n"}
+,{"stream_name":"stdout","time":2489.553308581,"data":"fold 0 gated ASR k=30 whole head                            frontal 1.67 non-frontal 13.55 whole 9.17\n"}
+,{"stream_name":"stdout","time":2489.553312136,"data":"fold 0 gated Juggler ASR k=10 whole head                    frontal 3.78 non-frontal 13.14 whole 9.69\n"}
+,{"stream_name":"stdout","time":2489.553315513,"data":"fold 0 gated Juggler ASR k=15 whole head                    frontal 3.69 non-frontal 13.69 whole 10.01\n"}
+,{"stream_name":"stdout","time":2489.553318809,"data":"fold 0 gated Juggler ASR k=20 whole head                    frontal 3.51 non-frontal 14.00 whole 10.14\n"}
+,{"stream_name":"stdout","time":2489.553322436,"data":"fold 0 gated Juggler ASR k=30 whole head                    frontal 2.95 non-frontal 14.10 whole 9.99\n"}
+,{"stream_name":"stdout","time":2489.553337145,"data":"fold 0 SF-GAN [none] + back unchanged                       frontal 7.12 non-frontal 12.73 whole 10.66\n"}
+,{"stream_name":"stdout","time":2489.553341773,"data":"fold 0 SF-GAN [none] + EOG regression [est] back            frontal 7.12 non-frontal 15.15 whole 12.19\n"}
+,{"stream_name":"stdout","time":2489.553345488,"data":"fold 0 SF-GAN [none] + ASR k=10 back                        frontal 7.12 non-frontal 12.60 whole 10.58\n"}
+,{"stream_name":"stdout","time":2489.553349015,"data":"fold 0 SF-GAN [none] + ASR k=15 back                        frontal 7.12 non-frontal 13.34 whole 11.05\n"}
+,{"stream_name":"stdout","time":2489.553352478,"data":"fold 0 SF-GAN [none] + ASR k=20 back                        frontal 7.12 non-frontal 14.03 whole 11.48\n"}
+,{"stream_name":"stdout","time":2489.553356069,"data":"fold 0 SF-GAN [none] + ASR k=30 back                        frontal 7.12 non-frontal 13.57 whole 11.20\n"}
+,{"stream_name":"stdout","time":2489.55336013,"data":"fold 0 SF-GAN [none] + Juggler ASR k=10 back                frontal 7.12 non-frontal 11.89 whole 10.13\n"}
+,{"stream_name":"stdout","time":2489.553363628,"data":"fold 0 SF-GAN [none] + Juggler ASR k=15 back                frontal 7.12 non-frontal 13.45 whole 11.11\n"}
+,{"stream_name":"stdout","time":2489.553367422,"data":"fold 0 SF-GAN [none] + Juggler ASR k=20 back                frontal 7.12 non-frontal 13.99 whole 11.46\n"}
+,{"stream_name":"stdout","time":2489.553370984,"data":"fold 0 SF-GAN [none] + Juggler ASR k=30 back                frontal 7.12 non-frontal 14.75 whole 11.94\n"}
+,{"stream_name":"stdout","time":2489.553374575,"data":"fold 0 SF-GAN [none] + gated EOG regression [est] back      frontal 7.12 non-frontal 15.27 whole 12.27\n"}
+,{"stream_name":"stdout","time":2489.553378062,"data":"fold 0 SF-GAN [none] + gated ASR k=10 back                  frontal 7.12 non-frontal 13.60 whole 11.21\n"}
+,{"stream_name":"stdout","time":2489.553381701,"data":"fold 0 SF-GAN [none] + gated ASR k=15 back                  frontal 7.12 non-frontal 13.78 whole 11.33\n"}
+,{"stream_name":"stdout","time":2489.553385576,"data":"fold 0 SF-GAN [none] + gated ASR k=20 back                  frontal 7.12 non-frontal 13.92 whole 11.42\n"}
+,{"stream_name":"stdout","time":2489.553389092,"data":"fold 0 SF-GAN [none] + gated ASR k=30 back                  frontal 7.12 non-frontal 13.55 whole 11.18\n"}
+,{"stream_name":"stdout","time":2489.553393381,"data":"fold 0 SF-GAN [none] + gated Juggler ASR k=10 back          frontal 7.12 non-frontal 13.14 whole 10.92\n"}
+,{"stream_name":"stdout","time":2489.553401643,"data":"fold 0 SF-GAN [none] + gated Juggler ASR k=15 back          frontal 7.12 non-frontal 13.69 whole 11.27\n"}
+,{"stream_name":"stdout","time":2489.553405222,"data":"fold 0 SF-GAN [none] + gated Juggler ASR k=20 back          frontal 7.12 non-frontal 14.00 whole 11.47\n"}
+,{"stream_name":"stdout","time":2489.553408656,"data":"fold 0 SF-GAN [none] + gated Juggler ASR k=30 back          frontal 7.12 non-frontal 14.10 whole 11.53\n"}
+,{"stream_name":"stdout","time":2499.171690202,"data":"fold 1 raw                                                  frontal 4.96 non-frontal 16.55 whole 12.28\n"}
+,{"stream_name":"stdout","time":2499.171738111,"data":"fold 1 EOG regression [est] whole head                      frontal 7.28 non-frontal 16.00 whole 12.79\n"}
+,{"stream_name":"stdout","time":2499.171743357,"data":"fold 1 ASR k=10 whole head                                  frontal 6.45 non-frontal 14.72 whole 11.67\n"}
+,{"stream_name":"stdout","time":2499.171747379,"data":"fold 1 ASR k=15 whole head                                  frontal 6.17 non-frontal 15.75 whole 12.22\n"}
+,{"stream_name":"stdout","time":2499.171751212,"data":"fold 1 ASR k=20 whole head                                  frontal 5.60 non-frontal 16.04 whole 12.20\n"}
+,{"stream_name":"stdout","time":2499.171754848,"data":"fold 1 ASR k=30 whole head                                  frontal 5.52 non-frontal 16.40 whole 12.39\n"}
+,{"stream_name":"stdout","time":2499.171758524,"data":"fold 1 Juggler ASR k=10 whole head                          frontal 6.16 non-frontal 12.83 whole 10.37\n"}
+,{"stream_name":"stdout","time":2499.171762181,"data":"fold 1 Juggler ASR k=15 whole head                          frontal 6.65 non-frontal 14.67 whole 11.71\n"}
+,{"stream_name":"stdout","time":2499.171766003,"data":"fold 1 Juggler ASR k=20 whole head                          frontal 6.72 non-frontal 15.71 whole 12.39\n"}
+,{"stream_name":"stdout","time":2499.17176979,"data":"fold 1 Juggler ASR k=30 whole head                          frontal 6.31 non-frontal 16.46 whole 12.72\n"}
+,{"stream_name":"stdout","time":2499.171773449,"data":"fold 1 gated EOG regression [est] whole head                frontal 7.50 non-frontal 17.69 whole 13.94\n"}
+,{"stream_name":"stdout","time":2499.171806537,"data":"fold 1 gated ASR k=10 whole head                            frontal 6.47 non-frontal 16.05 whole 12.52\n"}
+,{"stream_name":"stdout","time":2499.171811053,"data":"fold 1 gated ASR k=15 whole head                            frontal 6.30 non-frontal 16.51 whole 12.75\n"}
+,{"stream_name":"stdout","time":2499.171814824,"data":"fold 1 gated ASR k=20 whole head                            frontal 6.03 non-frontal 16.73 whole 12.79\n"}
+,{"stream_name":"stdout","time":2499.171818507,"data":"fold 1 gated ASR k=30 whole head                            frontal 5.61 non-frontal 16.70 whole 12.62\n"}
+,{"stream_name":"stdout","time":2499.171822292,"data":"fold 1 gated Juggler ASR k=10 whole head                    frontal 6.81 non-frontal 15.97 whole 12.59\n"}
+,{"stream_name":"stdout","time":2499.17182604,"data":"fold 1 gated Juggler ASR k=15 whole head                    frontal 6.78 non-frontal 16.47 whole 12.90\n"}
+,{"stream_name":"stdout","time":2499.17182988,"data":"fold 1 gated Juggler ASR k=20 whole head                    frontal 6.65 non-frontal 16.73 whole 13.02\n"}
+,{"stream_name":"stdout","time":2499.171833433,"data":"fold 1 gated Juggler ASR k=30 whole head                    frontal 6.25 non-frontal 16.93 whole 12.99\n"}
+,{"stream_name":"stdout","time":2499.171839793,"data":"fold 1 SF-GAN [none] + back unchanged                       frontal 8.87 non-frontal 16.55 whole 13.72\n"}
+,{"stream_name":"stdout","time":2499.171843538,"data":"fold 1 SF-GAN [none] + EOG regression [est] back            frontal 8.87 non-frontal 16.00 whole 13.37\n"}
+,{"stream_name":"stdout","time":2499.171864999,"data":"fold 1 SF-GAN [none] + ASR k=10 back                        frontal 8.87 non-frontal 14.72 whole 12.56\n"}
+,{"stream_name":"stdout","time":2499.171868856,"data":"fold 1 SF-GAN [none] + ASR k=15 back                        frontal 8.87 non-frontal 15.75 whole 13.22\n"}
+,{"stream_name":"stdout","time":2499.171872669,"data":"fold 1 SF-GAN [none] + ASR k=20 back                        frontal 8.87 non-frontal 16.04 whole 13.40\n"}
+,{"stream_name":"stdout","time":2499.171876874,"data":"fold 1 SF-GAN [none] + ASR k=30 back                        frontal 8.87 non-frontal 16.40 whole 13.62\n"}
+,{"stream_name":"stdout","time":2499.171880457,"data":"fold 1 SF-GAN [none] + Juggler ASR k=10 back                frontal 8.87 non-frontal 12.83 whole 11.38\n"}
+,{"stream_name":"stdout","time":2499.171884178,"data":"fold 1 SF-GAN [none] + Juggler ASR k=15 back                frontal 8.87 non-frontal 14.67 whole 12.53\n"}
+,{"stream_name":"stdout","time":2499.17188742,"data":"fold 1 SF-GAN [none] + Juggler ASR k=20 back                frontal 8.87 non-frontal 15.71 whole 13.19\n"}
+,{"stream_name":"stdout","time":2499.171891086,"data":"fold 1 SF-GAN [none] + Juggler ASR k=30 back                frontal 8.87 non-frontal 16.46 whole 13.67\n"}
+,{"stream_name":"stdout","time":2499.171894352,"data":"fold 1 SF-GAN [none] + gated EOG regression [est] back      frontal 8.87 non-frontal 17.69 whole 14.44\n"}
+,{"stream_name":"stdout","time":2499.171897536,"data":"fold 1 SF-GAN [none] + gated ASR k=10 back                  frontal 8.87 non-frontal 16.05 whole 13.41\n"}
+,{"stream_name":"stdout","time":2499.171901418,"data":"fold 1 SF-GAN [none] + gated ASR k=15 back                  frontal 8.87 non-frontal 16.51 whole 13.70\n"}
+,{"stream_name":"stdout","time":2499.171905147,"data":"fold 1 SF-GAN [none] + gated ASR k=20 back                  frontal 8.87 non-frontal 16.73 whole 13.84\n"}
+,{"stream_name":"stdout","time":2499.171908535,"data":"fold 1 SF-GAN [none] + gated ASR k=30 back                  frontal 8.87 non-frontal 16.70 whole 13.82\n"}
+,{"stream_name":"stdout","time":2499.171912176,"data":"fold 1 SF-GAN [none] + gated Juggler ASR k=10 back          frontal 8.87 non-frontal 15.97 whole 13.35\n"}
+,{"stream_name":"stdout","time":2499.171915465,"data":"fold 1 SF-GAN [none] + gated Juggler ASR k=15 back          frontal 8.87 non-frontal 16.47 whole 13.67\n"}
+,{"stream_name":"stdout","time":2499.171918715,"data":"fold 1 SF-GAN [none] + gated Juggler ASR k=20 back          frontal 8.87 non-frontal 16.73 whole 13.83\n"}
+,{"stream_name":"stdout","time":2499.171922177,"data":"fold 1 SF-GAN [none] + gated Juggler ASR k=30 back          frontal 8.87 non-frontal 16.93 whole 13.96\n"}
+,{"stream_name":"stdout","time":2804.227596889,"data":"fold 2 raw                                                  frontal 4.79 non-frontal 16.15 whole 11.97\n"}
+,{"stream_name":"stdout","time":2804.22767067,"data":"fold 2 EOG regression [est] whole head                      frontal 6.58 non-frontal 14.59 whole 11.64\n"}
+,{"stream_name":"stdout","time":2804.227679911,"data":"fold 2 ASR k=10 whole head                                  frontal 5.26 non-frontal 11.51 whole 9.21\n"}
+,{"stream_name":"stdout","time":2804.227687041,"data":"fold 2 ASR k=15 whole head                                  frontal 5.34 non-frontal 13.11 whole 10.25\n"}
+,{"stream_name":"stdout","time":2804.22769438,"data":"fold 2 ASR k=20 whole head                                  frontal 5.16 non-frontal 13.70 whole 10.56\n"}
+,{"stream_name":"stdout","time":2804.227701824,"data":"fold 2 ASR k=30 whole head                                  frontal 5.05 non-frontal 14.33 whole 10.91\n"}
+,{"stream_name":"stdout","time":2804.227709243,"data":"fold 2 Juggler ASR k=10 whole head                          frontal 5.27 non-frontal 11.30 whole 9.08\n"}
+,{"stream_name":"stdout","time":2804.22773056,"data":"fold 2 Juggler ASR k=15 whole head                          frontal 5.73 non-frontal 12.80 whole 10.20\n"}
+,{"stream_name":"stdout","time":2804.227736224,"data":"fold 2 Juggler ASR k=20 whole head                          frontal 5.78 non-frontal 13.67 whole 10.76\n"}
+,{"stream_name":"stdout","time":2804.227741539,"data":"fold 2 Juggler ASR k=30 whole head                          frontal 5.60 non-frontal 14.86 whole 11.45\n"}
+,{"stream_name":"stdout","time":2804.227746696,"data":"fold 2 gated EOG regression [est] whole head                frontal 5.59 non-frontal 15.91 whole 12.11\n"}
+,{"stream_name":"stdout","time":2804.227752024,"data":"fold 2 gated ASR k=10 whole head                            frontal 5.02 non-frontal 14.87 whole 11.24\n"}
+,{"stream_name":"stdout","time":2804.227757228,"data":"fold 2 gated ASR k=15 whole head                            frontal 4.74 non-frontal 15.06 whole 11.25\n"}
+,{"stream_name":"stdout","time":2804.227762448,"data":"fold 2 gated ASR k=20 whole head                            frontal 4.60 non-frontal 15.14 whole 11.26\n"}
+,{"stream_name":"stdout","time":2804.227768095,"data":"fold 2 gated ASR k=30 whole head                            frontal 4.52 non-frontal 15.27 whole 11.31\n"}
+,{"stream_name":"stdout","time":2804.227791376,"data":"fold 2 gated Juggler ASR k=10 whole head                    frontal 5.06 non-frontal 14.89 whole 11.27\n"}
+,{"stream_name":"stdout","time":2804.227800709,"data":"fold 2 gated Juggler ASR k=15 whole head                    frontal 5.09 non-frontal 15.21 whole 11.48\n"}
+,{"stream_name":"stdout","time":2804.227805527,"data":"fold 2 gated Juggler ASR k=20 whole head                    frontal 4.98 non-frontal 15.31 whole 11.50\n"}
+,{"stream_name":"stdout","time":2804.227810313,"data":"fold 2 gated Juggler ASR k=30 whole head                    frontal 4.72 non-frontal 15.36 whole 11.44\n"}
+,{"stream_name":"stdout","time":2804.227817162,"data":"fold 2 SF-GAN [none] + back unchanged                       frontal 7.30 non-frontal 16.15 whole 12.89\n"}
+,{"stream_name":"stdout","time":2804.227822539,"data":"fold 2 SF-GAN [none] + EOG regression [est] back            frontal 7.30 non-frontal 14.59 whole 11.90\n"}
+,{"stream_name":"stdout","time":2804.227827573,"data":"fold 2 SF-GAN [none] + ASR k=10 back                        frontal 7.30 non-frontal 11.51 whole 9.96\n"}
+,{"stream_name":"stdout","time":2804.227832219,"data":"fold 2 SF-GAN [none] + ASR k=15 back                        frontal 7.30 non-frontal 13.11 whole 10.97\n"}
+,{"stream_name":"stdout","time":2804.227837443,"data":"fold 2 SF-GAN [none] + ASR k=20 back                        frontal 7.30 non-frontal 13.70 whole 11.34\n"}
+,{"stream_name":"stdout","time":2804.227842814,"data":"fold 2 SF-GAN [none] + ASR k=30 back                        frontal 7.30 non-frontal 14.33 whole 11.74\n"}
+,{"stream_name":"stdout","time":2804.227847951,"data":"fold 2 SF-GAN [none] + Juggler ASR k=10 back                frontal 7.30 non-frontal 11.30 whole 9.83\n"}
+,{"stream_name":"stdout","time":2804.227853057,"data":"fold 2 SF-GAN [none] + Juggler ASR k=15 back                frontal 7.30 non-frontal 12.80 whole 10.77\n"}
+,{"stream_name":"stdout","time":2804.2278583,"data":"fold 2 SF-GAN [none] + Juggler ASR k=20 back                frontal 7.30 non-frontal 13.67 whole 11.32\n"}
+,{"stream_name":"stdout","time":2804.227863853,"data":"fold 2 SF-GAN [none] + Juggler ASR k=30 back                frontal 7.30 non-frontal 14.86 whole 12.07\n"}
+,{"stream_name":"stdout","time":2804.227869009,"data":"fold 2 SF-GAN [none] + gated EOG regression [est] back      frontal 7.30 non-frontal 15.91 whole 12.74\n"}
+,{"stream_name":"stdout","time":2804.227880925,"data":"fold 2 SF-GAN [none] + gated ASR k=10 back                  frontal 7.30 non-frontal 14.87 whole 12.08\n"}
+,{"stream_name":"stdout","time":2804.227886234,"data":"fold 2 SF-GAN [none] + gated ASR k=15 back                  frontal 7.30 non-frontal 15.06 whole 12.20\n"}
+,{"stream_name":"stdout","time":2804.227891584,"data":"fold 2 SF-GAN [none] + gated ASR k=20 back                  frontal 7.30 non-frontal 15.14 whole 12.25\n"}
+,{"stream_name":"stdout","time":2804.22789671,"data":"fold 2 SF-GAN [none] + gated ASR k=30 back                  frontal 7.30 non-frontal 15.27 whole 12.34\n"}
+,{"stream_name":"stdout","time":2804.227901902,"data":"fold 2 SF-GAN [none] + gated Juggler ASR k=10 back          frontal 7.30 non-frontal 14.89 whole 12.10\n"}
+,{"stream_name":"stdout","time":2804.227907091,"data":"fold 2 SF-GAN [none] + gated Juggler ASR k=15 back          frontal 7.30 non-frontal 15.21 whole 12.30\n"}
+,{"stream_name":"stdout","time":2804.227912408,"data":"fold 2 SF-GAN [none] + gated Juggler ASR k=20 back          frontal 7.30 non-frontal 15.31 whole 12.36\n"}
+,{"stream_name":"stdout","time":2804.227917849,"data":"fold 2 SF-GAN [none] + gated Juggler ASR k=30 back          frontal 7.30 non-frontal 15.36 whole 12.39\n"}
+,{"stream_name":"stdout","time":2820.818329289,"data":"fold 3 raw                                                  frontal 3.42 non-frontal 15.76 whole 11.21\n"}
+,{"stream_name":"stdout","time":2820.818377165,"data":"fold 3 EOG regression [est] whole head                      frontal 6.84 non-frontal 15.72 whole 12.45\n"}
+,{"stream_name":"stdout","time":2820.818382148,"data":"fold 3 ASR k=10 whole head                                  frontal 6.67 non-frontal 15.36 whole 12.16\n"}
+,{"stream_name":"stdout","time":2820.818385743,"data":"fold 3 ASR k=15 whole head                                  frontal 6.17 non-frontal 15.67 whole 12.17\n"}
+,{"stream_name":"stdout","time":2820.818389522,"data":"fold 3 ASR k=20 whole head                                  frontal 5.74 non-frontal 16.11 whole 12.29\n"}
+,{"stream_name":"stdout","time":2820.818393289,"data":"fold 3 ASR k=30 whole head                                  frontal 4.81 non-frontal 16.04 whole 11.90\n"}
+,{"stream_name":"stdout","time":2820.818397232,"data":"fold 3 Juggler ASR k=10 whole head                          frontal 6.84 non-frontal 13.51 whole 11.05\n"}
+,{"stream_name":"stdout","time":2820.818400881,"data":"fold 3 Juggler ASR k=15 whole head                          frontal 7.41 non-frontal 15.69 whole 12.64\n"}
+,{"stream_name":"stdout","time":2820.81840487,"data":"fold 3 Juggler ASR k=20 whole head                          frontal 7.24 non-frontal 16.37 whole 13.01\n"}
+,{"stream_name":"stdout","time":2820.818408414,"data":"fold 3 Juggler ASR k=30 whole head                          frontal 6.20 non-frontal 16.70 whole 12.83\n"}
+,{"stream_name":"stdout","time":2820.818422998,"data":"fold 3 gated EOG regression [est] whole head                frontal 6.97 non-frontal 16.97 whole 13.29\n"}
+,{"stream_name":"stdout","time":2820.818426675,"data":"fold 3 gated ASR k=10 whole head                            frontal 6.29 non-frontal 15.77 whole 12.28\n"}
+,{"stream_name":"stdout","time":2820.818430233,"data":"fold 3 gated ASR k=15 whole head                            frontal 5.81 non-frontal 15.88 whole 12.17\n"}
+,{"stream_name":"stdout","time":2820.818434083,"data":"fold 3 gated ASR k=20 whole head                            frontal 5.34 non-frontal 15.97 whole 12.06\n"}
+,{"stream_name":"stdout","time":2820.818437678,"data":"fold 3 gated ASR k=30 whole head                            frontal 4.59 non-frontal 16.03 whole 11.82\n"}
+,{"stream_name":"stdout","time":2820.818446245,"data":"fold 3 gated Juggler ASR k=10 whole head                    frontal 6.71 non-frontal 14.76 whole 11.80\n"}
+,{"stream_name":"stdout","time":2820.818470459,"data":"fold 3 gated Juggler ASR k=15 whole head                    frontal 6.78 non-frontal 15.90 whole 12.54\n"}
+,{"stream_name":"stdout","time":2820.818474297,"data":"fold 3 gated Juggler ASR k=20 whole head                    frontal 6.68 non-frontal 16.36 whole 12.79\n"}
+,{"stream_name":"stdout","time":2820.818477631,"data":"fold 3 gated Juggler ASR k=30 whole head                    frontal 5.78 non-frontal 16.57 whole 12.59\n"}
+,{"stream_name":"stdout","time":2820.818482907,"data":"fold 3 SF-GAN [none] + back unchanged                       frontal 7.77 non-frontal 15.76 whole 12.81\n"}
+,{"stream_name":"stdout","time":2820.818486547,"data":"fold 3 SF-GAN [none] + EOG regression [est] back            frontal 7.77 non-frontal 15.72 whole 12.79\n"}
+,{"stream_name":"stdout","time":2820.818490011,"data":"fold 3 SF-GAN [none] + ASR k=10 back                        frontal 7.77 non-frontal 15.36 whole 12.56\n"}
+,{"stream_name":"stdout","time":2820.818493525,"data":"fold 3 SF-GAN [none] + ASR k=15 back                        frontal 7.77 non-frontal 15.67 whole 12.76\n"}
+,{"stream_name":"stdout","time":2820.818505017,"data":"fold 3 SF-GAN [none] + ASR k=20 back                        frontal 7.77 non-frontal 16.11 whole 13.03\n"}
+,{"stream_name":"stdout","time":2820.8185086,"data":"fold 3 SF-GAN [none] + ASR k=30 back                        frontal 7.77 non-frontal 16.04 whole 12.99\n"}
+,{"stream_name":"stdout","time":2820.818512475,"data":"fold 3 SF-GAN [none] + Juggler ASR k=10 back                frontal 7.77 non-frontal 13.51 whole 11.39\n"}
+,{"stream_name":"stdout","time":2820.818516033,"data":"fold 3 SF-GAN [none] + Juggler ASR k=15 back                frontal 7.77 non-frontal 15.69 whole 12.77\n"}
+,{"stream_name":"stdout","time":2820.818519888,"data":"fold 3 SF-GAN [none] + Juggler ASR k=20 back                frontal 7.77 non-frontal 16.37 whole 13.20\n"}
+,{"stream_name":"stdout","time":2820.818523421,"data":"fold 3 SF-GAN [none] + Juggler ASR k=30 back                frontal 7.77 non-frontal 16.70 whole 13.41\n"}
+,{"stream_name":"stdout","time":2820.818527006,"data":"fold 3 SF-GAN [none] + gated EOG regression [est] back      frontal 7.77 non-frontal 16.97 whole 13.58\n"}
+,{"stream_name":"stdout","time":2820.818530523,"data":"fold 3 SF-GAN [none] + gated ASR k=10 back                  frontal 7.77 non-frontal 15.77 whole 12.82\n"}
+,{"stream_name":"stdout","time":2820.818534361,"data":"fold 3 SF-GAN [none] + gated ASR k=15 back                  frontal 7.77 non-frontal 15.88 whole 12.89\n"}
+,{"stream_name":"stdout","time":2820.818538217,"data":"fold 3 SF-GAN [none] + gated ASR k=20 back                  frontal 7.77 non-frontal 15.97 whole 12.95\n"}
+,{"stream_name":"stdout","time":2820.818541866,"data":"fold 3 SF-GAN [none] + gated ASR k=30 back                  frontal 7.77 non-frontal 16.03 whole 12.99\n"}
+,{"stream_name":"stdout","time":2820.818545522,"data":"fold 3 SF-GAN [none] + gated Juggler ASR k=10 back          frontal 7.77 non-frontal 14.76 whole 12.18\n"}
+,{"stream_name":"stdout","time":2820.818549024,"data":"fold 3 SF-GAN [none] + gated Juggler ASR k=15 back          frontal 7.77 non-frontal 15.90 whole 12.91\n"}
+,{"stream_name":"stdout","time":2820.818552916,"data":"fold 3 SF-GAN [none] + gated Juggler ASR k=20 back          frontal 7.77 non-frontal 16.36 whole 13.19\n"}
+,{"stream_name":"stdout","time":2820.818556567,"data":"fold 3 SF-GAN [none] + gated Juggler ASR k=30 back          frontal 7.77 non-frontal 16.57 whole 13.33\n"}
+,{"stream_name":"stdout","time":3109.886144675,"data":"fold 4 raw                                                  frontal 5.28 non-frontal 18.80 whole 13.82\n"}
+,{"stream_name":"stdout","time":3109.886191595,"data":"fold 4 EOG regression [est] whole head                      frontal 7.73 non-frontal 17.09 whole 13.64\n"}
+,{"stream_name":"stdout","time":3109.886206876,"data":"fold 4 ASR k=10 whole head                                  frontal 7.48 non-frontal 16.22 whole 13.00\n"}
+,{"stream_name":"stdout","time":3109.88620999,"data":"fold 4 ASR k=15 whole head                                  frontal 6.82 non-frontal 17.22 whole 13.39\n"}
+,{"stream_name":"stdout","time":3109.886212648,"data":"fold 4 ASR k=20 whole head                                  frontal 5.96 non-frontal 17.29 whole 13.12\n"}
+,{"stream_name":"stdout","time":3109.886215196,"data":"fold 4 ASR k=30 whole head                                  frontal 5.53 non-frontal 17.56 whole 13.12\n"}
+,{"stream_name":"stdout","time":3109.886217675,"data":"fold 4 Juggler ASR k=10 whole head                          frontal 7.82 non-frontal 15.76 whole 12.84\n"}
+,{"stream_name":"stdout","time":3109.886220133,"data":"fold 4 Juggler ASR k=15 whole head                          frontal 8.15 non-frontal 17.51 whole 14.06\n"}
+,{"stream_name":"stdout","time":3109.886222645,"data":"fold 4 Juggler ASR k=20 whole head                          frontal 7.93 non-frontal 18.86 whole 14.83\n"}
+,{"stream_name":"stdout","time":3109.886225086,"data":"fold 4 Juggler ASR k=30 whole head                          frontal 6.85 non-frontal 19.39 whole 14.77\n"}
+,{"stream_name":"stdout","time":3109.886227729,"data":"fold 4 gated EOG regression [est] whole head                frontal 6.24 non-frontal 19.03 whole 14.32\n"}
+,{"stream_name":"stdout","time":3109.886230182,"data":"fold 4 gated ASR k=10 whole head                            frontal 6.00 non-frontal 18.57 whole 13.94\n"}
+,{"stream_name":"stdout","time":3109.8862327,"data":"fold 4 gated ASR k=15 whole head                            frontal 5.81 non-frontal 18.56 whole 13.86\n"}
+,{"stream_name":"stdout","time":3109.886235131,"data":"fold 4 gated ASR k=20 whole head                            frontal 5.65 non-frontal 18.48 whole 13.75\n"}
+,{"stream_name":"stdout","time":3109.886237571,"data":"fold 4 gated ASR k=30 whole head                            frontal 5.47 non-frontal 18.51 whole 13.71\n"}
+,{"stream_name":"stdout","time":3109.886239998,"data":"fold 4 gated Juggler ASR k=10 whole head                    frontal 6.13 non-frontal 18.48 whole 13.93\n"}
+,{"stream_name":"stdout","time":3109.886242516,"data":"fold 4 gated Juggler ASR k=15 whole head                    frontal 6.09 non-frontal 18.65 whole 14.02\n"}
+,{"stream_name":"stdout","time":3109.886245092,"data":"fold 4 gated Juggler ASR k=20 whole head                    frontal 5.99 non-frontal 18.86 whole 14.12\n"}
+,{"stream_name":"stdout","time":3109.886247727,"data":"fold 4 gated Juggler ASR k=30 whole head                    frontal 5.65 non-frontal 19.08 whole 14.13\n"}
+,{"stream_name":"stdout","time":3109.886251553,"data":"fold 4 SF-GAN [none] + back unchanged                       frontal 7.17 non-frontal 18.80 whole 14.51\n"}
+,{"stream_name":"stdout","time":3109.886254043,"data":"fold 4 SF-GAN [none] + EOG regression [est] back            frontal 7.17 non-frontal 17.09 whole 13.43\n"}
+,{"stream_name":"stdout","time":3109.886256533,"data":"fold 4 SF-GAN [none] + ASR k=10 back                        frontal 7.17 non-frontal 16.22 whole 12.88\n"}
+,{"stream_name":"stdout","time":3109.886258981,"data":"fold 4 SF-GAN [none] + ASR k=15 back                        frontal 7.17 non-frontal 17.22 whole 13.52\n"}
+,{"stream_name":"stdout","time":3109.886261449,"data":"fold 4 SF-GAN [none] + ASR k=20 back                        frontal 7.17 non-frontal 17.29 whole 13.56\n"}
+,{"stream_name":"stdout","time":3109.886263889,"data":"fold 4 SF-GAN [none] + ASR k=30 back                        frontal 7.17 non-frontal 17.56 whole 13.73\n"}
+,{"stream_name":"stdout","time":3109.886269034,"data":"fold 4 SF-GAN [none] + Juggler ASR k=10 back                frontal 7.17 non-frontal 15.76 whole 12.60\n"}
+,{"stream_name":"stdout","time":3109.886271787,"data":"fold 4 SF-GAN [none] + Juggler ASR k=15 back                frontal 7.17 non-frontal 17.51 whole 13.70\n"}
+,{"stream_name":"stdout","time":3109.886274245,"data":"fold 4 SF-GAN [none] + Juggler ASR k=20 back                frontal 7.17 non-frontal 18.86 whole 14.55\n"}
+,{"stream_name":"stdout","time":3109.886276701,"data":"fold 4 SF-GAN [none] + Juggler ASR k=30 back                frontal 7.17 non-frontal 19.39 whole 14.89\n"}
+,{"stream_name":"stdout","time":3109.886279168,"data":"fold 4 SF-GAN [none] + gated EOG regression [est] back      frontal 7.17 non-frontal 19.03 whole 14.66\n"}
+,{"stream_name":"stdout","time":3109.886281614,"data":"fold 4 SF-GAN [none] + gated ASR k=10 back                  frontal 7.17 non-frontal 18.57 whole 14.37\n"}
+,{"stream_name":"stdout","time":3109.886284063,"data":"fold 4 SF-GAN [none] + gated ASR k=15 back                  frontal 7.17 non-frontal 18.56 whole 14.37\n"}
+,{"stream_name":"stdout","time":3109.886286493,"data":"fold 4 SF-GAN [none] + gated ASR k=20 back                  frontal 7.17 non-frontal 18.48 whole 14.31\n"}
+,{"stream_name":"stdout","time":3109.886289228,"data":"fold 4 SF-GAN [none] + gated ASR k=30 back                  frontal 7.17 non-frontal 18.51 whole 14.33\n"}
+,{"stream_name":"stdout","time":3109.886291877,"data":"fold 4 SF-GAN [none] + gated Juggler ASR k=10 back          frontal 7.17 non-frontal 18.48 whole 14.31\n"}
+,{"stream_name":"stdout","time":3109.886294338,"data":"fold 4 SF-GAN [none] + gated Juggler ASR k=15 back          frontal 7.17 non-frontal 18.65 whole 14.42\n"}
+,{"stream_name":"stdout","time":3109.886296791,"data":"fold 4 SF-GAN [none] + gated Juggler ASR k=20 back          frontal 7.17 non-frontal 18.86 whole 14.55\n"}
+,{"stream_name":"stdout","time":3109.886299265,"data":"fold 4 SF-GAN [none] + gated Juggler ASR k=30 back          frontal 7.17 non-frontal 19.08 whole 14.69\n"}
+,{"stream_name":"stderr","time":3115.321823891,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3115.321865539,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3115.547773411,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3115.547835966,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3116.484082531,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3116.586719853,"data":"[NbConvertApp] Writing 37760 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3119.920021115,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3120.669436721,"data":"[NbConvertApp] Writing 331662 bytes to __results__.html\n"}
+]

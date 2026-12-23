@@ -1,0 +1,38 @@
+fold 4 raw                                                  frontal 5.28 non-frontal 18.80 whole 13.82
+fold 4 EOG regression [est] whole head                      frontal 7.73 non-frontal 17.09 whole 13.64
+fold 4 ASR k=10 whole head                                  frontal 7.48 non-frontal 16.22 whole 13.00
+fold 4 ASR k=15 whole head                                  frontal 6.82 non-frontal 17.22 whole 13.39
+fold 4 ASR k=20 whole head                                  frontal 5.96 non-frontal 17.29 whole 13.12
+fold 4 ASR k=30 whole head                                  frontal 5.53 non-frontal 17.56 whole 13.12
+fold 4 Juggler ASR k=10 whole head                          frontal 7.82 non-frontal 15.76 whole 12.84
+fold 4 Juggler ASR k=15 whole head                          frontal 8.15 non-frontal 17.51 whole 14.06
+fold 4 Juggler ASR k=20 whole head                          frontal 7.93 non-frontal 18.86 whole 14.83
+fold 4 Juggler ASR k=30 whole head                          frontal 6.85 non-frontal 19.39 whole 14.77
+fold 4 gated EOG regression [est] whole head                frontal 6.24 non-frontal 19.03 whole 14.32
+fold 4 gated ASR k=10 whole head                            frontal 6.00 non-frontal 18.57 whole 13.94
+fold 4 gated ASR k=15 whole head                            frontal 5.81 non-frontal 18.56 whole 13.86
+fold 4 gated ASR k=20 whole head                            frontal 5.65 non-frontal 18.48 whole 13.75
+fold 4 gated ASR k=30 whole head                            frontal 5.47 non-frontal 18.51 whole 13.71
+fold 4 gated Juggler ASR k=10 whole head                    frontal 6.13 non-frontal 18.48 whole 13.93
+fold 4 gated Juggler ASR k=15 whole head                    frontal 6.09 non-frontal 18.65 whole 14.02
+fold 4 gated Juggler ASR k=20 whole head                    frontal 5.99 non-frontal 18.86 whole 14.12
+fold 4 gated Juggler ASR k=30 whole head                    frontal 5.65 non-frontal 19.08 whole 14.13
+fold 4 SF-GAN [none] + back unchanged                       frontal 7.17 non-frontal 18.80 whole 14.51
+fold 4 SF-GAN [none] + EOG regression [est] back            frontal 7.17 non-frontal 17.09 whole 13.43
+fold 4 SF-GAN [none] + ASR k=10 back                        frontal 7.17 non-frontal 16.22 whole 12.88
+fold 4 SF-GAN [none] + ASR k=15 back                        frontal 7.17 non-frontal 17.22 whole 13.52
+fold 4 SF-GAN [none] + ASR k=20 back                        frontal 7.17 non-frontal 17.29 whole 13.56
+fold 4 SF-GAN [none] + ASR k=30 back                        frontal 7.17 non-frontal 17.56 whole 13.73
+fold 4 SF-GAN [none] + Juggler ASR k=10 back                frontal 7.17 non-frontal 15.76 whole 12.60
+fold 4 SF-GAN [none] + Juggler ASR k=15 back                frontal 7.17 non-frontal 17.51 whole 13.70
+fold 4 SF-GAN [none] + Juggler ASR k=20 back                frontal 7.17 non-frontal 18.86 whole 14.55
+fold 4 SF-GAN [none] + Juggler ASR k=30 back                frontal 7.17 non-frontal 19.39 whole 14.89
+fold 4 SF-GAN [none] + gated EOG regression [est] back      frontal 7.17 non-frontal 19.03 whole 14.66
+fold 4 SF-GAN [none] + gated ASR k=10 back                  frontal 7.17 non-frontal 18.57 whole 14.37
+fold 4 SF-GAN [none] + gated ASR k=15 back                  frontal 7.17 non-frontal 18.56 whole 14.37
+fold 4 SF-GAN [none] + gated ASR k=20 back                  frontal 7.17 non-frontal 18.48 whole 14.31
+fold 4 SF-GAN [none] + gated ASR k=30 back                  frontal 7.17 non-frontal 18.51 whole 14.33
+fold 4 SF-GAN [none] + gated Juggler ASR k=10 back          frontal 7.17 non-frontal 18.48 whole 14.31
+fold 4 SF-GAN [none] + gated Juggler ASR k=15 back          frontal 7.17 non-frontal 18.65 whole 14.42
+fold 4 SF-GAN [none] + gated Juggler ASR k=20 back          frontal 7.17 non-frontal 18.86 whole 14.55
+fold 4 SF-GAN [none] + gated Juggler ASR k=30 back          frontal 7.17 non-frontal 19.08 whole 14.69

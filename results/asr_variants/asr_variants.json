@@ -1,0 +1,297 @@
+{
+ "note": "held-out, 53 recordings, 477 windows; mean over recordings (9 windows each); k picked on validation per fold",
+ "back_unchanged": {
+  "frontal": 8.2,
+  "non-frontal": 11.453,
+  "whole": 10.255
+ },
+ "raw": {
+  "frontal": -0.469,
+  "non-frontal": 11.453,
+  "whole": 7.061
+ },
+ "variants": {
+  "asrpy": {
+   "regional": {
+    "frontal": 8.2,
+    "non-frontal": 11.418,
+    "whole": 10.232
+   },
+   "wholehead": {
+    "frontal": 1.619,
+    "non-frontal": 11.231,
+    "whole": 7.69
+   },
+   "clean_back": 0.10798891254191129,
+   "k_rows": [
+    "SF-GAN [none] + ASR k=20 back",
+    "SF-GAN [none] + ASR k=30 back"
+   ],
+   "vs_back_unchanged": {
+    "gain_db": -0.022514136332385946,
+    "won": 24,
+    "n": 53,
+    "p": 0.4411618641487519
+   },
+   "gated": {
+    "frontal": 8.2,
+    "non-frontal": 11.69,
+    "whole": 10.404,
+    "clean_back": 0.029174895008217613,
+    "vs_back_unchanged": {
+     "gain_db": 0.14942458890519053,
+     "won": 23,
+     "n": 53,
+     "p": 0.35655715386762665
+    }
+   }
+  },
+  "asr_cr": {
+   "regional": {
+    "frontal": 8.2,
+    "non-frontal": 11.098,
+    "whole": 10.031
+   },
+   "wholehead": {
+    "frontal": 2.778,
+    "non-frontal": 10.826,
+    "whole": 7.861
+   },
+   "clean_back": 0.18024422959336694,
+   "k_rows": [
+    "SF-GAN [none] + ASR (clean_rawdata) k=15 back",
+    "SF-GAN [none] + ASR (clean_rawdata) k=20 back",
+    "SF-GAN [none] + ASR (clean_rawdata) k=30 back"
+   ],
+   "vs_back_unchanged": {
+    "gain_db": -0.22438370506718475,
+    "won": 26,
+    "n": 53,
+    "p": 0.7691818871604594
+   },
+   "gated": {
+    "frontal": 8.2,
+    "non-frontal": 11.549,
+    "whole": 10.315,
+    "clean_back": 0.028326221091567346,
+    "vs_back_unchanged": {
+     "gain_db": 0.060322752538717016,
+     "won": 26,
+     "n": 53,
+     "p": 0.3840882494738521
+    }
+   }
+  },
+  "rasr": {
+   "regional": {
+    "frontal": 8.2,
+    "non-frontal": 10.943,
+    "whole": 9.932
+   },
+   "wholehead": {
+    "frontal": 0.944,
+    "non-frontal": 10.943,
+    "whole": 7.259
+   },
+   "clean_back": 0.1538239622945493,
+   "k_rows": [
+    "SF-GAN [none] + rASR k=10 back",
+    "SF-GAN [none] + rASR k=20 back"
+   ],
+   "vs_back_unchanged": {
+    "gain_db": -0.3226353627330852,
+    "won": 16,
+    "n": 53,
+    "p": 0.43719197844108526
+   },
+   "gated": {
+    "frontal": 8.2,
+    "non-frontal": 11.605,
+    "whole": 10.351,
+    "clean_back": 0.020202410249215253,
+    "vs_back_unchanged": {
+     "gain_db": 0.0956394537439886,
+     "won": 16,
+     "n": 53,
+     "p": 0.9099139002604909
+    }
+   }
+  },
+  "rasr_win": {
+   "regional": {
+    "frontal": 8.2,
+    "non-frontal": 11.151,
+    "whole": 10.064
+   },
+   "wholehead": {
+    "frontal": 2.76,
+    "non-frontal": 10.742,
+    "whole": 7.801
+   },
+   "clean_back": 0.18955154716968536,
+   "k_rows": [
+    "SF-GAN [none] + rASR-windowed k=20 back",
+    "SF-GAN [none] + rASR-windowed k=30 back"
+   ],
+   "vs_back_unchanged": {
+    "gain_db": -0.1910506104523281,
+    "won": 25,
+    "n": 53,
+    "p": 0.7691818871604594
+   },
+   "gated": {
+    "frontal": 8.2,
+    "non-frontal": 11.502,
+    "whole": 10.285,
+    "clean_back": 0.02979494710364994,
+    "vs_back_unchanged": {
+     "gain_db": 0.030376380344606796,
+     "won": 26,
+     "n": 53,
+     "p": 0.43710630271165707
+    }
+   }
+  },
+  "adaptive": {
+   "regional": {
+    "frontal": 8.2,
+    "non-frontal": 11.593,
+    "whole": 10.343
+   },
+   "wholehead": {
+    "frontal": 1.998,
+    "non-frontal": 11.526,
+    "whole": 8.016
+   },
+   "clean_back": 0.09597980593032432,
+   "k_rows": [
+    "SF-GAN [none] + Adaptive ASR k=20 back",
+    "SF-GAN [none] + Adaptive ASR k=30 back"
+   ],
+   "vs_back_unchanged": {
+    "gain_db": 0.0880353405790509,
+    "won": 25,
+    "n": 53,
+    "p": 0.31746941401036044
+   },
+   "gated": {
+    "frontal": 8.2,
+    "non-frontal": 11.817,
+    "whole": 10.485,
+    "clean_back": 0.01611488045386548,
+    "vs_back_unchanged": {
+     "gain_db": 0.22987145297932174,
+     "won": 26,
+     "n": 53,
+     "p": 0.13587920273665074
+    }
+   }
+  },
+  "juggler": {
+   "regional": {
+    "frontal": 8.2,
+    "non-frontal": 11.778,
+    "whole": 10.46
+   },
+   "wholehead": {
+    "frontal": 2.821,
+    "non-frontal": 11.612,
+    "whole": 8.373
+   },
+   "clean_back": 0.11549786963271645,
+   "k_rows": [
+    "SF-GAN [none] + Juggler ASR k=15 back",
+    "SF-GAN [none] + Juggler ASR k=20 back",
+    "SF-GAN [none] + Juggler ASR k=30 back"
+   ],
+   "vs_back_unchanged": {
+    "gain_db": 0.2049739675701789,
+    "won": 31,
+    "n": 53,
+    "p": 0.07745545963487725
+   },
+   "gated": {
+    "frontal": 8.2,
+    "non-frontal": 12.068,
+    "whole": 10.643,
+    "clean_back": 0.024842718598555844,
+    "vs_back_unchanged": {
+     "gain_db": 0.3879501954564508,
+     "won": 31,
+     "n": 53,
+     "p": 0.040936850021453114
+    }
+   }
+  },
+  "easr": {
+   "regional": {
+    "frontal": 8.2,
+    "non-frontal": 10.482,
+    "whole": 9.641
+   },
+   "wholehead": {
+    "frontal": 2.021,
+    "non-frontal": 10.482,
+    "whole": 7.365
+   },
+   "clean_back": 0.0878653419467638,
+   "k_rows": [
+    "SF-GAN [none] + E-ASR k=17 back"
+   ],
+   "vs_back_unchanged": {
+    "gain_db": -0.6134170496238852,
+    "won": 12,
+    "n": 53,
+    "p": 7.961383389943982e-06
+   },
+   "gated": {
+    "frontal": 8.2,
+    "non-frontal": 10.904,
+    "whole": 9.908,
+    "clean_back": 0.015287114439075286,
+    "vs_back_unchanged": {
+     "gain_db": -0.34726476669311523,
+     "won": 15,
+     "n": 53,
+     "p": 0.00016531936905917356
+    }
+   }
+  }
+ },
+ "est_reg_back": {
+  "frontal": 8.2,
+  "non-frontal": 14.607,
+  "whole": 12.246,
+  "clean_back": 0.24083038770927573,
+  "vs_back_unchanged": {
+   "gain_db": 1.991518164580723,
+   "won": 44,
+   "n": 53,
+   "p": 2.020564489283924e-05
+  }
+ },
+ "hp_order": {
+  "note": "scored against high-passed clean EEG; back = high-passed, otherwise unchanged, in both orders",
+  "filter_only": {
+   "frontal": 3.736,
+   "non-frontal": 15.955,
+   "whole": 11.453
+  },
+  "before": {
+   "frontal": 7.682,
+   "non-frontal": 15.955,
+   "whole": 12.907
+  },
+  "after": {
+   "frontal": 10.96,
+   "non-frontal": 15.955,
+   "whole": 14.115
+  },
+  "after_vs_before_whole": {
+   "gain_db": 1.2077638068289127,
+   "won": 50,
+   "n": 53,
+   "p": 3.9884715447064925e-10
+  }
+ }
+}

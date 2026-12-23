@@ -1,0 +1,70 @@
+fold 2 raw                                                  frontal 4.79 non-frontal 16.15 whole 11.97
+fold 2 EOG regression [est] whole head                      frontal 6.58 non-frontal 14.59 whole 11.64
+fold 2 ASR (clean_rawdata) k=10 whole head                  frontal 4.64 non-frontal 10.67 whole 8.45
+fold 2 ASR (clean_rawdata) k=15 whole head                  frontal 5.02 non-frontal 12.14 whole 9.52
+fold 2 ASR (clean_rawdata) k=20 whole head                  frontal 4.92 non-frontal 13.05 whole 10.05
+fold 2 ASR (clean_rawdata) k=30 whole head                  frontal 4.52 non-frontal 13.49 whole 10.18
+fold 2 Adaptive ASR k=10 whole head                         frontal 5.31 non-frontal 12.33 whole 9.75
+fold 2 Adaptive ASR k=15 whole head                         frontal 4.94 non-frontal 13.46 whole 10.32
+fold 2 Adaptive ASR k=20 whole head                         frontal 4.89 non-frontal 14.25 whole 10.80
+fold 2 Adaptive ASR k=30 whole head                         frontal 4.38 non-frontal 14.42 whole 10.72
+fold 2 rASR k=10 whole head                                 frontal 3.40 non-frontal 13.00 whole 9.47
+fold 2 rASR k=15 whole head                                 frontal 3.38 non-frontal 13.57 whole 9.82
+fold 2 rASR k=20 whole head                                 frontal 3.51 non-frontal 14.63 whole 10.53
+fold 2 rASR k=30 whole head                                 frontal 3.51 non-frontal 14.63 whole 10.53
+fold 2 rASR-windowed k=10 whole head                        frontal 4.83 non-frontal 11.14 whole 8.81
+fold 2 rASR-windowed k=15 whole head                        frontal 5.06 non-frontal 12.43 whole 9.71
+fold 2 rASR-windowed k=20 whole head                        frontal 4.97 non-frontal 13.35 whole 10.26
+fold 2 rASR-windowed k=30 whole head                        frontal 4.56 non-frontal 13.78 whole 10.38
+fold 2 gated EOG regression [est] whole head                frontal 5.59 non-frontal 15.91 whole 12.11
+fold 2 gated ASR (clean_rawdata) k=10 whole head            frontal 4.80 non-frontal 14.41 whole 10.87
+fold 2 gated ASR (clean_rawdata) k=15 whole head            frontal 4.71 non-frontal 14.62 whole 10.97
+fold 2 gated ASR (clean_rawdata) k=20 whole head            frontal 4.57 non-frontal 14.81 whole 11.04
+fold 2 gated ASR (clean_rawdata) k=30 whole head            frontal 4.43 non-frontal 14.98 whole 11.09
+fold 2 gated Adaptive ASR k=10 whole head                   frontal 4.89 non-frontal 14.95 whole 11.24
+fold 2 gated Adaptive ASR k=15 whole head                   frontal 4.53 non-frontal 15.01 whole 11.15
+fold 2 gated Adaptive ASR k=20 whole head                   frontal 4.50 non-frontal 15.30 whole 11.32
+fold 2 gated Adaptive ASR k=30 whole head                   frontal 4.36 non-frontal 15.34 whole 11.29
+fold 2 gated rASR k=10 whole head                           frontal 4.19 non-frontal 15.16 whole 11.12
+fold 2 gated rASR k=15 whole head                           frontal 4.06 non-frontal 15.23 whole 11.11
+fold 2 gated rASR k=20 whole head                           frontal 4.02 non-frontal 15.33 whole 11.16
+fold 2 gated rASR k=30 whole head                           frontal 4.02 non-frontal 15.33 whole 11.16
+fold 2 gated rASR-windowed k=10 whole head                  frontal 4.85 non-frontal 14.54 whole 10.97
+fold 2 gated rASR-windowed k=15 whole head                  frontal 4.74 non-frontal 14.72 whole 11.04
+fold 2 gated rASR-windowed k=20 whole head                  frontal 4.60 non-frontal 15.00 whole 11.17
+fold 2 gated rASR-windowed k=30 whole head                  frontal 4.41 non-frontal 15.07 whole 11.14
+fold 2 SF-GAN [none] + back unchanged                       frontal 7.30 non-frontal 16.15 whole 12.89
+fold 2 SF-GAN [none] + EOG regression [est] back            frontal 7.30 non-frontal 14.59 whole 11.90
+fold 2 SF-GAN [none] + ASR (clean_rawdata) k=10 back        frontal 7.30 non-frontal 10.67 whole 9.43
+fold 2 SF-GAN [none] + ASR (clean_rawdata) k=15 back        frontal 7.30 non-frontal 12.14 whole 10.36
+fold 2 SF-GAN [none] + ASR (clean_rawdata) k=20 back        frontal 7.30 non-frontal 13.05 whole 10.93
+fold 2 SF-GAN [none] + ASR (clean_rawdata) k=30 back        frontal 7.30 non-frontal 13.49 whole 11.21
+fold 2 SF-GAN [none] + Adaptive ASR k=10 back               frontal 7.30 non-frontal 12.33 whole 10.48
+fold 2 SF-GAN [none] + Adaptive ASR k=15 back               frontal 7.30 non-frontal 13.46 whole 11.19
+fold 2 SF-GAN [none] + Adaptive ASR k=20 back               frontal 7.30 non-frontal 14.25 whole 11.69
+fold 2 SF-GAN [none] + Adaptive ASR k=30 back               frontal 7.30 non-frontal 14.42 whole 11.79
+fold 2 SF-GAN [none] + rASR k=10 back                       frontal 7.30 non-frontal 13.00 whole 10.90
+fold 2 SF-GAN [none] + rASR k=15 back                       frontal 7.30 non-frontal 13.57 whole 11.26
+fold 2 SF-GAN [none] + rASR k=20 back                       frontal 7.30 non-frontal 14.63 whole 11.93
+fold 2 SF-GAN [none] + rASR k=30 back                       frontal 7.30 non-frontal 14.63 whole 11.93
+fold 2 SF-GAN [none] + rASR-windowed k=10 back              frontal 7.30 non-frontal 11.14 whole 9.72
+fold 2 SF-GAN [none] + rASR-windowed k=15 back              frontal 7.30 non-frontal 12.43 whole 10.54
+fold 2 SF-GAN [none] + rASR-windowed k=20 back              frontal 7.30 non-frontal 13.35 whole 11.12
+fold 2 SF-GAN [none] + rASR-windowed k=30 back              frontal 7.30 non-frontal 13.78 whole 11.39
+fold 2 SF-GAN [none] + gated EOG regression [est] back      frontal 7.30 non-frontal 15.91 whole 12.74
+fold 2 SF-GAN [none] + gated ASR (clean_rawdata) k=10 back  frontal 7.30 non-frontal 14.41 whole 11.79
+fold 2 SF-GAN [none] + gated ASR (clean_rawdata) k=15 back  frontal 7.30 non-frontal 14.62 whole 11.92
+fold 2 SF-GAN [none] + gated ASR (clean_rawdata) k=20 back  frontal 7.30 non-frontal 14.81 whole 12.04
+fold 2 SF-GAN [none] + gated ASR (clean_rawdata) k=30 back  frontal 7.30 non-frontal 14.98 whole 12.15
+fold 2 SF-GAN [none] + gated Adaptive ASR k=10 back         frontal 7.30 non-frontal 14.95 whole 12.13
+fold 2 SF-GAN [none] + gated Adaptive ASR k=15 back         frontal 7.30 non-frontal 15.01 whole 12.17
+fold 2 SF-GAN [none] + gated Adaptive ASR k=20 back         frontal 7.30 non-frontal 15.30 whole 12.35
+fold 2 SF-GAN [none] + gated Adaptive ASR k=30 back         frontal 7.30 non-frontal 15.34 whole 12.38
+fold 2 SF-GAN [none] + gated rASR k=10 back                 frontal 7.30 non-frontal 15.16 whole 12.26
+fold 2 SF-GAN [none] + gated rASR k=15 back                 frontal 7.30 non-frontal 15.23 whole 12.31
+fold 2 SF-GAN [none] + gated rASR k=20 back                 frontal 7.30 non-frontal 15.33 whole 12.37
+fold 2 SF-GAN [none] + gated rASR k=30 back                 frontal 7.30 non-frontal 15.33 whole 12.37
+fold 2 SF-GAN [none] + gated rASR-windowed k=10 back        frontal 7.30 non-frontal 14.54 whole 11.87
+fold 2 SF-GAN [none] + gated rASR-windowed k=15 back        frontal 7.30 non-frontal 14.72 whole 11.98
+fold 2 SF-GAN [none] + gated rASR-windowed k=20 back        frontal 7.30 non-frontal 15.00 whole 12.16
+fold 2 SF-GAN [none] + gated rASR-windowed k=30 back        frontal 7.30 non-frontal 15.07 whole 12.20
