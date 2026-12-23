@@ -1,0 +1,81 @@
+[{"stream_name":"stderr","time":8.645761581,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":8.645807703,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":9.895971748000001,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.896005429,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.896010953,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.89601497,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.678435517,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.678474911,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.678480852,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.678484552,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":19.414914015,"data":"git 75f92eb77f94da59641fb1280bf92f1e2f4b52ee build 20261220T184028Z\n"}
+,{"stream_name":"stdout","time":19.414949601,"data":"python 3.13.18 Linux-6.18.55+-x86_64-with-glibc2.39 cpus 4\n"}
+,{"stream_name":"stdout","time":21.879827785,"data":"torch 2.11.0+cpu cuda False gpus []\n"}
+,{"stream_name":"stdout","time":24.365216976,"data":"extracted klados 5 files\n"}
+,{"stream_name":"stdout","time":38.436099135,"data":"extracted Dataset1_OSF 101 files\n"}
+,{"stream_name":"stdout","time":219.759972985,"data":"klados windows 1431 vmd seconds 129.3 {'3_500': {'cap_rate': 0.09294199860237597, 'median_iterations': 68.0}}\n"}
+,{"stream_name":"stdout","time":224.161059122,"data":"OSF external data study01_p01_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p01_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":226.539772118,"data":"OSF external data study01_p02_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p02_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":228.872719608,"data":"OSF external data study01_p03_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p03_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":231.105459469,"data":"OSF external data study01_p04_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p04_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":233.54941734,"data":"OSF external data study01_p05_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p05_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":235.726718343,"data":"OSF external data study02_p02_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p02_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":237.940554964,"data":"OSF external data study02_p03_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p03_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":240.230534812,"data":"OSF external data study02_p06_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p06_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":242.428197465,"data":"OSF external data study02_p07_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p07_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":244.605044173,"data":"OSF external data study02_p08_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p08_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":246.985419839,"data":"OSF external data study02_p09_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p09_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":249.434197899,"data":"OSF external data study02_p10_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p10_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":251.950299999,"data":"OSF external data study02_p11_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p11_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":254.395092301,"data":"OSF external data study02_p12_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p12_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":256.776488499,"data":"OSF external data study02_p13_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p13_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":259.120818813,"data":"OSF external data study02_p14_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p14_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":261.541413123,"data":"OSF external data study02_p15_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p15_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":263.967958777,"data":"OSF external data study02_p16_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p16_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":266.333672568,"data":"OSF external data study02_p17_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p17_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":268.818049908,"data":"OSF external data study02_p18_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p18_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":271.084601482,"data":"OSF external data study03_p03_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p03_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":273.532911413,"data":"OSF external data study03_p19_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p19_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":275.828472891,"data":"OSF external data study03_p20_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p20_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":278.009010298,"data":"OSF external data study03_p21_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p21_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":280.172577175,"data":"OSF external data study03_p22_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p22_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":282.24701711,"data":"OSF external data study03_p23_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p23_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":284.271858189,"data":"OSF external data study03_p24_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p24_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":286.526463844,"data":"OSF external data study03_p25_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p25_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":288.710012933,"data":"OSF external data study03_p26_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p26_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":290.962042288,"data":"OSF external data study03_p27_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p27_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":292.851242722,"data":"skip study04_p08_prep FileNotFoundError(\"FDT absent: declared='ebs_prep.fdt'; companion='study04_p08_prep.fdt'\")\n"}
+,{"stream_name":"stdout","time":294.394482296,"data":"skip study04_p28_prep FileNotFoundError(\"FDT absent: declared='ebs_prep.fdt'; companion='study04_p28_prep.fdt'\")\n"}
+,{"stream_name":"stdout","time":728.288960804,"data":"osf windows 2822 sessions 30 vmd seconds 433.4 {'3_500': {'cap_rate': 0.16583982990786675, 'median_iterations': 151.0}}\n"}
+,{"stream_name":"stdout","time":734.38263699,"data":"model /kaggle/input/notebooks/satyapaladugu/sf3-final-r3c/runs/final\n"}
+,{"stream_name":"stdout","time":736.33225972,"data":"windows 99\n"}
+,{"stream_name":"stdout","time":978.547085158,"data":"models start\n"}
+,{"stream_name":"stdout","time":1044.39347409,"data":"done vmd_plain\n"}
+,{"stream_name":"stdout","time":1155.995508635,"data":"done svmd_fcm\n"}
+,{"stream_name":"stdout","time":1166.730054767,"data":"done vme_gmetv\n"}
+,{"stream_name":"stdout","time":1199.06884716,"data":"done ica_iclabel\n"}
+,{"stream_name":"stdout","time":1199.068884821,"data":"     clean            -  |r| HEOG 0.110  VEOG 0.124\n"}
+,{"stream_name":"stdout","time":1199.068891722,"data":"       raw            -  |r| HEOG 0.429  VEOG 0.675\n"}
+,{"stream_name":"stdout","time":1199.068896742,"data":"   eog_reg         real  |r| HEOG 0.000  VEOG 0.000\n"}
+,{"stream_name":"stdout","time":1199.068901537,"data":"   cnnlstm         none  |r| HEOG 0.230  VEOG 0.305\n"}
+,{"stream_name":"stdout","time":1199.068906258,"data":"   cnnlstm          est  |r| HEOG 0.220  VEOG 0.282\n"}
+,{"stream_name":"stdout","time":1199.06891068,"data":"   cnnlstm         real  |r| HEOG 0.221  VEOG 0.264\n"}
+,{"stream_name":"stdout","time":1199.068915602,"data":" sfgan_r3c  none_always  |r| HEOG 0.132  VEOG 0.163\n"}
+,{"stream_name":"stdout","time":1199.068920489,"data":" sfgan_r3c   none_gated  |r| HEOG 0.138  VEOG 0.171\n"}
+,{"stream_name":"stdout","time":1199.068924903,"data":" sfgan_r3c   est_always  |r| HEOG 0.113  VEOG 0.127\n"}
+,{"stream_name":"stdout","time":1199.068929262,"data":" sfgan_r3c    est_gated  |r| HEOG 0.121  VEOG 0.136\n"}
+,{"stream_name":"stdout","time":1199.068933914,"data":" sfgan_r3c  real_always  |r| HEOG 0.076  VEOG 0.100\n"}
+,{"stream_name":"stdout","time":1199.06893866,"data":" sfgan_r3c   real_gated  |r| HEOG 0.087  VEOG 0.113\n"}
+,{"stream_name":"stdout","time":1199.068943609,"data":" vmd_plain            -  |r| HEOG 0.012  VEOG 0.041\n"}
+,{"stream_name":"stdout","time":1199.06894852,"data":"  svmd_fcm            -  |r| HEOG 0.010  VEOG 0.032\n"}
+,{"stream_name":"stdout","time":1199.068953426,"data":" vme_gmetv            -  |r| HEOG 0.044  VEOG 0.155\n"}
+,{"stream_name":"stdout","time":1199.068967939,"data":"ica_iclabel            -  |r| HEOG 0.308  VEOG 0.567\n"}
+,{"stream_name":"stderr","time":1204.370722564,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1204.37077776,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1204.590650575,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1204.590709055,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1205.517946492,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1205.617915912,"data":"[NbConvertApp] Writing 16414 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1208.782991344,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1209.472601107,"data":"[NbConvertApp] Writing 309708 bytes to __results__.html\n"}
+]

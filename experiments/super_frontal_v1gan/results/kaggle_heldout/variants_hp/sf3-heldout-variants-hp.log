@@ -1,0 +1,480 @@
+[{"stream_name":"stderr","time":9.530243568,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":9.53029956,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":11.003823073,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.003863679,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.003869706,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.003875015,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":11.929470229,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.929504536,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.92951054,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.929515633,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":22.059125844,"data":"git 90c87ab1188720d2f9e2cf6639a230e08ee87d8c build 20261222T200228Z\n"}
+,{"stream_name":"stdout","time":22.059165715,"data":"python 3.13.18 Linux-6.18.67+-x86_64-with-glibc2.39 cpus 4\n"}
+,{"stream_name":"stdout","time":24.565965275,"data":"torch 2.11.0+cpu cuda False gpus []\n"}
+,{"stream_name":"stdout","time":27.95972664,"data":"extracted klados 5 files\n"}
+,{"stream_name":"stdout","time":42.615341766,"data":"extracted Dataset1_OSF 101 files\n"}
+,{"stream_name":"stdout","time":233.067775487,"data":"klados windows 1431 vmd seconds 139.5 {'3_500': {'cap_rate': 0.09294199860237597, 'median_iterations': 68.0}}\n"}
+,{"stream_name":"stdout","time":237.369406405,"data":"OSF external data study01_p01_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p01_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":239.883720114,"data":"OSF external data study01_p02_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p02_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":242.390823024,"data":"OSF external data study01_p03_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p03_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":244.746732784,"data":"OSF external data study01_p04_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p04_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":247.237003604,"data":"OSF external data study01_p05_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study01_p05_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":249.60310005,"data":"OSF external data study02_p02_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p02_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":251.993416813,"data":"OSF external data study02_p03_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p03_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":254.407017696,"data":"OSF external data study02_p06_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p06_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":256.720358173,"data":"OSF external data study02_p07_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p07_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":259.067799975,"data":"OSF external data study02_p08_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p08_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":261.626062336,"data":"OSF external data study02_p09_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p09_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":264.214589353,"data":"OSF external data study02_p10_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p10_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":266.832833399,"data":"OSF external data study02_p11_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p11_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":269.381588937,"data":"OSF external data study02_p12_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p12_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":271.948956334,"data":"OSF external data study02_p13_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p13_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":274.484816687,"data":"OSF external data study02_p14_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p14_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":277.008125268,"data":"OSF external data study02_p15_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p15_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":279.527972539,"data":"OSF external data study02_p16_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p16_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":282.082560632,"data":"OSF external data study02_p17_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p17_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":284.683800785,"data":"OSF external data study02_p18_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study02_p18_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":287.102252938,"data":"OSF external data study03_p03_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p03_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":289.565042442,"data":"OSF external data study03_p19_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p19_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":292.025960001,"data":"OSF external data study03_p20_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p20_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":294.379272957,"data":"OSF external data study03_p21_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p21_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":296.610525424,"data":"OSF external data study03_p22_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p22_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":298.751123028,"data":"OSF external data study03_p23_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p23_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":300.915466686,"data":"OSF external data study03_p24_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p24_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":303.312529926,"data":"OSF external data study03_p25_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p25_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":305.557836596,"data":"OSF external data study03_p26_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p26_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":307.936378136,"data":"OSF external data study03_p27_prep {'declared': 'ebs_prep.fdt', 'resolved': 'study03_p27_prep.fdt', 'same_session_companion_fallback': True}\n"}
+,{"stream_name":"stdout","time":309.920048649,"data":"skip study04_p08_prep FileNotFoundError(\"FDT absent: declared='ebs_prep.fdt'; companion='study04_p08_prep.fdt'\")\n"}
+,{"stream_name":"stdout","time":311.537902034,"data":"skip study04_p28_prep FileNotFoundError(\"FDT absent: declared='ebs_prep.fdt'; companion='study04_p28_prep.fdt'\")\n"}
+,{"stream_name":"stdout","time":790.864435415,"data":"osf windows 2822 sessions 30 vmd seconds 478.8 {'3_500': {'cap_rate': 0.16583982990786675, 'median_iterations': 151.0}}\n"}
+,{"stream_name":"stdout","time":797.036748154,"data":"folds from filtered data equal the original folds: False (originals are used)\n"}
+,{"stream_name":"stdout","time":955.709761516,"data":"0 / 1696\n"}
+,{"stream_name":"stdout","time":1039.890013712,"data":"100 / 1696\n"}
+,{"stream_name":"stdout","time":1127.612447214,"data":"200 / 1696\n"}
+,{"stream_name":"stdout","time":1211.63321267,"data":"300 / 1696\n"}
+,{"stream_name":"stdout","time":1297.8307832,"data":"400 / 1696\n"}
+,{"stream_name":"stdout","time":1379.732832186,"data":"500 / 1696\n"}
+,{"stream_name":"stdout","time":1462.044890507,"data":"600 / 1696\n"}
+,{"stream_name":"stdout","time":1544.489792611,"data":"700 / 1696\n"}
+,{"stream_name":"stdout","time":1625.62313987,"data":"800 / 1696\n"}
+,{"stream_name":"stdout","time":1709.199299128,"data":"900 / 1696\n"}
+,{"stream_name":"stdout","time":1793.075957923,"data":"1000 / 1696\n"}
+,{"stream_name":"stdout","time":1876.265452381,"data":"1100 / 1696\n"}
+,{"stream_name":"stdout","time":1960.812927686,"data":"1200 / 1696\n"}
+,{"stream_name":"stdout","time":2045.765467493,"data":"1300 / 1696\n"}
+,{"stream_name":"stdout","time":2131.20453226,"data":"1400 / 1696\n"}
+,{"stream_name":"stdout","time":2216.447076027,"data":"1500 / 1696\n"}
+,{"stream_name":"stdout","time":2301.565151083,"data":"1600 / 1696\n"}
+,{"stream_name":"stdout","time":2382.000606885,"data":"seconds per recording {'ASR (clean_rawdata)': 3.47, 'rASR': 3.27, 'rASR-windowed': 3.36, 'Adaptive ASR': 3.4}\n"}
+,{"stream_name":"stdout","time":2767.15122716,"data":"fold 0 raw                                                  frontal 0.33 non-frontal 12.73 whole 8.16\n"}
+,{"stream_name":"stdout","time":2767.151308011,"data":"fold 0 EOG regression [est] whole head                      frontal 6.12 non-frontal 15.15 whole 11.83\n"}
+,{"stream_name":"stdout","time":2767.151317164,"data":"fold 0 ASR (clean_rawdata) k=10 whole head                  frontal 5.84 non-frontal 12.35 whole 9.95\n"}
+,{"stream_name":"stdout","time":2767.151322971,"data":"fold 0 ASR (clean_rawdata) k=15 whole head                  frontal 5.78 non-frontal 13.85 whole 10.87\n"}
+,{"stream_name":"stdout","time":2767.151328239,"data":"fold 0 ASR (clean_rawdata) k=20 whole head                  frontal 4.94 non-frontal 14.25 whole 10.82\n"}
+,{"stream_name":"stdout","time":2767.151333736,"data":"fold 0 ASR (clean_rawdata) k=30 whole head                  frontal 3.53 non-frontal 14.06 whole 10.18\n"}
+,{"stream_name":"stdout","time":2767.15133921,"data":"fold 0 Adaptive ASR k=10 whole head                         frontal 5.31 non-frontal 12.56 whole 9.89\n"}
+,{"stream_name":"stdout","time":2767.151372933,"data":"fold 0 Adaptive ASR k=15 whole head                         frontal 4.89 non-frontal 13.38 whole 10.25\n"}
+,{"stream_name":"stdout","time":2767.15137817,"data":"fold 0 Adaptive ASR k=20 whole head                         frontal 4.08 non-frontal 13.69 whole 10.15\n"}
+,{"stream_name":"stdout","time":2767.151382823,"data":"fold 0 Adaptive ASR k=30 whole head                         frontal 3.02 non-frontal 13.89 whole 9.88\n"}
+,{"stream_name":"stdout","time":2767.151387501,"data":"fold 0 rASR k=10 whole head                                 frontal 3.63 non-frontal 13.74 whole 10.01\n"}
+,{"stream_name":"stdout","time":2767.151392021,"data":"fold 0 rASR k=15 whole head                                 frontal 3.51 non-frontal 13.99 whole 10.13\n"}
+,{"stream_name":"stdout","time":2767.151396683,"data":"fold 0 rASR k=20 whole head                                 frontal 2.25 non-frontal 13.47 whole 9.34\n"}
+,{"stream_name":"stdout","time":2767.151401624,"data":"fold 0 rASR k=30 whole head                                 frontal 0.69 non-frontal 13.12 whole 8.54\n"}
+,{"stream_name":"stdout","time":2767.151406068,"data":"fold 0 rASR-windowed k=10 whole head                        frontal 5.72 non-frontal 11.94 whole 9.65\n"}
+,{"stream_name":"stdout","time":2767.151410663,"data":"fold 0 rASR-windowed k=15 whole head                        frontal 5.79 non-frontal 13.62 whole 10.73\n"}
+,{"stream_name":"stdout","time":2767.151414978,"data":"fold 0 rASR-windowed k=20 whole head                        frontal 5.09 non-frontal 14.19 whole 10.84\n"}
+,{"stream_name":"stdout","time":2767.151419576,"data":"fold 0 rASR-windowed k=30 whole head                        frontal 3.56 non-frontal 14.06 whole 10.19\n"}
+,{"stream_name":"stdout","time":2767.151423786,"data":"fold 0 gated EOG regression [est] whole head                frontal 3.98 non-frontal 15.27 whole 11.11\n"}
+,{"stream_name":"stdout","time":2767.151431689,"data":"fold 0 gated ASR (clean_rawdata) k=10 whole head            frontal 3.76 non-frontal 13.48 whole 9.90\n"}
+,{"stream_name":"stdout","time":2767.151436528,"data":"fold 0 gated ASR (clean_rawdata) k=15 whole head            frontal 3.65 non-frontal 13.96 whole 10.16\n"}
+,{"stream_name":"stdout","time":2767.151441076,"data":"fold 0 gated ASR (clean_rawdata) k=20 whole head            frontal 3.20 non-frontal 14.13 whole 10.10\n"}
+,{"stream_name":"stdout","time":2767.15144567,"data":"fold 0 gated ASR (clean_rawdata) k=30 whole head            frontal 2.42 non-frontal 14.05 whole 9.77\n"}
+,{"stream_name":"stdout","time":2767.151450633,"data":"fold 0 gated Adaptive ASR k=10 whole head                   frontal 3.49 non-frontal 13.63 whole 9.89\n"}
+,{"stream_name":"stdout","time":2767.151455274,"data":"fold 0 gated Adaptive ASR k=15 whole head                   frontal 3.07 non-frontal 13.82 whole 9.86\n"}
+,{"stream_name":"stdout","time":2767.151459821,"data":"fold 0 gated Adaptive ASR k=20 whole head                   frontal 2.52 non-frontal 13.75 whole 9.61\n"}
+,{"stream_name":"stdout","time":2767.151464274,"data":"fold 0 gated Adaptive ASR k=30 whole head                   frontal 1.88 non-frontal 13.68 whole 9.33\n"}
+,{"stream_name":"stdout","time":2767.151468574,"data":"fold 0 gated rASR k=10 whole head                           frontal 2.53 non-frontal 13.93 whole 9.73\n"}
+,{"stream_name":"stdout","time":2767.151473133,"data":"fold 0 gated rASR k=15 whole head                           frontal 2.41 non-frontal 13.98 whole 9.72\n"}
+,{"stream_name":"stdout","time":2767.151477641,"data":"fold 0 gated rASR k=20 whole head                           frontal 1.48 non-frontal 13.18 whole 8.87\n"}
+,{"stream_name":"stdout","time":2767.151482323,"data":"fold 0 gated rASR k=30 whole head                           frontal 0.57 non-frontal 12.99 whole 8.41\n"}
+,{"stream_name":"stdout","time":2767.151492216,"data":"fold 0 gated rASR-windowed k=10 whole head                  frontal 3.76 non-frontal 13.46 whole 9.89\n"}
+,{"stream_name":"stdout","time":2767.151496764,"data":"fold 0 gated rASR-windowed k=15 whole head                  frontal 3.65 non-frontal 13.98 whole 10.17\n"}
+,{"stream_name":"stdout","time":2767.151501413,"data":"fold 0 gated rASR-windowed k=20 whole head                  frontal 3.30 non-frontal 14.11 whole 10.13\n"}
+,{"stream_name":"stdout","time":2767.151505873,"data":"fold 0 gated rASR-windowed k=30 whole head                  frontal 2.38 non-frontal 14.02 whole 9.73\n"}
+,{"stream_name":"stdout","time":2767.151510751,"data":"fold 0 SF-GAN [none] + back unchanged                       frontal 7.12 non-frontal 12.73 whole 10.66\n"}
+,{"stream_name":"stdout","time":2767.151515478,"data":"fold 0 SF-GAN [none] + EOG regression [est] back            frontal 7.12 non-frontal 15.15 whole 12.19\n"}
+,{"stream_name":"stdout","time":2767.151520179,"data":"fold 0 SF-GAN [none] + ASR (clean_rawdata) k=10 back        frontal 7.12 non-frontal 12.35 whole 10.42\n"}
+,{"stream_name":"stdout","time":2767.151524966,"data":"fold 0 SF-GAN [none] + ASR (clean_rawdata) k=15 back        frontal 7.12 non-frontal 13.85 whole 11.37\n"}
+,{"stream_name":"stdout","time":2767.151543947,"data":"fold 0 SF-GAN [none] + ASR (clean_rawdata) k=20 back        frontal 7.12 non-frontal 14.25 whole 11.62\n"}
+,{"stream_name":"stdout","time":2767.151548707,"data":"fold 0 SF-GAN [none] + ASR (clean_rawdata) k=30 back        frontal 7.12 non-frontal 14.06 whole 11.51\n"}
+,{"stream_name":"stdout","time":2767.151553443,"data":"fold 0 SF-GAN [none] + Adaptive ASR k=10 back               frontal 7.12 non-frontal 12.56 whole 10.55\n"}
+,{"stream_name":"stdout","time":2767.15155813,"data":"fold 0 SF-GAN [none] + Adaptive ASR k=15 back               frontal 7.12 non-frontal 13.38 whole 11.07\n"}
+,{"stream_name":"stdout","time":2767.151562763,"data":"fold 0 SF-GAN [none] + Adaptive ASR k=20 back               frontal 7.12 non-frontal 13.69 whole 11.27\n"}
+,{"stream_name":"stdout","time":2767.151567214,"data":"fold 0 SF-GAN [none] + Adaptive ASR k=30 back               frontal 7.12 non-frontal 13.89 whole 11.39\n"}
+,{"stream_name":"stdout","time":2767.151571744,"data":"fold 0 SF-GAN [none] + rASR k=10 back                       frontal 7.12 non-frontal 13.74 whole 11.30\n"}
+,{"stream_name":"stdout","time":2767.151576173,"data":"fold 0 SF-GAN [none] + rASR k=15 back                       frontal 7.12 non-frontal 13.99 whole 11.46\n"}
+,{"stream_name":"stdout","time":2767.151580329,"data":"fold 0 SF-GAN [none] + rASR k=20 back                       frontal 7.12 non-frontal 13.47 whole 11.13\n"}
+,{"stream_name":"stdout","time":2767.15158466,"data":"fold 0 SF-GAN [none] + rASR k=30 back                       frontal 7.12 non-frontal 13.12 whole 10.91\n"}
+,{"stream_name":"stdout","time":2767.151589031,"data":"fold 0 SF-GAN [none] + rASR-windowed k=10 back              frontal 7.12 non-frontal 11.94 whole 10.17\n"}
+,{"stream_name":"stdout","time":2767.151593676,"data":"fold 0 SF-GAN [none] + rASR-windowed k=15 back              frontal 7.12 non-frontal 13.62 whole 11.22\n"}
+,{"stream_name":"stdout","time":2767.151598051,"data":"fold 0 SF-GAN [none] + rASR-windowed k=20 back              frontal 7.12 non-frontal 14.19 whole 11.58\n"}
+,{"stream_name":"stdout","time":2767.151603393,"data":"fold 0 SF-GAN [none] + rASR-windowed k=30 back              frontal 7.12 non-frontal 14.06 whole 11.50\n"}
+,{"stream_name":"stdout","time":2767.151607718,"data":"fold 0 SF-GAN [none] + gated EOG regression [est] back      frontal 7.12 non-frontal 15.27 whole 12.27\n"}
+,{"stream_name":"stdout","time":2767.151612064,"data":"fold 0 SF-GAN [none] + gated ASR (clean_rawdata) k=10 back  frontal 7.12 non-frontal 13.48 whole 11.14\n"}
+,{"stream_name":"stdout","time":2767.151621176,"data":"fold 0 SF-GAN [none] + gated ASR (clean_rawdata) k=15 back  frontal 7.12 non-frontal 13.96 whole 11.44\n"}
+,{"stream_name":"stdout","time":2767.151625921,"data":"fold 0 SF-GAN [none] + gated ASR (clean_rawdata) k=20 back  frontal 7.12 non-frontal 14.13 whole 11.55\n"}
+,{"stream_name":"stdout","time":2767.151630314,"data":"fold 0 SF-GAN [none] + gated ASR (clean_rawdata) k=30 back  frontal 7.12 non-frontal 14.05 whole 11.50\n"}
+,{"stream_name":"stdout","time":2767.151663156,"data":"fold 0 SF-GAN [none] + gated Adaptive ASR k=10 back         frontal 7.12 non-frontal 13.63 whole 11.23\n"}
+,{"stream_name":"stdout","time":2767.151669944,"data":"fold 0 SF-GAN [none] + gated Adaptive ASR k=15 back         frontal 7.12 non-frontal 13.82 whole 11.35\n"}
+,{"stream_name":"stdout","time":2767.151674464,"data":"fold 0 SF-GAN [none] + gated Adaptive ASR k=20 back         frontal 7.12 non-frontal 13.75 whole 11.30\n"}
+,{"stream_name":"stdout","time":2767.151679129,"data":"fold 0 SF-GAN [none] + gated Adaptive ASR k=30 back         frontal 7.12 non-frontal 13.68 whole 11.26\n"}
+,{"stream_name":"stdout","time":2767.151683693,"data":"fold 0 SF-GAN [none] + gated rASR k=10 back                 frontal 7.12 non-frontal 13.93 whole 11.42\n"}
+,{"stream_name":"stdout","time":2767.151688294,"data":"fold 0 SF-GAN [none] + gated rASR k=15 back                 frontal 7.12 non-frontal 13.98 whole 11.45\n"}
+,{"stream_name":"stdout","time":2767.15169274,"data":"fold 0 SF-GAN [none] + gated rASR k=20 back                 frontal 7.12 non-frontal 13.18 whole 10.95\n"}
+,{"stream_name":"stdout","time":2767.151697294,"data":"fold 0 SF-GAN [none] + gated rASR k=30 back                 frontal 7.12 non-frontal 12.99 whole 10.82\n"}
+,{"stream_name":"stdout","time":2767.151701621,"data":"fold 0 SF-GAN [none] + gated rASR-windowed k=10 back        frontal 7.12 non-frontal 13.46 whole 11.12\n"}
+,{"stream_name":"stdout","time":2767.151706771,"data":"fold 0 SF-GAN [none] + gated rASR-windowed k=15 back        frontal 7.12 non-frontal 13.98 whole 11.45\n"}
+,{"stream_name":"stdout","time":2767.151711448,"data":"fold 0 SF-GAN [none] + gated rASR-windowed k=20 back        frontal 7.12 non-frontal 14.11 whole 11.54\n"}
+,{"stream_name":"stdout","time":2767.151716163,"data":"fold 0 SF-GAN [none] + gated rASR-windowed k=30 back        frontal 7.12 non-frontal 14.02 whole 11.47\n"}
+,{"stream_name":"stdout","time":2781.055736696,"data":"fold 1 raw                                                  frontal 4.96 non-frontal 16.55 whole 12.28\n"}
+,{"stream_name":"stdout","time":2781.05578428,"data":"fold 1 EOG regression [est] whole head                      frontal 7.28 non-frontal 16.00 whole 12.79\n"}
+,{"stream_name":"stdout","time":2781.055789904,"data":"fold 1 ASR (clean_rawdata) k=10 whole head                  frontal 5.61 non-frontal 12.13 whole 9.73\n"}
+,{"stream_name":"stdout","time":2781.055794427,"data":"fold 1 ASR (clean_rawdata) k=15 whole head                  frontal 6.16 non-frontal 14.12 whole 11.19\n"}
+,{"stream_name":"stdout","time":2781.05579942,"data":"fold 1 ASR (clean_rawdata) k=20 whole head                  frontal 6.08 non-frontal 15.17 whole 11.82\n"}
+,{"stream_name":"stdout","time":2781.055804531,"data":"fold 1 ASR (clean_rawdata) k=30 whole head                  frontal 5.26 non-frontal 15.32 whole 11.62\n"}
+,{"stream_name":"stdout","time":2781.055809116,"data":"fold 1 Adaptive ASR k=10 whole head                         frontal 6.34 non-frontal 14.75 whole 11.66\n"}
+,{"stream_name":"stdout","time":2781.055813523,"data":"fold 1 Adaptive ASR k=15 whole head                         frontal 6.36 non-frontal 15.96 whole 12.42\n"}
+,{"stream_name":"stdout","time":2781.05583512,"data":"fold 1 Adaptive ASR k=20 whole head                         frontal 5.98 non-frontal 16.32 whole 12.51\n"}
+,{"stream_name":"stdout","time":2781.055839943,"data":"fold 1 Adaptive ASR k=30 whole head                         frontal 5.34 non-frontal 16.29 whole 12.26\n"}
+,{"stream_name":"stdout","time":2781.055844242,"data":"fold 1 rASR k=10 whole head                                 frontal 4.37 non-frontal 14.78 whole 10.94\n"}
+,{"stream_name":"stdout","time":2781.055849,"data":"fold 1 rASR k=15 whole head                                 frontal 4.35 non-frontal 14.93 whole 11.03\n"}
+,{"stream_name":"stdout","time":2781.055853979,"data":"fold 1 rASR k=20 whole head                                 frontal 4.14 non-frontal 15.30 whole 11.19\n"}
+,{"stream_name":"stdout","time":2781.055858519,"data":"fold 1 rASR k=30 whole head                                 frontal 4.14 non-frontal 15.30 whole 11.19\n"}
+,{"stream_name":"stdout","time":2781.055863295,"data":"fold 1 rASR-windowed k=10 whole head                        frontal 5.54 non-frontal 11.84 whole 9.52\n"}
+,{"stream_name":"stdout","time":2781.055867815,"data":"fold 1 rASR-windowed k=15 whole head                        frontal 6.12 non-frontal 14.14 whole 11.18\n"}
+,{"stream_name":"stdout","time":2781.055872411,"data":"fold 1 rASR-windowed k=20 whole head                        frontal 6.10 non-frontal 15.24 whole 11.87\n"}
+,{"stream_name":"stdout","time":2781.055877034,"data":"fold 1 rASR-windowed k=30 whole head                        frontal 5.37 non-frontal 15.30 whole 11.64\n"}
+,{"stream_name":"stdout","time":2781.055881464,"data":"fold 1 gated EOG regression [est] whole head                frontal 7.50 non-frontal 17.69 whole 13.94\n"}
+,{"stream_name":"stdout","time":2781.055888329,"data":"fold 1 gated ASR (clean_rawdata) k=10 whole head            frontal 6.36 non-frontal 15.61 whole 12.21\n"}
+,{"stream_name":"stdout","time":2781.055893129,"data":"fold 1 gated ASR (clean_rawdata) k=15 whole head            frontal 6.36 non-frontal 16.21 whole 12.58\n"}
+,{"stream_name":"stdout","time":2781.055897292,"data":"fold 1 gated ASR (clean_rawdata) k=20 whole head            frontal 6.25 non-frontal 16.49 whole 12.72\n"}
+,{"stream_name":"stdout","time":2781.055902266,"data":"fold 1 gated ASR (clean_rawdata) k=30 whole head            frontal 5.73 non-frontal 16.47 whole 12.51\n"}
+,{"stream_name":"stdout","time":2781.05590686,"data":"fold 1 gated Adaptive ASR k=10 whole head                   frontal 6.37 non-frontal 16.33 whole 12.66\n"}
+,{"stream_name":"stdout","time":2781.055911544,"data":"fold 1 gated Adaptive ASR k=15 whole head                   frontal 6.25 non-frontal 16.56 whole 12.76\n"}
+,{"stream_name":"stdout","time":2781.055915604,"data":"fold 1 gated Adaptive ASR k=20 whole head                   frontal 6.02 non-frontal 16.65 whole 12.73\n"}
+,{"stream_name":"stdout","time":2781.055919936,"data":"fold 1 gated Adaptive ASR k=30 whole head                   frontal 5.56 non-frontal 16.68 whole 12.58\n"}
+,{"stream_name":"stdout","time":2781.055924219,"data":"fold 1 gated rASR k=10 whole head                           frontal 5.46 non-frontal 16.47 whole 12.41\n"}
+,{"stream_name":"stdout","time":2781.055928841,"data":"fold 1 gated rASR k=15 whole head                           frontal 5.43 non-frontal 16.46 whole 12.39\n"}
+,{"stream_name":"stdout","time":2781.055933451,"data":"fold 1 gated rASR k=20 whole head                           frontal 5.01 non-frontal 16.30 whole 12.14\n"}
+,{"stream_name":"stdout","time":2781.055937987,"data":"fold 1 gated rASR k=30 whole head                           frontal 5.01 non-frontal 16.30 whole 12.14\n"}
+,{"stream_name":"stdout","time":2781.055942699,"data":"fold 1 gated rASR-windowed k=10 whole head                  frontal 6.35 non-frontal 15.58 whole 12.18\n"}
+,{"stream_name":"stdout","time":2781.055951672,"data":"fold 1 gated rASR-windowed k=15 whole head                  frontal 6.35 non-frontal 16.29 whole 12.63\n"}
+,{"stream_name":"stdout","time":2781.055955774,"data":"fold 1 gated rASR-windowed k=20 whole head                  frontal 6.28 non-frontal 16.56 whole 12.77\n"}
+,{"stream_name":"stdout","time":2781.055959916,"data":"fold 1 gated rASR-windowed k=30 whole head                  frontal 5.74 non-frontal 16.43 whole 12.50\n"}
+,{"stream_name":"stdout","time":2781.05596394,"data":"fold 1 SF-GAN [none] + back unchanged                       frontal 8.87 non-frontal 16.55 whole 13.72\n"}
+,{"stream_name":"stdout","time":2781.055968165,"data":"fold 1 SF-GAN [none] + EOG regression [est] back            frontal 8.87 non-frontal 16.00 whole 13.37\n"}
+,{"stream_name":"stdout","time":2781.055972337,"data":"fold 1 SF-GAN [none] + ASR (clean_rawdata) k=10 back        frontal 8.87 non-frontal 12.13 whole 10.93\n"}
+,{"stream_name":"stdout","time":2781.055976657,"data":"fold 1 SF-GAN [none] + ASR (clean_rawdata) k=15 back        frontal 8.87 non-frontal 14.12 whole 12.19\n"}
+,{"stream_name":"stdout","time":2781.055981327,"data":"fold 1 SF-GAN [none] + ASR (clean_rawdata) k=20 back        frontal 8.87 non-frontal 15.17 whole 12.85\n"}
+,{"stream_name":"stdout","time":2781.055985655,"data":"fold 1 SF-GAN [none] + ASR (clean_rawdata) k=30 back        frontal 8.87 non-frontal 15.32 whole 12.95\n"}
+,{"stream_name":"stdout","time":2781.055990054,"data":"fold 1 SF-GAN [none] + Adaptive ASR k=10 back               frontal 8.87 non-frontal 14.75 whole 12.59\n"}
+,{"stream_name":"stdout","time":2781.05599466,"data":"fold 1 SF-GAN [none] + Adaptive ASR k=15 back               frontal 8.87 non-frontal 15.96 whole 13.35\n"}
+,{"stream_name":"stdout","time":2781.055998933,"data":"fold 1 SF-GAN [none] + Adaptive ASR k=20 back               frontal 8.87 non-frontal 16.32 whole 13.58\n"}
+,{"stream_name":"stdout","time":2781.056003088,"data":"fold 1 SF-GAN [none] + Adaptive ASR k=30 back               frontal 8.87 non-frontal 16.29 whole 13.56\n"}
+,{"stream_name":"stdout","time":2781.056007256,"data":"fold 1 SF-GAN [none] + rASR k=10 back                       frontal 8.87 non-frontal 14.78 whole 12.60\n"}
+,{"stream_name":"stdout","time":2781.056011577,"data":"fold 1 SF-GAN [none] + rASR k=15 back                       frontal 8.87 non-frontal 14.93 whole 12.70\n"}
+,{"stream_name":"stdout","time":2781.056015934,"data":"fold 1 SF-GAN [none] + rASR k=20 back                       frontal 8.87 non-frontal 15.30 whole 12.93\n"}
+,{"stream_name":"stdout","time":2781.056020333,"data":"fold 1 SF-GAN [none] + rASR k=30 back                       frontal 8.87 non-frontal 15.30 whole 12.93\n"}
+,{"stream_name":"stdout","time":2781.056024869,"data":"fold 1 SF-GAN [none] + rASR-windowed k=10 back              frontal 8.87 non-frontal 11.84 whole 10.75\n"}
+,{"stream_name":"stdout","time":2781.056029638,"data":"fold 1 SF-GAN [none] + rASR-windowed k=15 back              frontal 8.87 non-frontal 14.14 whole 12.20\n"}
+,{"stream_name":"stdout","time":2781.056034131,"data":"fold 1 SF-GAN [none] + rASR-windowed k=20 back              frontal 8.87 non-frontal 15.24 whole 12.89\n"}
+,{"stream_name":"stdout","time":2781.056038623,"data":"fold 1 SF-GAN [none] + rASR-windowed k=30 back              frontal 8.87 non-frontal 15.30 whole 12.93\n"}
+,{"stream_name":"stdout","time":2781.05604316,"data":"fold 1 SF-GAN [none] + gated EOG regression [est] back      frontal 8.87 non-frontal 17.69 whole 14.44\n"}
+,{"stream_name":"stdout","time":2781.056047847,"data":"fold 1 SF-GAN [none] + gated ASR (clean_rawdata) k=10 back  frontal 8.87 non-frontal 15.61 whole 13.13\n"}
+,{"stream_name":"stdout","time":2781.056052546,"data":"fold 1 SF-GAN [none] + gated ASR (clean_rawdata) k=15 back  frontal 8.87 non-frontal 16.21 whole 13.51\n"}
+,{"stream_name":"stdout","time":2781.056061281,"data":"fold 1 SF-GAN [none] + gated ASR (clean_rawdata) k=20 back  frontal 8.87 non-frontal 16.49 whole 13.68\n"}
+,{"stream_name":"stdout","time":2781.05606599,"data":"fold 1 SF-GAN [none] + gated ASR (clean_rawdata) k=30 back  frontal 8.87 non-frontal 16.47 whole 13.67\n"}
+,{"stream_name":"stdout","time":2781.056070576,"data":"fold 1 SF-GAN [none] + gated Adaptive ASR k=10 back         frontal 8.87 non-frontal 16.33 whole 13.59\n"}
+,{"stream_name":"stdout","time":2781.05607568,"data":"fold 1 SF-GAN [none] + gated Adaptive ASR k=15 back         frontal 8.87 non-frontal 16.56 whole 13.73\n"}
+,{"stream_name":"stdout","time":2781.056080479,"data":"fold 1 SF-GAN [none] + gated Adaptive ASR k=20 back         frontal 8.87 non-frontal 16.65 whole 13.79\n"}
+,{"stream_name":"stdout","time":2781.056085106,"data":"fold 1 SF-GAN [none] + gated Adaptive ASR k=30 back         frontal 8.87 non-frontal 16.68 whole 13.80\n"}
+,{"stream_name":"stdout","time":2781.056089927,"data":"fold 1 SF-GAN [none] + gated rASR k=10 back                 frontal 8.87 non-frontal 16.47 whole 13.67\n"}
+,{"stream_name":"stdout","time":2781.056094583,"data":"fold 1 SF-GAN [none] + gated rASR k=15 back                 frontal 8.87 non-frontal 16.46 whole 13.66\n"}
+,{"stream_name":"stdout","time":2781.056099076,"data":"fold 1 SF-GAN [none] + gated rASR k=20 back                 frontal 8.87 non-frontal 16.30 whole 13.56\n"}
+,{"stream_name":"stdout","time":2781.056103574,"data":"fold 1 SF-GAN [none] + gated rASR k=30 back                 frontal 8.87 non-frontal 16.30 whole 13.56\n"}
+,{"stream_name":"stdout","time":2781.056108229,"data":"fold 1 SF-GAN [none] + gated rASR-windowed k=10 back        frontal 8.87 non-frontal 15.58 whole 13.11\n"}
+,{"stream_name":"stdout","time":2781.056113083,"data":"fold 1 SF-GAN [none] + gated rASR-windowed k=15 back        frontal 8.87 non-frontal 16.29 whole 13.56\n"}
+,{"stream_name":"stdout","time":2781.056117524,"data":"fold 1 SF-GAN [none] + gated rASR-windowed k=20 back        frontal 8.87 non-frontal 16.56 whole 13.73\n"}
+,{"stream_name":"stdout","time":2781.056122494,"data":"fold 1 SF-GAN [none] + gated rASR-windowed k=30 back        frontal 8.87 non-frontal 16.43 whole 13.65\n"}
+,{"stream_name":"stdout","time":3131.657569042,"data":"fold 3 raw                                                  frontal 3.42 non-frontal 15.76 whole 11.21\n"}
+,{"stream_name":"stdout","time":3131.657759322,"data":"fold 3 EOG regression [est] whole head                      frontal 6.84 non-frontal 15.72 whole 12.45\n"}
+,{"stream_name":"stdout","time":3131.657769769,"data":"fold 3 ASR (clean_rawdata) k=10 whole head                  frontal 6.49 non-frontal 13.57 whole 10.96\n"}
+,{"stream_name":"stdout","time":3131.657775657,"data":"fold 3 ASR (clean_rawdata) k=15 whole head                  frontal 6.64 non-frontal 15.38 whole 12.16\n"}
+,{"stream_name":"stdout","time":3131.657781096,"data":"fold 3 ASR (clean_rawdata) k=20 whole head                  frontal 6.32 non-frontal 15.75 whole 12.27\n"}
+,{"stream_name":"stdout","time":3131.65778645,"data":"fold 3 ASR (clean_rawdata) k=30 whole head                  frontal 5.52 non-frontal 16.11 whole 12.21\n"}
+,{"stream_name":"stdout","time":3131.657792052,"data":"fold 3 Adaptive ASR k=10 whole head                         frontal 7.08 non-frontal 15.29 whole 12.26\n"}
+,{"stream_name":"stdout","time":3131.657797477,"data":"fold 3 Adaptive ASR k=15 whole head                         frontal 6.65 non-frontal 16.25 whole 12.71\n"}
+,{"stream_name":"stdout","time":3131.657802867,"data":"fold 3 Adaptive ASR k=20 whole head                         frontal 6.10 non-frontal 16.63 whole 12.75\n"}
+,{"stream_name":"stdout","time":3131.657808373,"data":"fold 3 Adaptive ASR k=30 whole head                         frontal 4.88 non-frontal 16.48 whole 12.20\n"}
+,{"stream_name":"stdout","time":3131.657833947,"data":"fold 3 rASR k=10 whole head                                 frontal 4.10 non-frontal 14.56 whole 10.71\n"}
+,{"stream_name":"stdout","time":3131.657839164,"data":"fold 3 rASR k=15 whole head                                 frontal 3.54 non-frontal 13.99 whole 10.14\n"}
+,{"stream_name":"stdout","time":3131.657843907,"data":"fold 3 rASR k=20 whole head                                 frontal 3.15 non-frontal 14.76 whole 10.48\n"}
+,{"stream_name":"stdout","time":3131.657848566,"data":"fold 3 rASR k=30 whole head                                 frontal 3.15 non-frontal 14.76 whole 10.48\n"}
+,{"stream_name":"stdout","time":3131.657853275,"data":"fold 3 rASR-windowed k=10 whole head                        frontal 6.54 non-frontal 13.66 whole 11.03\n"}
+,{"stream_name":"stdout","time":3131.657857944,"data":"fold 3 rASR-windowed k=15 whole head                        frontal 6.66 non-frontal 15.41 whole 12.19\n"}
+,{"stream_name":"stdout","time":3131.657862562,"data":"fold 3 rASR-windowed k=20 whole head                        frontal 6.31 non-frontal 15.74 whole 12.26\n"}
+,{"stream_name":"stdout","time":3131.657867297,"data":"fold 3 rASR-windowed k=30 whole head                        frontal 5.56 non-frontal 16.05 whole 12.18\n"}
+,{"stream_name":"stdout","time":3131.657872189,"data":"fold 3 gated EOG regression [est] whole head                frontal 6.97 non-frontal 16.97 whole 13.29\n"}
+,{"stream_name":"stdout","time":3131.657879867,"data":"fold 3 gated ASR (clean_rawdata) k=10 whole head            frontal 6.52 non-frontal 14.90 whole 11.81\n"}
+,{"stream_name":"stdout","time":3131.657896127,"data":"fold 3 gated ASR (clean_rawdata) k=15 whole head            frontal 6.14 non-frontal 15.60 whole 12.12\n"}
+,{"stream_name":"stdout","time":3131.657901082,"data":"fold 3 gated ASR (clean_rawdata) k=20 whole head            frontal 5.76 non-frontal 15.69 whole 12.03\n"}
+,{"stream_name":"stdout","time":3131.657905827,"data":"fold 3 gated ASR (clean_rawdata) k=30 whole head            frontal 5.16 non-frontal 15.99 whole 12.00\n"}
+,{"stream_name":"stdout","time":3131.6579106,"data":"fold 3 gated Adaptive ASR k=10 whole head                   frontal 6.57 non-frontal 15.42 whole 12.16\n"}
+,{"stream_name":"stdout","time":3131.657915416,"data":"fold 3 gated Adaptive ASR k=15 whole head                   frontal 6.26 non-frontal 16.26 whole 12.58\n"}
+,{"stream_name":"stdout","time":3131.657919897,"data":"fold 3 gated Adaptive ASR k=20 whole head                   frontal 5.84 non-frontal 16.67 whole 12.68\n"}
+,{"stream_name":"stdout","time":3131.657924481,"data":"fold 3 gated Adaptive ASR k=30 whole head                   frontal 4.78 non-frontal 16.50 whole 12.19\n"}
+,{"stream_name":"stdout","time":3131.657929607,"data":"fold 3 gated rASR k=10 whole head                           frontal 4.82 non-frontal 16.06 whole 11.92\n"}
+,{"stream_name":"stdout","time":3131.657934444,"data":"fold 3 gated rASR k=15 whole head                           frontal 4.26 non-frontal 15.49 whole 11.35\n"}
+,{"stream_name":"stdout","time":3131.657938854,"data":"fold 3 gated rASR k=20 whole head                           frontal 3.41 non-frontal 15.54 whole 11.07\n"}
+,{"stream_name":"stdout","time":3131.657943473,"data":"fold 3 gated rASR k=30 whole head                           frontal 3.41 non-frontal 15.54 whole 11.07\n"}
+,{"stream_name":"stdout","time":3131.657948222,"data":"fold 3 gated rASR-windowed k=10 whole head                  frontal 6.51 non-frontal 14.85 whole 11.78\n"}
+,{"stream_name":"stdout","time":3131.657952937,"data":"fold 3 gated rASR-windowed k=15 whole head                  frontal 6.18 non-frontal 15.63 whole 12.15\n"}
+,{"stream_name":"stdout","time":3131.657962439,"data":"fold 3 gated rASR-windowed k=20 whole head                  frontal 5.75 non-frontal 15.68 whole 12.02\n"}
+,{"stream_name":"stdout","time":3131.657967082,"data":"fold 3 gated rASR-windowed k=30 whole head                  frontal 5.19 non-frontal 15.93 whole 11.98\n"}
+,{"stream_name":"stdout","time":3131.65797161,"data":"fold 3 SF-GAN [none] + back unchanged                       frontal 7.77 non-frontal 15.76 whole 12.81\n"}
+,{"stream_name":"stdout","time":3131.657976166,"data":"fold 3 SF-GAN [none] + EOG regression [est] back            frontal 7.77 non-frontal 15.72 whole 12.79\n"}
+,{"stream_name":"stdout","time":3131.657980841,"data":"fold 3 SF-GAN [none] + ASR (clean_rawdata) k=10 back        frontal 7.77 non-frontal 13.57 whole 11.43\n"}
+,{"stream_name":"stdout","time":3131.657985552,"data":"fold 3 SF-GAN [none] + ASR (clean_rawdata) k=15 back        frontal 7.77 non-frontal 15.38 whole 12.57\n"}
+,{"stream_name":"stdout","time":3131.65799058,"data":"fold 3 SF-GAN [none] + ASR (clean_rawdata) k=20 back        frontal 7.77 non-frontal 15.75 whole 12.81\n"}
+,{"stream_name":"stdout","time":3131.657995271,"data":"fold 3 SF-GAN [none] + ASR (clean_rawdata) k=30 back        frontal 7.77 non-frontal 16.11 whole 13.04\n"}
+,{"stream_name":"stdout","time":3131.657999874,"data":"fold 3 SF-GAN [none] + Adaptive ASR k=10 back               frontal 7.77 non-frontal 15.29 whole 12.52\n"}
+,{"stream_name":"stdout","time":3131.658004453,"data":"fold 3 SF-GAN [none] + Adaptive ASR k=15 back               frontal 7.77 non-frontal 16.25 whole 13.12\n"}
+,{"stream_name":"stdout","time":3131.658009159,"data":"fold 3 SF-GAN [none] + Adaptive ASR k=20 back               frontal 7.77 non-frontal 16.63 whole 13.37\n"}
+,{"stream_name":"stdout","time":3131.658013783,"data":"fold 3 SF-GAN [none] + Adaptive ASR k=30 back               frontal 7.77 non-frontal 16.48 whole 13.27\n"}
+,{"stream_name":"stdout","time":3131.658018102,"data":"fold 3 SF-GAN [none] + rASR k=10 back                       frontal 7.77 non-frontal 14.56 whole 12.06\n"}
+,{"stream_name":"stdout","time":3131.658022723,"data":"fold 3 SF-GAN [none] + rASR k=15 back                       frontal 7.77 non-frontal 13.99 whole 11.70\n"}
+,{"stream_name":"stdout","time":3131.658027651,"data":"fold 3 SF-GAN [none] + rASR k=20 back                       frontal 7.77 non-frontal 14.76 whole 12.19\n"}
+,{"stream_name":"stdout","time":3131.658032536,"data":"fold 3 SF-GAN [none] + rASR k=30 back                       frontal 7.77 non-frontal 14.76 whole 12.19\n"}
+,{"stream_name":"stdout","time":3131.658037462,"data":"fold 3 SF-GAN [none] + rASR-windowed k=10 back              frontal 7.77 non-frontal 13.66 whole 11.49\n"}
+,{"stream_name":"stdout","time":3131.658042004,"data":"fold 3 SF-GAN [none] + rASR-windowed k=15 back              frontal 7.77 non-frontal 15.41 whole 12.60\n"}
+,{"stream_name":"stdout","time":3131.658046667,"data":"fold 3 SF-GAN [none] + rASR-windowed k=20 back              frontal 7.77 non-frontal 15.74 whole 12.80\n"}
+,{"stream_name":"stdout","time":3131.658051324,"data":"fold 3 SF-GAN [none] + rASR-windowed k=30 back              frontal 7.77 non-frontal 16.05 whole 13.00\n"}
+,{"stream_name":"stdout","time":3131.658055939,"data":"fold 3 SF-GAN [none] + gated EOG regression [est] back      frontal 7.77 non-frontal 16.97 whole 13.58\n"}
+,{"stream_name":"stdout","time":3131.658060624,"data":"fold 3 SF-GAN [none] + gated ASR (clean_rawdata) k=10 back  frontal 7.77 non-frontal 14.90 whole 12.27\n"}
+,{"stream_name":"stdout","time":3131.658065147,"data":"fold 3 SF-GAN [none] + gated ASR (clean_rawdata) k=15 back  frontal 7.77 non-frontal 15.60 whole 12.72\n"}
+,{"stream_name":"stdout","time":3131.658070017,"data":"fold 3 SF-GAN [none] + gated ASR (clean_rawdata) k=20 back  frontal 7.77 non-frontal 15.69 whole 12.77\n"}
+,{"stream_name":"stdout","time":3131.658079852,"data":"fold 3 SF-GAN [none] + gated ASR (clean_rawdata) k=30 back  frontal 7.77 non-frontal 15.99 whole 12.96\n"}
+,{"stream_name":"stdout","time":3131.65808491,"data":"fold 3 SF-GAN [none] + gated Adaptive ASR k=10 back         frontal 7.77 non-frontal 15.42 whole 12.60\n"}
+,{"stream_name":"stdout","time":3131.658089854,"data":"fold 3 SF-GAN [none] + gated Adaptive ASR k=15 back         frontal 7.77 non-frontal 16.26 whole 13.13\n"}
+,{"stream_name":"stdout","time":3131.658094354,"data":"fold 3 SF-GAN [none] + gated Adaptive ASR k=20 back         frontal 7.77 non-frontal 16.67 whole 13.39\n"}
+,{"stream_name":"stdout","time":3131.658099272,"data":"fold 3 SF-GAN [none] + gated Adaptive ASR k=30 back         frontal 7.77 non-frontal 16.50 whole 13.29\n"}
+,{"stream_name":"stdout","time":3131.658104557,"data":"fold 3 SF-GAN [none] + gated rASR k=10 back                 frontal 7.77 non-frontal 16.06 whole 13.01\n"}
+,{"stream_name":"stdout","time":3131.658109116,"data":"fold 3 SF-GAN [none] + gated rASR k=15 back                 frontal 7.77 non-frontal 15.49 whole 12.64\n"}
+,{"stream_name":"stdout","time":3131.658113533,"data":"fold 3 SF-GAN [none] + gated rASR k=20 back                 frontal 7.77 non-frontal 15.54 whole 12.68\n"}
+,{"stream_name":"stdout","time":3131.658118007,"data":"fold 3 SF-GAN [none] + gated rASR k=30 back                 frontal 7.77 non-frontal 15.54 whole 12.68\n"}
+,{"stream_name":"stdout","time":3131.658122786,"data":"fold 3 SF-GAN [none] + gated rASR-windowed k=10 back        frontal 7.77 non-frontal 14.85 whole 12.24\n"}
+,{"stream_name":"stdout","time":3131.65812733,"data":"fold 3 SF-GAN [none] + gated rASR-windowed k=15 back        frontal 7.77 non-frontal 15.63 whole 12.73\n"}
+,{"stream_name":"stdout","time":3131.658132263,"data":"fold 3 SF-GAN [none] + gated rASR-windowed k=20 back        frontal 7.77 non-frontal 15.68 whole 12.76\n"}
+,{"stream_name":"stdout","time":3131.65813694,"data":"fold 3 SF-GAN [none] + gated rASR-windowed k=30 back        frontal 7.77 non-frontal 15.93 whole 12.92\n"}
+,{"stream_name":"stdout","time":3150.440500662,"data":"fold 2 raw                                                  frontal 4.79 non-frontal 16.15 whole 11.97\n"}
+,{"stream_name":"stdout","time":3150.440544996,"data":"fold 2 EOG regression [est] whole head                      frontal 6.58 non-frontal 14.59 whole 11.64\n"}
+,{"stream_name":"stdout","time":3150.440551216,"data":"fold 2 ASR (clean_rawdata) k=10 whole head                  frontal 4.64 non-frontal 10.67 whole 8.45\n"}
+,{"stream_name":"stdout","time":3150.440599169,"data":"fold 2 ASR (clean_rawdata) k=15 whole head                  frontal 5.02 non-frontal 12.14 whole 9.52\n"}
+,{"stream_name":"stdout","time":3150.440605516,"data":"fold 2 ASR (clean_rawdata) k=20 whole head                  frontal 4.92 non-frontal 13.05 whole 10.05\n"}
+,{"stream_name":"stdout","time":3150.440610163,"data":"fold 2 ASR (clean_rawdata) k=30 whole head                  frontal 4.52 non-frontal 13.49 whole 10.18\n"}
+,{"stream_name":"stdout","time":3150.440615116,"data":"fold 2 Adaptive ASR k=10 whole head                         frontal 5.31 non-frontal 12.33 whole 9.75\n"}
+,{"stream_name":"stdout","time":3150.440619928,"data":"fold 2 Adaptive ASR k=15 whole head                         frontal 4.94 non-frontal 13.46 whole 10.32\n"}
+,{"stream_name":"stdout","time":3150.440624615,"data":"fold 2 Adaptive ASR k=20 whole head                         frontal 4.89 non-frontal 14.25 whole 10.80\n"}
+,{"stream_name":"stdout","time":3150.440629142,"data":"fold 2 Adaptive ASR k=30 whole head                         frontal 4.38 non-frontal 14.42 whole 10.72\n"}
+,{"stream_name":"stdout","time":3150.440668159,"data":"fold 2 rASR k=10 whole head                                 frontal 3.40 non-frontal 13.00 whole 9.47\n"}
+,{"stream_name":"stdout","time":3150.440688394,"data":"fold 2 rASR k=15 whole head                                 frontal 3.38 non-frontal 13.57 whole 9.82\n"}
+,{"stream_name":"stdout","time":3150.440693264,"data":"fold 2 rASR k=20 whole head                                 frontal 3.51 non-frontal 14.63 whole 10.53\n"}
+,{"stream_name":"stdout","time":3150.440697774,"data":"fold 2 rASR k=30 whole head                                 frontal 3.51 non-frontal 14.63 whole 10.53\n"}
+,{"stream_name":"stdout","time":3150.440702411,"data":"fold 2 rASR-windowed k=10 whole head                        frontal 4.83 non-frontal 11.14 whole 8.81\n"}
+,{"stream_name":"stdout","time":3150.440707196,"data":"fold 2 rASR-windowed k=15 whole head                        frontal 5.06 non-frontal 12.43 whole 9.71\n"}
+,{"stream_name":"stdout","time":3150.440712011,"data":"fold 2 rASR-windowed k=20 whole head                        frontal 4.97 non-frontal 13.35 whole 10.26\n"}
+,{"stream_name":"stdout","time":3150.440716829,"data":"fold 2 rASR-windowed k=30 whole head                        frontal 4.56 non-frontal 13.78 whole 10.38\n"}
+,{"stream_name":"stdout","time":3150.440721472,"data":"fold 2 gated EOG regression [est] whole head                frontal 5.59 non-frontal 15.91 whole 12.11\n"}
+,{"stream_name":"stdout","time":3150.440728231,"data":"fold 2 gated ASR (clean_rawdata) k=10 whole head            frontal 4.80 non-frontal 14.41 whole 10.87\n"}
+,{"stream_name":"stdout","time":3150.440758249,"data":"fold 2 gated ASR (clean_rawdata) k=15 whole head            frontal 4.71 non-frontal 14.62 whole 10.97\n"}
+,{"stream_name":"stdout","time":3150.440763235,"data":"fold 2 gated ASR (clean_rawdata) k=20 whole head            frontal 4.57 non-frontal 14.81 whole 11.04\n"}
+,{"stream_name":"stdout","time":3150.440768246,"data":"fold 2 gated ASR (clean_rawdata) k=30 whole head            frontal 4.43 non-frontal 14.98 whole 11.09\n"}
+,{"stream_name":"stdout","time":3150.440773294,"data":"fold 2 gated Adaptive ASR k=10 whole head                   frontal 4.89 non-frontal 14.95 whole 11.24\n"}
+,{"stream_name":"stdout","time":3150.440778425,"data":"fold 2 gated Adaptive ASR k=15 whole head                   frontal 4.53 non-frontal 15.01 whole 11.15\n"}
+,{"stream_name":"stdout","time":3150.440783424,"data":"fold 2 gated Adaptive ASR k=20 whole head                   frontal 4.50 non-frontal 15.30 whole 11.32\n"}
+,{"stream_name":"stdout","time":3150.440788392,"data":"fold 2 gated Adaptive ASR k=30 whole head                   frontal 4.36 non-frontal 15.34 whole 11.29\n"}
+,{"stream_name":"stdout","time":3150.440794081,"data":"fold 2 gated rASR k=10 whole head                           frontal 4.19 non-frontal 15.16 whole 11.12\n"}
+,{"stream_name":"stdout","time":3150.440799091,"data":"fold 2 gated rASR k=15 whole head                           frontal 4.06 non-frontal 15.23 whole 11.11\n"}
+,{"stream_name":"stdout","time":3150.440804201,"data":"fold 2 gated rASR k=20 whole head                           frontal 4.02 non-frontal 15.33 whole 11.16\n"}
+,{"stream_name":"stdout","time":3150.440809338,"data":"fold 2 gated rASR k=30 whole head                           frontal 4.02 non-frontal 15.33 whole 11.16\n"}
+,{"stream_name":"stdout","time":3150.44081435,"data":"fold 2 gated rASR-windowed k=10 whole head                  frontal 4.85 non-frontal 14.54 whole 10.97\n"}
+,{"stream_name":"stdout","time":3150.440841876,"data":"fold 2 gated rASR-windowed k=15 whole head                  frontal 4.74 non-frontal 14.72 whole 11.04\n"}
+,{"stream_name":"stdout","time":3150.440846939,"data":"fold 2 gated rASR-windowed k=20 whole head                  frontal 4.60 non-frontal 15.00 whole 11.17\n"}
+,{"stream_name":"stdout","time":3150.440856931,"data":"fold 2 gated rASR-windowed k=30 whole head                  frontal 4.41 non-frontal 15.07 whole 11.14\n"}
+,{"stream_name":"stdout","time":3150.440862011,"data":"fold 2 SF-GAN [none] + back unchanged                       frontal 7.30 non-frontal 16.15 whole 12.89\n"}
+,{"stream_name":"stdout","time":3150.440867126,"data":"fold 2 SF-GAN [none] + EOG regression [est] back            frontal 7.30 non-frontal 14.59 whole 11.90\n"}
+,{"stream_name":"stdout","time":3150.440872116,"data":"fold 2 SF-GAN [none] + ASR (clean_rawdata) k=10 back        frontal 7.30 non-frontal 10.67 whole 9.43\n"}
+,{"stream_name":"stdout","time":3150.440877191,"data":"fold 2 SF-GAN [none] + ASR (clean_rawdata) k=15 back        frontal 7.30 non-frontal 12.14 whole 10.36\n"}
+,{"stream_name":"stdout","time":3150.440882835,"data":"fold 2 SF-GAN [none] + ASR (clean_rawdata) k=20 back        frontal 7.30 non-frontal 13.05 whole 10.93\n"}
+,{"stream_name":"stdout","time":3150.440888056,"data":"fold 2 SF-GAN [none] + ASR (clean_rawdata) k=30 back        frontal 7.30 non-frontal 13.49 whole 11.21\n"}
+,{"stream_name":"stdout","time":3150.440892996,"data":"fold 2 SF-GAN [none] + Adaptive ASR k=10 back               frontal 7.30 non-frontal 12.33 whole 10.48\n"}
+,{"stream_name":"stdout","time":3150.440897878,"data":"fold 2 SF-GAN [none] + Adaptive ASR k=15 back               frontal 7.30 non-frontal 13.46 whole 11.19\n"}
+,{"stream_name":"stdout","time":3150.440925738,"data":"fold 2 SF-GAN [none] + Adaptive ASR k=20 back               frontal 7.30 non-frontal 14.25 whole 11.69\n"}
+,{"stream_name":"stdout","time":3150.440930536,"data":"fold 2 SF-GAN [none] + Adaptive ASR k=30 back               frontal 7.30 non-frontal 14.42 whole 11.79\n"}
+,{"stream_name":"stdout","time":3150.440935413,"data":"fold 2 SF-GAN [none] + rASR k=10 back                       frontal 7.30 non-frontal 13.00 whole 10.90\n"}
+,{"stream_name":"stdout","time":3150.440940392,"data":"fold 2 SF-GAN [none] + rASR k=15 back                       frontal 7.30 non-frontal 13.57 whole 11.26\n"}
+,{"stream_name":"stdout","time":3150.440945582,"data":"fold 2 SF-GAN [none] + rASR k=20 back                       frontal 7.30 non-frontal 14.63 whole 11.93\n"}
+,{"stream_name":"stdout","time":3150.440950782,"data":"fold 2 SF-GAN [none] + rASR k=30 back                       frontal 7.30 non-frontal 14.63 whole 11.93\n"}
+,{"stream_name":"stdout","time":3150.440955868,"data":"fold 2 SF-GAN [none] + rASR-windowed k=10 back              frontal 7.30 non-frontal 11.14 whole 9.72\n"}
+,{"stream_name":"stdout","time":3150.440960914,"data":"fold 2 SF-GAN [none] + rASR-windowed k=15 back              frontal 7.30 non-frontal 12.43 whole 10.54\n"}
+,{"stream_name":"stdout","time":3150.440965902,"data":"fold 2 SF-GAN [none] + rASR-windowed k=20 back              frontal 7.30 non-frontal 13.35 whole 11.12\n"}
+,{"stream_name":"stdout","time":3150.440971054,"data":"fold 2 SF-GAN [none] + rASR-windowed k=30 back              frontal 7.30 non-frontal 13.78 whole 11.39\n"}
+,{"stream_name":"stdout","time":3150.44097627,"data":"fold 2 SF-GAN [none] + gated EOG regression [est] back      frontal 7.30 non-frontal 15.91 whole 12.74\n"}
+,{"stream_name":"stdout","time":3150.440981342,"data":"fold 2 SF-GAN [none] + gated ASR (clean_rawdata) k=10 back  frontal 7.30 non-frontal 14.41 whole 11.79\n"}
+,{"stream_name":"stdout","time":3150.441008373,"data":"fold 2 SF-GAN [none] + gated ASR (clean_rawdata) k=15 back  frontal 7.30 non-frontal 14.62 whole 11.92\n"}
+,{"stream_name":"stdout","time":3150.441013548,"data":"fold 2 SF-GAN [none] + gated ASR (clean_rawdata) k=20 back  frontal 7.30 non-frontal 14.81 whole 12.04\n"}
+,{"stream_name":"stdout","time":3150.441018586,"data":"fold 2 SF-GAN [none] + gated ASR (clean_rawdata) k=30 back  frontal 7.30 non-frontal 14.98 whole 12.15\n"}
+,{"stream_name":"stdout","time":3150.441027215,"data":"fold 2 SF-GAN [none] + gated Adaptive ASR k=10 back         frontal 7.30 non-frontal 14.95 whole 12.13\n"}
+,{"stream_name":"stdout","time":3150.44103253,"data":"fold 2 SF-GAN [none] + gated Adaptive ASR k=15 back         frontal 7.30 non-frontal 15.01 whole 12.17\n"}
+,{"stream_name":"stdout","time":3150.441037258,"data":"fold 2 SF-GAN [none] + gated Adaptive ASR k=20 back         frontal 7.30 non-frontal 15.30 whole 12.35\n"}
+,{"stream_name":"stdout","time":3150.441042056,"data":"fold 2 SF-GAN [none] + gated Adaptive ASR k=30 back         frontal 7.30 non-frontal 15.34 whole 12.38\n"}
+,{"stream_name":"stdout","time":3150.441046921,"data":"fold 2 SF-GAN [none] + gated rASR k=10 back                 frontal 7.30 non-frontal 15.16 whole 12.26\n"}
+,{"stream_name":"stdout","time":3150.441051747,"data":"fold 2 SF-GAN [none] + gated rASR k=15 back                 frontal 7.30 non-frontal 15.23 whole 12.31\n"}
+,{"stream_name":"stdout","time":3150.441056563,"data":"fold 2 SF-GAN [none] + gated rASR k=20 back                 frontal 7.30 non-frontal 15.33 whole 12.37\n"}
+,{"stream_name":"stdout","time":3150.441061486,"data":"fold 2 SF-GAN [none] + gated rASR k=30 back                 frontal 7.30 non-frontal 15.33 whole 12.37\n"}
+,{"stream_name":"stdout","time":3150.44106622,"data":"fold 2 SF-GAN [none] + gated rASR-windowed k=10 back        frontal 7.30 non-frontal 14.54 whole 11.87\n"}
+,{"stream_name":"stdout","time":3150.441091164,"data":"fold 2 SF-GAN [none] + gated rASR-windowed k=15 back        frontal 7.30 non-frontal 14.72 whole 11.98\n"}
+,{"stream_name":"stdout","time":3150.441096257,"data":"fold 2 SF-GAN [none] + gated rASR-windowed k=20 back        frontal 7.30 non-frontal 15.00 whole 12.16\n"}
+,{"stream_name":"stdout","time":3150.441101014,"data":"fold 2 SF-GAN [none] + gated rASR-windowed k=30 back        frontal 7.30 non-frontal 15.07 whole 12.20\n"}
+,{"stream_name":"stdout","time":3498.433184803,"data":"fold 4 raw                                                  frontal 5.28 non-frontal 18.80 whole 13.82\n"}
+,{"stream_name":"stdout","time":3498.433232127,"data":"fold 4 EOG regression [est] whole head                      frontal 7.73 non-frontal 17.09 whole 13.64\n"}
+,{"stream_name":"stdout","time":3498.433238351,"data":"fold 4 ASR (clean_rawdata) k=10 whole head                  frontal 7.05 non-frontal 13.55 whole 11.16\n"}
+,{"stream_name":"stdout","time":3498.433243707,"data":"fold 4 ASR (clean_rawdata) k=15 whole head                  frontal 7.98 non-frontal 16.56 whole 13.40\n"}
+,{"stream_name":"stdout","time":3498.433248957,"data":"fold 4 ASR (clean_rawdata) k=20 whole head                  frontal 7.81 non-frontal 17.64 whole 14.02\n"}
+,{"stream_name":"stdout","time":3498.433254132,"data":"fold 4 ASR (clean_rawdata) k=30 whole head                  frontal 6.82 non-frontal 18.41 whole 14.14\n"}
+,{"stream_name":"stdout","time":3498.43325945,"data":"fold 4 Adaptive ASR k=10 whole head                         frontal 7.44 non-frontal 16.02 whole 12.86\n"}
+,{"stream_name":"stdout","time":3498.433264589,"data":"fold 4 Adaptive ASR k=15 whole head                         frontal 7.28 non-frontal 17.84 whole 13.95\n"}
+,{"stream_name":"stdout","time":3498.433269721,"data":"fold 4 Adaptive ASR k=20 whole head                         frontal 7.07 non-frontal 18.44 whole 14.25\n"}
+,{"stream_name":"stdout","time":3498.433274851,"data":"fold 4 Adaptive ASR k=30 whole head                         frontal 6.60 non-frontal 19.01 whole 14.44\n"}
+,{"stream_name":"stdout","time":3498.433279875,"data":"fold 4 rASR k=10 whole head                                 frontal 5.04 non-frontal 16.73 whole 12.42\n"}
+,{"stream_name":"stdout","time":3498.433285301,"data":"fold 4 rASR k=15 whole head                                 frontal 5.52 non-frontal 18.94 whole 14.00\n"}
+,{"stream_name":"stdout","time":3498.433300894,"data":"fold 4 rASR k=20 whole head                                 frontal 5.52 non-frontal 18.94 whole 14.00\n"}
+,{"stream_name":"stdout","time":3498.433305896,"data":"fold 4 rASR k=30 whole head                                 frontal 5.52 non-frontal 18.94 whole 14.00\n"}
+,{"stream_name":"stdout","time":3498.43331023,"data":"fold 4 rASR-windowed k=10 whole head                        frontal 6.94 non-frontal 13.87 whole 11.32\n"}
+,{"stream_name":"stdout","time":3498.433314804,"data":"fold 4 rASR-windowed k=15 whole head                        frontal 7.78 non-frontal 16.64 whole 13.38\n"}
+,{"stream_name":"stdout","time":3498.433319386,"data":"fold 4 rASR-windowed k=20 whole head                        frontal 7.42 non-frontal 17.47 whole 13.77\n"}
+,{"stream_name":"stdout","time":3498.43332381,"data":"fold 4 rASR-windowed k=30 whole head                        frontal 6.76 non-frontal 18.43 whole 14.13\n"}
+,{"stream_name":"stdout","time":3498.433328399,"data":"fold 4 gated EOG regression [est] whole head                frontal 6.24 non-frontal 19.03 whole 14.32\n"}
+,{"stream_name":"stdout","time":3498.433334953,"data":"fold 4 gated ASR (clean_rawdata) k=10 whole head            frontal 6.13 non-frontal 18.17 whole 13.73\n"}
+,{"stream_name":"stdout","time":3498.433339516,"data":"fold 4 gated ASR (clean_rawdata) k=15 whole head            frontal 6.14 non-frontal 18.51 whole 13.95\n"}
+,{"stream_name":"stdout","time":3498.433343939,"data":"fold 4 gated ASR (clean_rawdata) k=20 whole head            frontal 6.09 non-frontal 18.74 whole 14.08\n"}
+,{"stream_name":"stdout","time":3498.433348364,"data":"fold 4 gated ASR (clean_rawdata) k=30 whole head            frontal 5.94 non-frontal 18.99 whole 14.18\n"}
+,{"stream_name":"stdout","time":3498.433352931,"data":"fold 4 gated Adaptive ASR k=10 whole head                   frontal 6.10 non-frontal 18.70 whole 14.06\n"}
+,{"stream_name":"stdout","time":3498.433357217,"data":"fold 4 gated Adaptive ASR k=15 whole head                   frontal 5.98 non-frontal 18.83 whole 14.10\n"}
+,{"stream_name":"stdout","time":3498.433361717,"data":"fold 4 gated Adaptive ASR k=20 whole head                   frontal 5.85 non-frontal 18.89 whole 14.08\n"}
+,{"stream_name":"stdout","time":3498.433366557,"data":"fold 4 gated Adaptive ASR k=30 whole head                   frontal 5.71 non-frontal 18.97 whole 14.08\n"}
+,{"stream_name":"stdout","time":3498.43337032,"data":"fold 4 gated rASR k=10 whole head                           frontal 5.68 non-frontal 18.36 whole 13.69\n"}
+,{"stream_name":"stdout","time":3498.433373447,"data":"fold 4 gated rASR k=15 whole head                           frontal 5.54 non-frontal 19.00 whole 14.04\n"}
+,{"stream_name":"stdout","time":3498.433376614,"data":"fold 4 gated rASR k=20 whole head                           frontal 5.54 non-frontal 19.00 whole 14.04\n"}
+,{"stream_name":"stdout","time":3498.433379676,"data":"fold 4 gated rASR k=30 whole head                           frontal 5.54 non-frontal 19.00 whole 14.04\n"}
+,{"stream_name":"stdout","time":3498.433382732,"data":"fold 4 gated rASR-windowed k=10 whole head                  frontal 6.09 non-frontal 18.21 whole 13.74\n"}
+,{"stream_name":"stdout","time":3498.433385914,"data":"fold 4 gated rASR-windowed k=15 whole head                  frontal 6.07 non-frontal 18.49 whole 13.91\n"}
+,{"stream_name":"stdout","time":3498.433389027,"data":"fold 4 gated rASR-windowed k=20 whole head                  frontal 6.00 non-frontal 18.69 whole 14.02\n"}
+,{"stream_name":"stdout","time":3498.433392136,"data":"fold 4 gated rASR-windowed k=30 whole head                  frontal 5.89 non-frontal 18.95 whole 14.14\n"}
+,{"stream_name":"stdout","time":3498.433399151,"data":"fold 4 SF-GAN [none] + back unchanged                       frontal 7.17 non-frontal 18.80 whole 14.51\n"}
+,{"stream_name":"stdout","time":3498.433402406,"data":"fold 4 SF-GAN [none] + EOG regression [est] back            frontal 7.17 non-frontal 17.09 whole 13.43\n"}
+,{"stream_name":"stdout","time":3498.433405634,"data":"fold 4 SF-GAN [none] + ASR (clean_rawdata) k=10 back        frontal 7.17 non-frontal 13.55 whole 11.20\n"}
+,{"stream_name":"stdout","time":3498.433408754,"data":"fold 4 SF-GAN [none] + ASR (clean_rawdata) k=15 back        frontal 7.17 non-frontal 16.56 whole 13.10\n"}
+,{"stream_name":"stdout","time":3498.43341216,"data":"fold 4 SF-GAN [none] + ASR (clean_rawdata) k=20 back        frontal 7.17 non-frontal 17.64 whole 13.78\n"}
+,{"stream_name":"stdout","time":3498.433415332,"data":"fold 4 SF-GAN [none] + ASR (clean_rawdata) k=30 back        frontal 7.17 non-frontal 18.41 whole 14.27\n"}
+,{"stream_name":"stdout","time":3498.433418532,"data":"fold 4 SF-GAN [none] + Adaptive ASR k=10 back               frontal 7.17 non-frontal 16.02 whole 12.76\n"}
+,{"stream_name":"stdout","time":3498.433421606,"data":"fold 4 SF-GAN [none] + Adaptive ASR k=15 back               frontal 7.17 non-frontal 17.84 whole 13.91\n"}
+,{"stream_name":"stdout","time":3498.433424639,"data":"fold 4 SF-GAN [none] + Adaptive ASR k=20 back               frontal 7.17 non-frontal 18.44 whole 14.29\n"}
+,{"stream_name":"stdout","time":3498.433427756,"data":"fold 4 SF-GAN [none] + Adaptive ASR k=30 back               frontal 7.17 non-frontal 19.01 whole 14.65\n"}
+,{"stream_name":"stdout","time":3498.433430813,"data":"fold 4 SF-GAN [none] + rASR k=10 back                       frontal 7.17 non-frontal 16.73 whole 13.21\n"}
+,{"stream_name":"stdout","time":3498.433433844,"data":"fold 4 SF-GAN [none] + rASR k=15 back                       frontal 7.17 non-frontal 18.94 whole 14.61\n"}
+,{"stream_name":"stdout","time":3498.433438159,"data":"fold 4 SF-GAN [none] + rASR k=20 back                       frontal 7.17 non-frontal 18.94 whole 14.61\n"}
+,{"stream_name":"stdout","time":3498.43344327,"data":"fold 4 SF-GAN [none] + rASR k=30 back                       frontal 7.17 non-frontal 18.94 whole 14.61\n"}
+,{"stream_name":"stdout","time":3498.433446741,"data":"fold 4 SF-GAN [none] + rASR-windowed k=10 back              frontal 7.17 non-frontal 13.87 whole 11.40\n"}
+,{"stream_name":"stdout","time":3498.433449833,"data":"fold 4 SF-GAN [none] + rASR-windowed k=15 back              frontal 7.17 non-frontal 16.64 whole 13.15\n"}
+,{"stream_name":"stdout","time":3498.43345289,"data":"fold 4 SF-GAN [none] + rASR-windowed k=20 back              frontal 7.17 non-frontal 17.47 whole 13.68\n"}
+,{"stream_name":"stdout","time":3498.433455953,"data":"fold 4 SF-GAN [none] + rASR-windowed k=30 back              frontal 7.17 non-frontal 18.43 whole 14.28\n"}
+,{"stream_name":"stdout","time":3498.433459012,"data":"fold 4 SF-GAN [none] + gated EOG regression [est] back      frontal 7.17 non-frontal 19.03 whole 14.66\n"}
+,{"stream_name":"stdout","time":3498.433462156,"data":"fold 4 SF-GAN [none] + gated ASR (clean_rawdata) k=10 back  frontal 7.17 non-frontal 18.17 whole 14.12\n"}
+,{"stream_name":"stdout","time":3498.433465227,"data":"fold 4 SF-GAN [none] + gated ASR (clean_rawdata) k=15 back  frontal 7.17 non-frontal 18.51 whole 14.33\n"}
+,{"stream_name":"stdout","time":3498.433468301,"data":"fold 4 SF-GAN [none] + gated ASR (clean_rawdata) k=20 back  frontal 7.17 non-frontal 18.74 whole 14.48\n"}
+,{"stream_name":"stdout","time":3498.433471347,"data":"fold 4 SF-GAN [none] + gated ASR (clean_rawdata) k=30 back  frontal 7.17 non-frontal 18.99 whole 14.64\n"}
+,{"stream_name":"stdout","time":3498.433474394,"data":"fold 4 SF-GAN [none] + gated Adaptive ASR k=10 back         frontal 7.17 non-frontal 18.70 whole 14.45\n"}
+,{"stream_name":"stdout","time":3498.433480364,"data":"fold 4 SF-GAN [none] + gated Adaptive ASR k=15 back         frontal 7.17 non-frontal 18.83 whole 14.54\n"}
+,{"stream_name":"stdout","time":3498.433483527,"data":"fold 4 SF-GAN [none] + gated Adaptive ASR k=20 back         frontal 7.17 non-frontal 18.89 whole 14.57\n"}
+,{"stream_name":"stdout","time":3498.433486611,"data":"fold 4 SF-GAN [none] + gated Adaptive ASR k=30 back         frontal 7.17 non-frontal 18.97 whole 14.62\n"}
+,{"stream_name":"stdout","time":3498.433489734,"data":"fold 4 SF-GAN [none] + gated rASR k=10 back                 frontal 7.17 non-frontal 18.36 whole 14.24\n"}
+,{"stream_name":"stdout","time":3498.433492786,"data":"fold 4 SF-GAN [none] + gated rASR k=15 back                 frontal 7.17 non-frontal 19.00 whole 14.64\n"}
+,{"stream_name":"stdout","time":3498.433495857,"data":"fold 4 SF-GAN [none] + gated rASR k=20 back                 frontal 7.17 non-frontal 19.00 whole 14.64\n"}
+,{"stream_name":"stdout","time":3498.433498903,"data":"fold 4 SF-GAN [none] + gated rASR k=30 back                 frontal 7.17 non-frontal 19.00 whole 14.64\n"}
+,{"stream_name":"stdout","time":3498.433501926,"data":"fold 4 SF-GAN [none] + gated rASR-windowed k=10 back        frontal 7.17 non-frontal 18.21 whole 14.14\n"}
+,{"stream_name":"stdout","time":3498.433504969,"data":"fold 4 SF-GAN [none] + gated rASR-windowed k=15 back        frontal 7.17 non-frontal 18.49 whole 14.32\n"}
+,{"stream_name":"stdout","time":3498.433508004,"data":"fold 4 SF-GAN [none] + gated rASR-windowed k=20 back        frontal 7.17 non-frontal 18.69 whole 14.45\n"}
+,{"stream_name":"stdout","time":3498.43351104,"data":"fold 4 SF-GAN [none] + gated rASR-windowed k=30 back        frontal 7.17 non-frontal 18.95 whole 14.61\n"}
+,{"stream_name":"stdout","time":3627.289766037,"data":"0 / 106\n"}
+,{"stream_name":"stdout","time":6716.71806532,"data":"100 / 106\n"}
+,{"stream_name":"stdout","time":6781.396788609,"data":"seconds per recording {'E-ASR': 122.57}\n"}
+,{"stream_name":"stdout","time":7149.386714527,"data":"fold 0 raw                                                  frontal 0.33 non-frontal 12.73 whole 8.16\n"}
+,{"stream_name":"stdout","time":7149.386801627,"data":"fold 0 EOG regression [est] whole head                      frontal 6.12 non-frontal 15.15 whole 11.83\n"}
+,{"stream_name":"stdout","time":7149.386809301,"data":"fold 0 E-ASR k=17 whole head                                frontal 3.95 non-frontal 11.73 whole 8.87\n"}
+,{"stream_name":"stdout","time":7149.386840519,"data":"fold 0 gated EOG regression [est] whole head                frontal 3.98 non-frontal 15.27 whole 11.11\n"}
+,{"stream_name":"stdout","time":7149.38684674,"data":"fold 0 gated E-ASR k=17 whole head                          frontal 2.63 non-frontal 12.57 whole 8.91\n"}
+,{"stream_name":"stdout","time":7149.386852075,"data":"fold 0 SF-GAN [none] + back unchanged                       frontal 7.12 non-frontal 12.73 whole 10.66\n"}
+,{"stream_name":"stdout","time":7149.386857751,"data":"fold 0 SF-GAN [none] + EOG regression [est] back            frontal 7.12 non-frontal 15.15 whole 12.19\n"}
+,{"stream_name":"stdout","time":7149.386863104,"data":"fold 0 SF-GAN [none] + E-ASR k=17 back                      frontal 7.12 non-frontal 11.73 whole 10.03\n"}
+,{"stream_name":"stdout","time":7149.386868426,"data":"fold 0 SF-GAN [none] + gated EOG regression [est] back      frontal 7.12 non-frontal 15.27 whole 12.27\n"}
+,{"stream_name":"stdout","time":7149.386873704,"data":"fold 0 SF-GAN [none] + gated E-ASR k=17 back                frontal 7.12 non-frontal 12.57 whole 10.56\n"}
+,{"stream_name":"stdout","time":7175.608019743,"data":"fold 1 raw                                                  frontal 4.96 non-frontal 16.55 whole 12.28\n"}
+,{"stream_name":"stdout","time":7175.608142783,"data":"fold 1 EOG regression [est] whole head                      frontal 7.28 non-frontal 16.00 whole 12.79\n"}
+,{"stream_name":"stdout","time":7175.608150791,"data":"fold 1 E-ASR k=17 whole head                                frontal 6.37 non-frontal 15.32 whole 12.03\n"}
+,{"stream_name":"stdout","time":7175.608156054,"data":"fold 1 gated EOG regression [est] whole head                frontal 7.50 non-frontal 17.69 whole 13.94\n"}
+,{"stream_name":"stdout","time":7175.608161058,"data":"fold 1 gated E-ASR k=17 whole head                          frontal 6.40 non-frontal 16.19 whole 12.58\n"}
+,{"stream_name":"stdout","time":7175.608166088,"data":"fold 1 SF-GAN [none] + back unchanged                       frontal 8.87 non-frontal 16.55 whole 13.72\n"}
+,{"stream_name":"stdout","time":7175.608171452,"data":"fold 1 SF-GAN [none] + EOG regression [est] back            frontal 8.87 non-frontal 16.00 whole 13.37\n"}
+,{"stream_name":"stdout","time":7175.608176542,"data":"fold 1 SF-GAN [none] + E-ASR k=17 back                      frontal 8.87 non-frontal 15.32 whole 12.95\n"}
+,{"stream_name":"stdout","time":7175.608181545,"data":"fold 1 SF-GAN [none] + gated EOG regression [est] back      frontal 8.87 non-frontal 17.69 whole 14.44\n"}
+,{"stream_name":"stdout","time":7175.608186462,"data":"fold 1 SF-GAN [none] + gated E-ASR k=17 back                frontal 8.87 non-frontal 16.19 whole 13.49\n"}
+,{"stream_name":"stdout","time":7518.733888454,"data":"fold 2 raw                                                  frontal 4.79 non-frontal 16.15 whole 11.97\n"}
+,{"stream_name":"stdout","time":7518.734009425,"data":"fold 2 EOG regression [est] whole head                      frontal 6.58 non-frontal 14.59 whole 11.64\n"}
+,{"stream_name":"stdout","time":7518.734018042,"data":"fold 2 E-ASR k=17 whole head                                frontal 5.18 non-frontal 13.58 whole 10.49\n"}
+,{"stream_name":"stdout","time":7518.734024753,"data":"fold 2 gated EOG regression [est] whole head                frontal 5.59 non-frontal 15.91 whole 12.11\n"}
+,{"stream_name":"stdout","time":7518.734030732,"data":"fold 2 gated E-ASR k=17 whole head                          frontal 4.65 non-frontal 15.00 whole 11.19\n"}
+,{"stream_name":"stdout","time":7518.734037163,"data":"fold 2 SF-GAN [none] + back unchanged                       frontal 7.30 non-frontal 16.15 whole 12.89\n"}
+,{"stream_name":"stdout","time":7518.734044117,"data":"fold 2 SF-GAN [none] + EOG regression [est] back            frontal 7.30 non-frontal 14.59 whole 11.90\n"}
+,{"stream_name":"stdout","time":7518.734050825,"data":"fold 2 SF-GAN [none] + E-ASR k=17 back                      frontal 7.30 non-frontal 13.58 whole 11.27\n"}
+,{"stream_name":"stdout","time":7518.734057463,"data":"fold 2 SF-GAN [none] + gated EOG regression [est] back      frontal 7.30 non-frontal 15.91 whole 12.74\n"}
+,{"stream_name":"stdout","time":7518.734064263,"data":"fold 2 SF-GAN [none] + gated E-ASR k=17 back                frontal 7.30 non-frontal 15.00 whole 12.16\n"}
+,{"stream_name":"stdout","time":7546.23850825,"data":"fold 3 raw                                                  frontal 3.42 non-frontal 15.76 whole 11.21\n"}
+,{"stream_name":"stdout","time":7546.23855826,"data":"fold 3 EOG regression [est] whole head                      frontal 6.84 non-frontal 15.72 whole 12.45\n"}
+,{"stream_name":"stdout","time":7546.238564953,"data":"fold 3 E-ASR k=17 whole head                                frontal 5.87 non-frontal 14.34 whole 11.22\n"}
+,{"stream_name":"stdout","time":7546.238570593,"data":"fold 3 gated EOG regression [est] whole head                frontal 6.97 non-frontal 16.97 whole 13.29\n"}
+,{"stream_name":"stdout","time":7546.238576223,"data":"fold 3 gated E-ASR k=17 whole head                          frontal 5.51 non-frontal 14.83 whole 11.40\n"}
+,{"stream_name":"stdout","time":7546.238600203,"data":"fold 3 SF-GAN [none] + back unchanged                       frontal 7.77 non-frontal 15.76 whole 12.81\n"}
+,{"stream_name":"stdout","time":7546.238604915,"data":"fold 3 SF-GAN [none] + EOG regression [est] back            frontal 7.77 non-frontal 15.72 whole 12.79\n"}
+,{"stream_name":"stdout","time":7546.238609378,"data":"fold 3 SF-GAN [none] + E-ASR k=17 back                      frontal 7.77 non-frontal 14.34 whole 11.92\n"}
+,{"stream_name":"stdout","time":7546.238613631,"data":"fold 3 SF-GAN [none] + gated EOG regression [est] back      frontal 7.77 non-frontal 16.97 whole 13.58\n"}
+,{"stream_name":"stdout","time":7546.238617718,"data":"fold 3 SF-GAN [none] + gated E-ASR k=17 back                frontal 7.77 non-frontal 14.83 whole 12.23\n"}
+,{"stream_name":"stdout","time":7863.715475238,"data":"fold 4 raw                                                  frontal 5.28 non-frontal 18.80 whole 13.82\n"}
+,{"stream_name":"stdout","time":7863.715533681,"data":"fold 4 EOG regression [est] whole head                      frontal 7.73 non-frontal 17.09 whole 13.64\n"}
+,{"stream_name":"stdout","time":7863.715540971,"data":"fold 4 E-ASR k=17 whole head                                frontal 6.86 non-frontal 17.18 whole 13.38\n"}
+,{"stream_name":"stdout","time":7863.715546828,"data":"fold 4 gated EOG regression [est] whole head                frontal 6.24 non-frontal 19.03 whole 14.32\n"}
+,{"stream_name":"stdout","time":7863.715552563,"data":"fold 4 gated E-ASR k=17 whole head                          frontal 5.77 non-frontal 18.63 whole 13.90\n"}
+,{"stream_name":"stdout","time":7863.715558406,"data":"fold 4 SF-GAN [none] + back unchanged                       frontal 7.17 non-frontal 18.80 whole 14.51\n"}
+,{"stream_name":"stdout","time":7863.715564016,"data":"fold 4 SF-GAN [none] + EOG regression [est] back            frontal 7.17 non-frontal 17.09 whole 13.43\n"}
+,{"stream_name":"stdout","time":7863.715569824,"data":"fold 4 SF-GAN [none] + E-ASR k=17 back                      frontal 7.17 non-frontal 17.18 whole 13.49\n"}
+,{"stream_name":"stdout","time":7863.715575194,"data":"fold 4 SF-GAN [none] + gated EOG regression [est] back      frontal 7.17 non-frontal 19.03 whole 14.66\n"}
+,{"stream_name":"stdout","time":7863.715580716,"data":"fold 4 SF-GAN [none] + gated E-ASR k=17 back                frontal 7.17 non-frontal 18.63 whole 14.41\n"}
+,{"stream_name":"stderr","time":7869.502125223,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7869.502210623,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7869.774174492,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7869.77421404,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7870.795416048,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":7870.931257298,"data":"[NbConvertApp] Writing 62424 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":7874.508935713,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7875.353691712,"data":"[NbConvertApp] Writing 355505 bytes to __results__.html\n"}
+]

@@ -5,51 +5,40 @@
 <text x="148.3" y="32.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Klados</text>
 <text x="80.5" y="51.7" font-family="Liberation Sans, Arial" font-size="13.5">(semi-simulated, 53 recordings)</text>
 <polyline points="22,62 328,62" fill="none" stroke="#000" stroke-width="1.0"/>
-<text x="29.4" y="83.5" font-family="Liberation Sans, Arial" font-size="13.5">19 ch, 200 Hz, 27 s; clean EEG and EOG known</text>
-<text x="65.3" y="101.0" font-family="Liberation Sans, Arial" font-size="13.5">477 windows + 954 physics mixtures</text>
-<text x="73.3" y="118.6" font-family="Liberation Sans, Arial" font-size="13.5">grouped 5-fold split (subject pairs)</text>
+<text x="80.4" y="83.5" font-family="Liberation Sans, Arial" font-size="13.5">19 channels, 200 Hz, 27 s each</text>
+<text x="91.3" y="101.0" font-family="Liberation Sans, Arial" font-size="13.5">clean EEG and EOG known</text>
+<text x="101.5" y="118.6" font-family="Liberation Sans, Arial" font-size="13.5">5 groups, split by person</text>
 <rect x="355" y="10" width="330" height="125" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
 <text x="503.6" y="32.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">OSF</text>
 <text x="440.5" y="51.7" font-family="Liberation Sans, Arial" font-size="13.5">(real EEG, 27 participants)</text>
 <polyline points="367,62 673,62" fill="none" stroke="#000" stroke-width="1.0"/>
-<text x="402.6" y="83.5" font-family="Liberation Sans, Arial" font-size="13.5">30 sessions, Fp1 and Fp2 not recorded</text>
-<text x="416.8" y="101.0" font-family="Liberation Sans, Arial" font-size="13.5">rest, horizontal, vertical, blink trials</text>
-<text x="435.6" y="118.6" font-family="Liberation Sans, Arial" font-size="13.5">train 17 / validation 3 / test 7</text>
+<text x="434.5" y="83.5" font-family="Liberation Sans, Arial" font-size="13.5">sideways, vertical, blink, rest</text>
+<text x="436.3" y="101.0" font-family="Liberation Sans, Arial" font-size="13.5">EOG recorded; no Fp1, Fp2</text>
+<text x="451.0" y="118.6" font-family="Liberation Sans, Arial" font-size="13.5">train 17 / tune 3 / test 7</text>
 <rect x="700" y="10" width="330" height="125" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
 <text x="804.6" y="32.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Clean-input test</text>
 <text x="800.5" y="51.7" font-family="Liberation Sans, Arial" font-size="13.5">(Klados clean EEG s)</text>
 <polyline points="712,62 1018,62" fill="none" stroke="#000" stroke-width="1.0"/>
-<text x="757.3" y="83.5" font-family="Liberation Sans, Arial" font-size="13.5">s passed through the whole pipeline</text>
-<text x="797.8" y="101.0" font-family="Liberation Sans, Arial" font-size="13.5">VMD recomputed on s</text>
-<text x="783.1" y="118.6" font-family="Liberation Sans, Arial" font-size="13.5">report RMS(ŝ − s) / RMS(s)</text>
-<rect x="10" y="170" width="160" height="120" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
-<text x="49.1" y="192.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">2-fold pilot</text>
-<text x="61.5" y="211.7" font-family="Liberation Sans, Arial" font-size="13.5">(held out)</text>
-<polyline points="22,222 158,222" fill="none" stroke="#000" stroke-width="1.0"/>
-<text x="42.0" y="243.5" font-family="Liberation Sans, Arial" font-size="13.5">folds 0–1, 50 ep</text>
-<text x="58.5" y="261.1" font-family="Liberation Sans, Arial" font-size="13.5">23 unseen</text>
-<text x="58.5" y="278.6" font-family="Liberation Sans, Arial" font-size="13.5">recordings</text>
-<rect x="180" y="170" width="160" height="120" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
-<text x="215.6" y="192.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Final model</text>
-<text x="226.2" y="211.7" font-family="Liberation Sans, Arial" font-size="13.5">(in-sample)</text>
-<polyline points="192,222 328,222" fill="none" stroke="#000" stroke-width="1.0"/>
-<text x="221.3" y="243.5" font-family="Liberation Sans, Arial" font-size="13.5">all 53 trained</text>
-<text x="211.6" y="261.1" font-family="Liberation Sans, Arial" font-size="13.5">scored on fold-0</text>
-<text x="222.6" y="278.6" font-family="Liberation Sans, Arial" font-size="13.5">test (11 rec.)</text>
+<text x="791.8" y="83.5" font-family="Liberation Sans, Arial" font-size="13.5">clean Klados EEG fed in</text>
+<text x="773.5" y="101.0" font-family="Liberation Sans, Arial" font-size="13.5">measure how much it changes</text>
+<rect x="10" y="170" width="330" height="120" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="131.9" y="192.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Klados test</text>
+<text x="100.3" y="211.7" font-family="Liberation Sans, Arial" font-size="13.5">(5-fold, all 53 recordings)</text>
+<polyline points="22,222 328,222" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="92.5" y="243.5" font-family="Liberation Sans, Arial" font-size="13.5">SNR against the clean truth</text>
+<text x="87.9" y="261.1" font-family="Liberation Sans, Arial" font-size="13.5">each recording held out once</text>
 <rect x="355" y="170" width="330" height="120" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
-<text x="439.5" y="192.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">OSF test participants</text>
-<text x="443.1" y="211.7" font-family="Liberation Sans, Arial" font-size="13.5">(held out for every model)</text>
+<text x="487.1" y="192.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">OSF test</text>
+<text x="465.6" y="211.7" font-family="Liberation Sans, Arial" font-size="13.5">(7 unseen people)</text>
 <polyline points="367,222 673,222" fill="none" stroke="#000" stroke-width="1.0"/>
-<text x="429.9" y="243.5" font-family="Liberation Sans, Arial" font-size="13.5">p01 p04 p12 p18 p21 p23 p24</text>
-<text x="443.8" y="261.1" font-family="Liberation Sans, Arial" font-size="13.5">no clean truth: correlation</text>
+<text x="438.5" y="243.5" font-family="Liberation Sans, Arial" font-size="13.5">eye signal left: |r| with EOG</text>
+<text x="452.1" y="261.1" font-family="Liberation Sans, Arial" font-size="13.5">change to resting EEG</text>
 <rect x="700" y="170" width="330" height="120" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
 <text x="812.1" y="192.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Pass criterion</text>
-<text x="823.4" y="211.7" font-family="Liberation Sans, Arial" font-size="13.5">(preservation)</text>
+<text x="805.7" y="211.7" font-family="Liberation Sans, Arial" font-size="13.5">(protect clean EEG)</text>
 <polyline points="712,222 1018,222" fill="none" stroke="#000" stroke-width="1.0"/>
-<text x="787.4" y="243.5" font-family="Liberation Sans, Arial" font-size="13.5">change ≈ 0 for clean input</text>
-<text x="808.0" y="261.1" font-family="Liberation Sans, Arial" font-size="13.5">(always and gated)</text>
-<polyline points="90,135 90,170" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
-<polyline points="260,135 260,170" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="781.0" y="243.5" font-family="Liberation Sans, Arial" font-size="13.5">small change for clean input</text>
+<polyline points="175,135 175,170" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
 <polyline points="520,135 520,170" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
 <polyline points="865,135 865,170" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
 </svg>

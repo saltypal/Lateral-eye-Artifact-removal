@@ -1,0 +1,4 @@
+   vmd_plain Klados SNR 3.62 | clean-input 0.713 | OSF H/V/B 0.024/0.047/0.313 rest 0.673 rest|r| 0.082 | 545.3 ms/window | fails 0 | 505.4 s
+    svmd_fcm Klados SNR 3.81 | clean-input 0.684 | OSF H/V/B 0.023/0.057/0.128 rest 0.610 rest|r| 0.131 | 3155.8 ms/window | fails 0 | 3398.1 s
+   vme_gmetv Klados SNR 3.52 | clean-input 0.628 | OSF H/V/B 0.066/0.147/0.399 rest 0.509 rest|r| 0.244 | 251.8 ms/window | fails 0 | 199.0 s
+ ica_iclabel Klados SNR 2.67 | clean-input 0.134 | OSF H/V/B 0.205/0.498/0.913 rest 0.190 rest|r| 0.456 | 939.5 ms/window | fails 0 | 767.7 s

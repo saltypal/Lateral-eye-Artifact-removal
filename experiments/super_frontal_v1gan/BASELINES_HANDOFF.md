@@ -44,6 +44,8 @@ Our current reference numbers (your methods go in the same tables):
 | 21/10 model (estimated EOG) | no | 4.8 | .18 / .35 / .29 | .20 |
 | SF-GAN v3, 2-fold held-out (no EOG) | no | 7.6 | .05 / .20 / .24 | .12 |
 | SF-GAN v3, 2-fold held-out (estimated EOG) | no | 8.1 | .07 / .20 / .09 | .13 |
+| **SF-GAN 5-fold, held-out (no EOG): use this one** | no | **8.20** | .06 / .19 / .18 | .12 |
+| **SF-GAN 5-fold, held-out (estimated EOG)** | no | **8.57** | .07 / .21 / .09 | .12 |
 | SF-GAN final model (no EOG), Klados in-sample | no | 10.1* | .07 / .19 / .06 | .21 |
 | SF-GAN final model (estimated EOG), Klados in-sample | no | 12.0* | .07 / .20 / .07 | .20 |
 
@@ -267,22 +269,82 @@ sfgan_weights/
 ```
 These are frozen. Do not fine-tune or retrain them.
 
-### 11.1 Run SF-GAN + your ASR on the whole head
-`wholehead_v3.py` already does the combination: SF-GAN cleans the 7 frontal channels, ASR (asrpy, whole 19-channel
-recording, calibrated on that recording) cleans the 12 back channels, and all 19 channels are scored by region.
+He will also send **`sfgan_fold_weights.zip`**: five more SF-GAN models, one per Klados fold (`fold0/` ... `fold4/`,
+each with `gan3_snrbest.pt`, `eognet.pt`, `detector.pt`).
+- `final/` was trained on all 53 Klados recordings. Use it for OSF or new data. Its Klados scores are in-sample.
+- `fold<f>/` never saw the test recordings of fold f. **Use these for every Klados number in the paper.**
+
+### 11.1 Whole-head ASR comparison, step by step (do exactly this)
+
+**What the comparison is.** The paper's claim: cleaning the head *by region* (SF-GAN on the 7 frontal channels,
+ASR on the 12 back channels) beats running one method on the whole head. `wholehead_v3.py` scores every
+combination below on all 19 channels, region by region (frontal, central, temporal, parietal, occipital,
+non-frontal, whole), with SNR, RRMSE and CC. You do NOT write any scoring code.
+
+| Row name in the JSON | What it means |
+|---|---|
+| `raw` | nothing cleaned (the floor) |
+| `<ASR> whole head (all 19 ch)` | traditional: your ASR on all 19 channels, front included |
+| `raw front + <ASR> back` | your ASR on the back only, front left dirty |
+| `SF-GAN [none] + back unchanged` | our GAN on the front, back left as is |
+| `SF-GAN [none] + <ASR> back` | **the regional method** (headline) |
+| `SF-GAN [est] / [real] + ...` | same with estimated / true EOG (secondary; `real` is an oracle, never the headline) |
+
+It also writes `clean_input_change` (how much each ASR damages already-clean EEG, front and back; smaller is
+better), `seconds` (run time) and `k_val` (the asrpy k picked on validation).
+
+**Step 1. Add your ASR as one function.** Copy `asr_plugin_example.py` to e.g. `my_asr.py` and change only the
+body of `clean(x, fs)`. Read the contract at the top of that file: input is ONE whole recording, 19 channels,
+microvolts, our channel order; output is the same shape. Do not look at clean EEG or EOG inside it. One file per
+variant (or one file with several functions).
+
+**Step 2. Test it on one recording first** (seconds, on your laptop):
 ```bash
-git checkout $(cat sfgan_weights/COMMIT.txt)
+cd experiments/super_frontal_v1gan
+python -c "
+import numpy as np, wholehead_v3 as w; w.patch_asrpy()
+from my_asr import clean
+x = np.load('<klados_dir>/klados_contaminated_eeg.npy')[0].astype('float32')
+y = np.asarray(clean(x, 200)); print(x.shape, y.shape, np.isfinite(y).all(), float(np.abs(y - x).mean()))"
+```
+It must print `(19, T) (19, T) True` and a change that is not 0 and not huge (tens of uV at most). If not, fix it
+before going further.
+
+**Step 3. Run the full comparison.** Prep is heavy: run it on Kaggle (CPU notebook is fine, about 30 min).
+```bash
+git checkout super-frontal-v1-gan && git pull     # branch tip: same model code, plus the fold results
 cd experiments/super_frontal_v1gan
 python prep_v1g.py --klados <klados_dir> --osf <osf_dir>/Dataset1_OSF --out prep --configs 3_500 --workers 4
-python wholehead_v3.py --prep prep --klados <klados_dir> --run ../../sfgan_weights/final \
-       --cutoffs <your chosen k> --out results/wholehead.json
+for f in 0 1 2 3 4; do      # held-out: fold f's model on the recordings it never saw
+  python wholehead_v3.py --prep prep --klados <klados_dir> --run ../../sfgan_fold_weights/fold$f --fold $f \
+         --method "rASR=my_asr.py:clean" --method "riemannASR=my_asr.py:clean_riemann" \
+         --out results/wholehead_asr_variants_fold$f.json
+done
 ```
-- `<your chosen k>` is the k you picked on the **validation** data in section 7.2. Not on test.
-- If your final ASR variant is rASR or another variant, add it as a new function next to `asr_recording()` in a copy
-  of the script (`wholehead_asr2.py`), keep everything else identical, and say so in your note.
-- Prep is heavy (VMD on every window): run it on Kaggle, not on a laptop.
-- Sanity check: the `raw` row must equal raw Klados, and ASR on the back must change non-frontal SNR by only about
-  ±0.5 dB (section 7.4). If not, stop and ask.
+- `--method "Label=file.py:function"` can be repeated, one per variant. The Label becomes the row name, so keep
+  it short and the same as in your write-up (e.g. `rASR`, `ASR-Riemann`).
+- The built-in asrpy rows (k = 10, 15, 20, 30) are always included, so your variants sit next to plain ASR.
+- The fold number and the weights folder must match (`--fold 2` with `fold2/`). A mismatch gives no error, only
+  scores that are too good, because that model has seen those recordings.
+- Average the five files weighted by their `windows` count (99, 108, 90, 90, 90). `cv5_summary.py` shows how.
+- Do not use `--fold -1` (the final model) for the paper's Klados table: it is **in-sample** and covers only the 11
+  recordings of fold 0.
+- Reference (held-out, all 53 recordings, whole-head SNR, k from validation): raw 7.06, plain ASR on the whole head
+  7.68, SF-GAN [none] + ASR back 10.23, SF-GAN [none] + back unchanged 10.25 dB. So plain ASR on the back adds
+  nothing on average (it helps fold 0 and hurts fold 2). Whether your variants do better there is the open question.
+- Any setting inside your variant (cutoffs, windows) must be chosen on the `val` block of the JSON, never on
+  the test rows. Write down what you chose and why.
+
+**Step 4. Sanity checks (stop and ask Satya if any fails).**
+- `raw` must be identical to the `raw` row in `results/kaggle_cv5/wholehead_fold<f>.json` for the same fold.
+- Every `SF-GAN [...] + back unchanged` row must be identical to the same row there (you did not touch the GAN).
+- Back-only ASR should move non-frontal SNR by a few dB at most; whole-head ASR should be clearly worse than
+  SF-GAN on the frontal region. If your ASR beats SF-GAN on the front by a lot, something leaked: check you never
+  read the pure EEG inside `clean()`.
+- `clean_input_change` for your variant should be small (plain ASR k=20 is about 0.1 on the back).
+
+**Step 5. Hand back** the five `results/wholehead_asr_variants_fold<f>.json`, your `my_asr.py`, and a 5-line note: what each
+variant is (with citation), the settings and how they were chosen on validation. Then follow 11.2.
 
 ### 11.2 Put your results into the paper
 1. Copy your baseline JSONs (section 5 format) to `experiments/super_frontal_v1gan/results/baselines_out/`.

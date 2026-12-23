@@ -1,0 +1,310 @@
+{
+ "note": "held-out 5-fold CV, 53 recordings, 477 windows; averages are window-weighted, sd is over recordings",
+ "sfgan": {
+  "none": {
+   "snr": 8.200214601912588,
+   "snr_sd": 2.0124909343291235,
+   "snr_min": 2.2160558700561523,
+   "snr_per_fold": [
+    6.970781369642778,
+    8.672818223635355,
+    8.103292226791382,
+    8.237022161483765,
+    9.04558162689209
+   ],
+   "snr_gated": 7.519491852454419,
+   "snr_physics": 7.204876845737673,
+   "rrmse": 0.42988960135657833,
+   "cc": 0.8960683008409897,
+   "clean_change": 0.04430459499389882,
+   "clean_change_max": 0.2693111002445221,
+   "clean_change_gated": 0.016840238545863133,
+   "osf": {
+    "corr_H": 0.05779238992289456,
+    "corr_V": 0.18701687576046505,
+    "corr_B": 0.1803325513489598,
+    "rest_change": 0.12024849014083563
+   }
+  },
+  "est": {
+   "snr": 8.566055482288576,
+   "snr_sd": 1.9925152488346733,
+   "snr_min": 3.1522090435028076,
+   "snr_per_fold": [
+    7.520697940479625,
+    8.833549896876017,
+    8.315058994293214,
+    8.488995099067688,
+    9.723012351989746
+   ],
+   "snr_gated": 7.860238673552027,
+   "snr_physics": 7.809334754943848,
+   "rrmse": 0.4085970571580923,
+   "cc": 0.906613326297616,
+   "clean_change": 0.055729041108861566,
+   "clean_change_max": 0.3720262050628662,
+   "clean_change_gated": 0.018294466173996764,
+   "osf": {
+    "corr_H": 0.07091336017479716,
+    "corr_V": 0.20522646106241055,
+    "corr_B": 0.0901858512051558,
+    "rest_change": 0.11742848860607932
+   }
+  },
+  "real": {
+   "snr": 13.554103203539578,
+   "snr_sd": 1.9358440752679504,
+   "snr_min": 9.352591514587402,
+   "snr_per_fold": [
+    12.94243032282049,
+    14.224063078562418,
+    13.210689926147461,
+    13.022605609893798,
+    14.297902393341065
+   ],
+   "snr_gated": 12.092579319791973,
+   "snr_physics": 12.325452237758997,
+   "rrmse": 0.24442972074139793,
+   "cc": 0.9753991747802159,
+   "clean_change": 0.01781039240463628,
+   "clean_change_max": 0.08134567737579346,
+   "clean_change_gated": 0.005766243071466649,
+   "osf": {
+    "corr_H": 0.058603995703635926,
+    "corr_V": 0.11284734489988586,
+    "corr_B": 0.06360209134145281,
+    "rest_change": 0.04660836671572029
+   }
+  }
+ },
+ "baselines": {
+  "ica_iclabel": {
+   "snr": 2.6504637386368692,
+   "clean_change": 0.13426552712917328,
+   "sfgan_none_vs_it": {
+    "mean_gain_db": 5.549750863275719,
+    "recordings_won": 53,
+    "n": 53,
+    "wilcoxon_p": 2.386484752546066e-10
+   },
+   "sfgan_est_vs_it": {
+    "mean_gain_db": 5.915591743651707,
+    "recordings_won": 52,
+    "n": 53,
+    "wilcoxon_p": 2.6764421333021773e-10
+   }
+  },
+  "svmd_fcm": {
+   "snr": 3.81077223903728,
+   "clean_change": 0.6841732859611511,
+   "sfgan_none_vs_it": {
+    "mean_gain_db": 4.389442362875308,
+    "recordings_won": 53,
+    "n": 53,
+    "wilcoxon_p": 2.386484752546066e-10
+   },
+   "sfgan_est_vs_it": {
+    "mean_gain_db": 4.755283243251297,
+    "recordings_won": 53,
+    "n": 53,
+    "wilcoxon_p": 2.386484752546066e-10
+   }
+  },
+  "vmd_plain": {
+   "snr": 3.630757011332602,
+   "clean_change": 0.7129991054534912,
+   "sfgan_none_vs_it": {
+    "mean_gain_db": 4.569457590579987,
+    "recordings_won": 53,
+    "n": 53,
+    "wilcoxon_p": 2.386484752546066e-10
+   },
+   "sfgan_est_vs_it": {
+    "mean_gain_db": 4.935298470955975,
+    "recordings_won": 53,
+    "n": 53,
+    "wilcoxon_p": 2.386484752546066e-10
+   }
+  },
+  "vme_gmetv": {
+   "snr": 3.515151120581717,
+   "clean_change": 0.6284467577934265,
+   "sfgan_none_vs_it": {
+    "mean_gain_db": 4.685063481330872,
+    "recordings_won": 53,
+    "n": 53,
+    "wilcoxon_p": 2.386484752546066e-10
+   },
+   "sfgan_est_vs_it": {
+    "mean_gain_db": 5.05090436170686,
+    "recordings_won": 53,
+    "n": 53,
+    "wilcoxon_p": 2.386484752546066e-10
+   }
+  },
+  "cnn_lstm": {
+   "snr": 6.021519098641737,
+   "clean_change": 0.09309763274548047,
+   "sfgan_none_vs_it": {
+    "mean_gain_db": 2.178695503270851,
+    "recordings_won": 53,
+    "n": 53,
+    "wilcoxon_p": 2.386484752546066e-10
+   },
+   "sfgan_est_vs_it": {
+    "mean_gain_db": 2.544536383646839,
+    "recordings_won": 52,
+    "n": 53,
+    "wilcoxon_p": 2.5274053877318e-10
+   }
+  }
+ },
+ "wholehead": {
+  "raw": {
+   "frontal": -0.46926013478692974,
+   "non-frontal": 11.453466811270085,
+   "whole": 7.060883130667345
+  },
+  "ASR k=10 whole head (all 19 ch)": {
+   "frontal": 2.939794941724577,
+   "non-frontal": 9.980265798961439,
+   "whole": 7.3864081147162794
+  },
+  "raw front + ASR k=10 back": {
+   "frontal": -0.46926013478692974,
+   "non-frontal": 9.980266247155532,
+   "whole": 6.130440747962807
+  },
+  "ASR k=15 whole head (all 19 ch)": {
+   "frontal": 2.522999234980338,
+   "non-frontal": 11.004979073903172,
+   "whole": 7.880039133247391
+  },
+  "raw front + ASR k=15 back": {
+   "frontal": -0.46926013478692974,
+   "non-frontal": 11.004979565458477,
+   "whole": 6.777628115887912
+  },
+  "ASR k=20 whole head (all 19 ch)": {
+   "frontal": 2.059277087265111,
+   "non-frontal": 11.413969198106306,
+   "whole": 7.967503683585866
+  },
+  "raw front + ASR k=20 back": {
+   "frontal": -0.46926013478692974,
+   "non-frontal": 11.413970155536004,
+   "whole": 7.035937498200615
+  },
+  "ASR k=30 whole head (all 19 ch)": {
+   "frontal": 1.116535017737888,
+   "non-frontal": 11.509183001214247,
+   "whole": 7.68031269151243
+  },
+  "raw front + ASR k=30 back": {
+   "frontal": -0.46926013478692974,
+   "non-frontal": 11.509183415826762,
+   "whole": 7.096072799754593
+  },
+  "SF-GAN [real] + back unchanged": {
+   "frontal": 13.554102933631754,
+   "non-frontal": 11.453466811270085,
+   "whole": 12.227384909143987
+  },
+  "SF-GAN [real] + ASR k=10 back": {
+   "frontal": 13.554102933631754,
+   "non-frontal": 9.980266247155532,
+   "whole": 11.29694341263681
+  },
+  "SF-GAN [real] + ASR k=15 back": {
+   "frontal": 13.554102933631754,
+   "non-frontal": 11.004979565458477,
+   "whole": 11.944130501657162
+  },
+  "SF-GAN [real] + ASR k=20 back": {
+   "frontal": 13.554102933631754,
+   "non-frontal": 11.413970155536004,
+   "whole": 12.202440099896124
+  },
+  "SF-GAN [real] + ASR k=30 back": {
+   "frontal": 13.554102933631754,
+   "non-frontal": 11.509183415826762,
+   "whole": 12.262575167529988
+  },
+  "SF-GAN [est] + back unchanged": {
+   "frontal": 8.56605577468872,
+   "non-frontal": 11.453466811270085,
+   "whole": 10.38968339056339
+  },
+  "SF-GAN [est] + ASR k=10 back": {
+   "frontal": 8.56605577468872,
+   "non-frontal": 9.980266247155532,
+   "whole": 9.459241273268214
+  },
+  "SF-GAN [est] + ASR k=15 back": {
+   "frontal": 8.56605577468872,
+   "non-frontal": 11.004979565458477,
+   "whole": 10.10642870417181
+  },
+  "SF-GAN [est] + ASR k=20 back": {
+   "frontal": 8.56605577468872,
+   "non-frontal": 11.413970155536004,
+   "whole": 10.364737924539819
+  },
+  "SF-GAN [est] + ASR k=30 back": {
+   "frontal": 8.56605577468872,
+   "non-frontal": 11.509183415826762,
+   "whole": 10.424873388038492
+  },
+  "SF-GAN [none] + back unchanged": {
+   "frontal": 8.200214844829631,
+   "non-frontal": 11.453466811270085,
+   "whole": 10.254900095597753
+  },
+  "SF-GAN [none] + ASR k=10 back": {
+   "frontal": 8.200214844829631,
+   "non-frontal": 9.980266247155532,
+   "whole": 9.324457762376317
+  },
+  "SF-GAN [none] + ASR k=15 back": {
+   "frontal": 8.200214844829631,
+   "non-frontal": 11.004979565458477,
+   "whole": 9.97164481540896
+  },
+  "SF-GAN [none] + ASR k=20 back": {
+   "frontal": 8.200214844829631,
+   "non-frontal": 11.413970155536004,
+   "whole": 10.229954413647922
+  },
+  "SF-GAN [none] + ASR k=30 back": {
+   "frontal": 8.200214844829631,
+   "non-frontal": 11.509183415826762,
+   "whole": 10.290089517269495
+  }
+ },
+ "wholehead_k_from_validation": {
+  "k_per_fold": [
+   20.0,
+   30.0,
+   30.0,
+   30.0,
+   30.0
+  ],
+  "asr_whole_head": 7.682437045157737,
+  "sfgan_none_asr_back": 10.23429395567696,
+  "sfgan_est_asr_back": 10.369077430581147,
+  "sfgan_real_asr_back": 12.206779605937454,
+  "sfgan_none_back_unchanged": 10.254900095597753,
+  "sfgan_est_back_unchanged": 10.38968339056339,
+  "sfgan_real_back_unchanged": 12.227384909143987
+ },
+ "asr_clean_change": {
+  "ASR k=10 back": 0.24723591361380226,
+  "ASR k=10 front": 0.3296281074278083,
+  "ASR k=15 back": 0.16068131350557108,
+  "ASR k=15 front": 0.21242398084001293,
+  "ASR k=20 back": 0.1191128710909637,
+  "ASR k=20 front": 0.15038347769964647,
+  "ASR k=30 back": 0.07339191553752196,
+  "ASR k=30 front": 0.08967570452726233
+ }
+}

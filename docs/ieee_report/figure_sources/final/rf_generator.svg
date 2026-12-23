@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="450" viewBox="0 0 1040 450" font-family="Arial">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<rect x="0" y="0" width="1040" height="450" fill="#FFFFFF"/>
+<rect x="10" y="95" width="210" height="170" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="91.0" y="117.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Inputs</text>
+<text x="64.2" y="136.7" font-family="Liberation Sans, Arial" font-size="13.5">(27 rows × 1024)</text>
+<polyline points="22,147 208,147" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="56.8" y="167.5" font-family="Liberation Sans, Arial" font-size="12.5">VMD u</text>
+<text x="95.0" y="170.6" font-family="Liberation Sans, Arial" font-size="9.0">1</text>
+<text x="100.0" y="167.5" font-family="Liberation Sans, Arial" font-size="12.5">, u</text>
+<text x="113.9" y="170.6" font-family="Liberation Sans, Arial" font-size="9.0">2</text>
+<text x="118.9" y="167.5" font-family="Liberation Sans, Arial" font-size="12.5">, u</text>
+<text x="132.8" y="170.6" font-family="Liberation Sans, Arial" font-size="9.0">3</text>
+<text x="137.8" y="167.5" font-family="Liberation Sans, Arial" font-size="12.5">, rest r</text>
+<text x="59.1" y="183.8" font-family="Liberation Sans, Arial" font-size="12.5">channel x, 2 helpers</text>
+<text x="64.6" y="200.0" font-family="Liberation Sans, Arial" font-size="12.5">electrode code (7)</text>
+<text x="62.4" y="216.2" font-family="Liberation Sans, Arial" font-size="12.5">eye ref. e + flag (5)</text>
+<text x="63.6" y="232.5" font-family="Liberation Sans, Arial" font-size="12.5">spatial (8 of 19 ch)</text>
+<rect x="260" y="95" width="150" height="170" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="303.0" y="117.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Encoder</text>
+<text x="294.5" y="136.7" font-family="Liberation Sans, Arial" font-size="13.5">(Conv1d, k 9)</text>
+<polyline points="272,147 398,147" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="309.5" y="168.5" font-family="Liberation Sans, Arial" font-size="13.5">64 filters</text>
+<text x="291.9" y="186.1" font-family="Liberation Sans, Arial" font-size="13.5">↓2 → 96 filters</text>
+<text x="288.1" y="203.6" font-family="Liberation Sans, Arial" font-size="13.5">↓2 → 128 filters</text>
+<rect x="450" y="95" width="140" height="170" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="490.2" y="117.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">BiLSTM</text>
+<text x="490.4" y="136.7" font-family="Liberation Sans, Arial" font-size="13.5">(at 50 Hz)</text>
+<polyline points="462,147 578,147" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="496.4" y="168.5" font-family="Liberation Sans, Arial" font-size="13.5">96 units</text>
+<text x="482.9" y="186.1" font-family="Liberation Sans, Arial" font-size="13.5">per direction</text>
+<text x="480.6" y="203.6" font-family="Liberation Sans, Arial" font-size="13.5">sees all 5.1 s</text>
+<rect x="630" y="95" width="140" height="170" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="668.0" y="117.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Decoder</text>
+<text x="671.1" y="136.7" font-family="Liberation Sans, Arial" font-size="13.5">(↑2 twice)</text>
+<polyline points="642,147 758,147" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="669.2" y="168.5" font-family="Liberation Sans, Arial" font-size="13.5">skips from</text>
+<text x="664.3" y="186.1" font-family="Liberation Sans, Arial" font-size="13.5">the encoder</text>
+<text x="658.0" y="203.6" font-family="Liberation Sans, Arial" font-size="13.5">1024 samples</text>
+<polyline points="220,180.0 260,180.0" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="410,180.0 450,180.0" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="590,180.0 630,180.0" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<polyline points="335,95 335,62 700,62 700,95" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="345.0" y="53.4" font-family="Liberation Sans, Arial" font-size="12.5" font-style="italic">skip connections</text>
+<rect x="820" y="10" width="210" height="100" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="881.0" y="32.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Mode gates</text>
+<polyline points="832,42 1018,42" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="876.7" y="62.5" font-family="Liberation Sans, Arial" font-size="12.5">m</text>
+<text x="887.1" y="65.6" font-family="Liberation Sans, Arial" font-size="9.0">k</text>
+<text x="891.6" y="62.5" font-family="Liberation Sans, Arial" font-size="12.5">(t) = sigmoid(·)</text>
+<text x="866.8" y="78.8" font-family="Liberation Sans, Arial" font-size="12.5">start closed (bias −4)</text>
+<polyline points="770,180.0 795,180.0 795,60 820,60" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="820" y="130" width="210" height="100" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="884.1" y="152.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">EOG gains</text>
+<polyline points="832,162 1018,162" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="873.4" y="182.5" font-family="Liberation Sans, Arial" font-size="12.5">k</text>
+<text x="879.6" y="185.6" font-family="Liberation Sans, Arial" font-size="9.0">a</text>
+<text x="884.6" y="182.5" font-family="Liberation Sans, Arial" font-size="12.5">(t) = 2 sigmoid(·)</text>
+<text x="864.4" y="198.8" font-family="Liberation Sans, Arial" font-size="12.5">start at 1 = regression</text>
+<polyline points="770,180.0 795,180.0 795,180 820,180" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="820" y="250" width="210" height="100" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="891.7" y="272.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Residual</text>
+<polyline points="832,282 1018,282" fill="none" stroke="#000" stroke-width="1.0"/>
+<text x="871.9" y="302.5" font-family="Liberation Sans, Arial" font-size="12.5">0.1 rms(x) tanh h(t)</text>
+<text x="876.7" y="318.8" font-family="Liberation Sans, Arial" font-size="12.5">at most 10 % of x</text>
+<polyline points="770,180.0 795,180.0 795,300 820,300" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="10" y="385" width="1020" height="55" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text x="271.0" y="417.4" font-family="Liberation Sans, Arial" font-size="14.0">â = Σ</text>
+<text x="303.4" y="420.9" font-family="Liberation Sans, Arial" font-size="10.1">k</text>
+<text x="312.3" y="417.4" font-family="Liberation Sans, Arial" font-size="14.0">m</text>
+<text x="323.9" y="420.9" font-family="Liberation Sans, Arial" font-size="10.1">k</text>
+<text x="332.8" y="417.4" font-family="Liberation Sans, Arial" font-size="14.0">u</text>
+<text x="340.6" y="420.9" font-family="Liberation Sans, Arial" font-size="10.1">k</text>
+<text x="349.5" y="417.4" font-family="Liberation Sans, Arial" font-size="14.0">+ Σ</text>
+<text x="370.2" y="420.9" font-family="Liberation Sans, Arial" font-size="10.1">a</text>
+<text x="379.7" y="417.4" font-family="Liberation Sans, Arial" font-size="14.0">β</text>
+<text x="387.7" y="420.9" font-family="Liberation Sans, Arial" font-size="10.1">a</text>
+<text x="397.2" y="417.4" font-family="Liberation Sans, Arial" font-size="14.0">k</text>
+<text x="404.2" y="420.9" font-family="Liberation Sans, Arial" font-size="10.1">a</text>
+<text x="413.6" y="417.4" font-family="Liberation Sans, Arial" font-size="14.0">e</text>
+<text x="421.4" y="420.9" font-family="Liberation Sans, Arial" font-size="10.1">a</text>
+<text x="430.9" y="417.4" font-family="Liberation Sans, Arial" font-size="14.0">+ 0.1 rms(x) tanh h      →      cleaned channel ŝ = x − â</text>
+<polyline points="925,350 925,385" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+</svg>

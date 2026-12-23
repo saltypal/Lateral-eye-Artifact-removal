@@ -8,7 +8,7 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
 
 FONT = "Times New Roman"
-ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI"]
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV"]
 
 
 def _font(run, size=10, bold=False, italic=False, caps=False):
@@ -131,10 +131,9 @@ class IEEE:
     def table(self, title, header, rows, widths, note=None, size=8):
         self.tab += 1
         p = self.doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p.paragraph_format.space_before = Pt(6); p.paragraph_format.keep_with_next = True
-        _font(p.add_run(f"TABLE {ROMAN[self.tab - 1]}"), 8)
-        p = self.doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p.paragraph_format.space_after = Pt(3); p.paragraph_format.keep_with_next = True
+        p.paragraph_format.space_before = Pt(3); p.paragraph_format.keep_with_next = True
+        _font(p.add_run(f"TABLE {ROMAN[self.tab - 1]}"), 8); p.runs[-1].add_break()   # one paragraph: never separated
+        p.paragraph_format.space_after = Pt(3)
         _font(p.add_run(title), 8, caps=True)
         t = self.doc.add_table(rows=1 + len(rows), cols=len(header)); t.alignment = WD_TABLE_ALIGNMENT.CENTER
         t.autofit = False
@@ -142,8 +141,10 @@ class IEEE:
             for c, v in enumerate(vals):
                 cell = t.cell(r, c); cell.width = Inches(widths[c])
                 cp = cell.paragraphs[0]; cp.alignment = WD_ALIGN_PARAGRAPH.LEFT if c == 0 else WD_ALIGN_PARAGRAPH.CENTER
-                bold = r == 0 or (isinstance(v, str) and v.startswith("**"))
-                _font(cp.add_run(str(v).strip("*")), size, bold=bold)
+                self._rich(cp, str(v).strip("*"), size)
+                if r == 0 or (isinstance(v, str) and v.startswith("**")):
+                    for run in cp.runs:
+                        run.bold = True
         self._rules(t, len(rows))
         if note:
             n = self.doc.add_paragraph(); n.paragraph_format.space_after = Pt(6)

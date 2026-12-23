@@ -23,7 +23,7 @@
 <text x="285.1" y="286.1" font-family="Liberation Sans, Arial" font-size="13.5">P3 P4 Pz O1 O2</text>
 <text x="273.0" y="303.6" font-family="Liberation Sans, Arial" font-size="13.5">eye artifact ≈ −17 dB</text>
 <rect x="490" y="15" width="290" height="150" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
-<text x="565.2" y="37.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">SuperFrontal GAN</text>
+<text x="567.4" y="37.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">SuperFrontalGAN</text>
 <text x="562.4" y="56.7" font-family="Liberation Sans, Arial" font-size="13.5">(VMD + GAN generator)</text>
 <polyline points="502,67 768,67" fill="none" stroke="#000" stroke-width="1.0"/>
 <text x="526.8" y="88.5" font-family="Liberation Sans, Arial" font-size="13.5">Detector gate, VMD (K = 3, α = 500)</text>
@@ -40,7 +40,7 @@
 <text x="889.1" y="127.6" font-family="Liberation Sans, Arial" font-size="16.0" font-weight="bold">Clean EEG</text>
 <text x="889.1" y="146.7" font-family="Liberation Sans, Arial" font-size="13.5">(19 channels)</text>
 <polyline points="842,157 1018,157" fill="none" stroke="#000" stroke-width="1.0"/>
-<text x="873.7" y="178.5" font-family="Liberation Sans, Arial" font-size="13.5">front: SuperFrontal</text>
+<text x="859.1" y="178.5" font-family="Liberation Sans, Arial" font-size="13.5">front: SuperFrontalGAN</text>
 <text x="877.8" y="196.1" font-family="Liberation Sans, Arial" font-size="13.5">back: ASR output</text>
 <polyline points="180,180 205,180 205,90 230,90" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
 <polyline points="180,180 205,180 205,270 230,270" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>

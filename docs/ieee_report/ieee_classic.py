@@ -9,7 +9,14 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
 
 import ieee_docx
+import omml
 from ieee_docx import IEEE, ROMAN, _font
+
+
+def _outline(p, lvl):
+    """Mark a paragraph as a heading of level lvl (0 = top) so Word's navigation pane and TOC see it."""
+    pPr = p._p.get_or_add_pPr(); o = OxmlElement("w:outlineLvl"); o.set(qn("w:val"), str(lvl)); pPr.append(o)
+    return p
 
 
 class Classic(IEEE):
@@ -62,9 +69,13 @@ class Classic(IEEE):
         names = [re.sub(r"\^\{\d\}", "", n).strip().title().replace(" R", " R").replace("And ", "") for n in
                  re.split(r",\s*(?:AND\s+)?|\s+AND\s+", authors)]
         names = [n.replace("Satya Srinivas Paladugu", "Satya Srinivas Paladugu") for n in names if n]
-        t = self.doc.add_table(rows=1, cols=len(names)); t.alignment = WD_TABLE_ALIGNMENT.CENTER; t.autofit = False
+        per = len(names) if len(names) <= 3 else -(-len(names) // -(-len(names) // 3))   # 4 authors: 2 + 2
+        rows = -(-len(names) // per)
+        t = self.doc.add_table(rows=rows, cols=per); t.alignment = WD_TABLE_ALIGNMENT.CENTER; t.autofit = False
         for i, (n, (dept, mail)) in enumerate(zip(names, recs)):
-            c = t.cell(0, i); c.width = Inches(7.25 / len(names))
+            c = t.cell(i // per, i % per); c.width = Inches(7.25 / per)
+            if i >= per:
+                c.paragraphs[0].paragraph_format.space_before = Pt(8)
             cp = c.paragraphs[0]; cp.alignment = WD_ALIGN_PARAGRAPH.CENTER
             _font(cp.add_run(n), 11)
             for line, it in ((dept, True), ("Amrita Vishwa Vidyapeetham", True), ("Bengaluru, India", True), (mail, False)):
@@ -86,48 +97,57 @@ class Classic(IEEE):
 
     # ------------------------------------------------------------------ body
     def h1(self, text):
+        self._leave_wide()
         p = self.doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.space_before = Pt(8); p.paragraph_format.space_after = Pt(4); p.paragraph_format.keep_with_next = True
         self._n1 += 1; self._n2 = 0
-        _font(p.add_run(f"{ROMAN[self._n1 - 1]}. "), 10); _font(p.add_run(text), 10, caps=True)
+        _font(p.add_run(f"{ROMAN[self._n1 - 1]}. "), 10); _font(p.add_run(text), 10, caps=True); _outline(p, 0)
 
     def h2(self, text):
+        self._leave_wide()
         p = self.doc.add_paragraph()
         p.paragraph_format.space_before = Pt(4); p.paragraph_format.space_after = Pt(2); p.paragraph_format.keep_with_next = True
-        _font(p.add_run(f"{chr(65 + self._n2)}. {text}"), 10, italic=True)
+        _font(p.add_run(f"{chr(65 + self._n2)}. {text}"), 10, italic=True); _outline(p, 1)
         self._n2 += 1
 
     def h3(self, text):
+        self._leave_wide()
         p = self.doc.add_paragraph(); p.paragraph_format.keep_with_next = True
-        _font(p.add_run(text), 10, italic=True)
+        _font(p.add_run(text), 10, italic=True); _outline(p, 2)
 
     def heading(self, text):                      # used by IEEE.references
         p = self.doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.space_before = Pt(8); p.paragraph_format.space_after = Pt(4); p.paragraph_format.keep_with_next = True
-        _font(p.add_run(text), 10, caps=True)
+        _font(p.add_run(text), 10, caps=True); _outline(p, 0)
 
     def para(self, text, first=False):
+        self._leave_wide()
         return super().para(text, indent=not first)
 
     def bullets(self, items):
+        self._leave_wide()
         super().bullets(items, 10)
 
-    def equation(self, text):
+    def equation(self, xml):
+        self._leave_wide()
         self.eq += 1
-        p = self._p("Equation"); p.paragraph_format.space_before = Pt(3)
-        self._rich(p, "\t" + text); _font(p.add_run(f"\t({self.eq})"), 10)
-        for r in p.runs[:-1]:
-            r.italic = True
+        omml.numbered(self.doc, xml, self.eq, 3.45)
         return self.eq
 
     # ------------------------------------------------------------------ floats
     def _wide_on(self, wide):
-        if wide:
-            self.one_col()
+        """Back-to-back wide items share one single-column section; the two-column layout comes back lazily."""
+        if wide and not getattr(self, "_in_wide", False):
+            self.one_col(); self._in_wide = True
+        elif not wide:
+            self._leave_wide()
 
     def _wide_off(self, wide):
-        if wide:
-            self.two_col()
+        pass
+
+    def _leave_wide(self):
+        if getattr(self, "_in_wide", False):
+            self.two_col(); self._in_wide = False
 
     def figure(self, path, caption, width=3.45, wide=False):
         self._wide_on(wide)
@@ -139,11 +159,15 @@ class Classic(IEEE):
         self._wide_on(wide)
         super().table(title, header, rows, widths, note, size)
         t = self.doc.tables[-1]
-        lay = OxmlElement("w:tblLayout"); lay.set(qn("w:type"), "fixed"); t._tbl.tblPr.append(lay)
-        for c, w in enumerate(widths):
-            t.columns[c].width = Inches(w)
+        k = min(1.0, (7.2 if wide else 3.45) / sum(widths))
+        omml.set_table(t, [w * k for w in widths]); omml.keep_table(t, bool(note) and not wide)
         self._wide_off(wide)
         return self.tab
 
+    def save(self, path):
+        omml.tidy(self.doc.element); omml.tidy(self.doc.styles.element)
+        super().save(path)
+
     def references(self, refs):
+        self._leave_wide()
         super().references([re.sub(r"^\[\d+\]\s*", "", r) for r in refs])

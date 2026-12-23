@@ -1,0 +1,22 @@
+windows 99
+models start
+done vmd_plain
+done svmd_fcm
+done vme_gmetv
+done ica_iclabel
+     clean            -  |r| HEOG 0.110  VEOG 0.124
+       raw            -  |r| HEOG 0.429  VEOG 0.675
+   eog_reg         real  |r| HEOG 0.000  VEOG 0.000
+   cnnlstm         none  |r| HEOG 0.230  VEOG 0.305
+   cnnlstm          est  |r| HEOG 0.220  VEOG 0.282
+   cnnlstm         real  |r| HEOG 0.221  VEOG 0.264
+ sfgan_r3c  none_always  |r| HEOG 0.132  VEOG 0.163
+ sfgan_r3c   none_gated  |r| HEOG 0.138  VEOG 0.171
+ sfgan_r3c   est_always  |r| HEOG 0.113  VEOG 0.127
+ sfgan_r3c    est_gated  |r| HEOG 0.121  VEOG 0.136
+ sfgan_r3c  real_always  |r| HEOG 0.076  VEOG 0.100
+ sfgan_r3c   real_gated  |r| HEOG 0.087  VEOG 0.113
+ vmd_plain            -  |r| HEOG 0.012  VEOG 0.041
+  svmd_fcm            -  |r| HEOG 0.010  VEOG 0.032
+ vme_gmetv            -  |r| HEOG 0.044  VEOG 0.155
+ica_iclabel            -  |r| HEOG 0.308  VEOG 0.567

@@ -1,0 +1,33 @@
+fold -1 val ASR k=10 whole 7.68 back 10.39
+fold -1 val ASR k=15 whole 8.33 back 11.54
+fold -1 val ASR k=20 whole 8.24 back 11.82
+fold -1 val ASR k=30 whole 6.89 back 11.05
+fold -1 k chosen on validation: 20
+fold -1 test ASR k=10 whole 6.49 back 8.94
+fold -1 test ASR k=15 whole 6.52 back 9.44
+fold -1 test ASR k=20 whole 6.45 back 9.64
+fold -1 test ASR k=30 whole 6.44 back 10.08
+raw                                        frontal -3.85 non-frontal 8.26 whole 3.80
+ASR k=10 whole head (all 19 ch)            frontal 2.27 non-frontal 8.94 whole 6.49
+raw front + ASR k=10 back                  frontal -3.85 non-frontal 8.94 whole 4.23
+ASR k=15 whole head (all 19 ch)            frontal 1.49 non-frontal 9.44 whole 6.52
+raw front + ASR k=15 back                  frontal -3.85 non-frontal 9.44 whole 4.54
+ASR k=20 whole head (all 19 ch)            frontal 0.98 non-frontal 9.64 whole 6.45
+raw front + ASR k=20 back                  frontal -3.85 non-frontal 9.64 whole 4.67
+ASR k=30 whole head (all 19 ch)            frontal 0.21 non-frontal 10.08 whole 6.44
+raw front + ASR k=30 back                  frontal -3.85 non-frontal 10.08 whole 4.95
+SF-GAN [real] + back unchanged             frontal 21.70 non-frontal 8.26 whole 13.21
+SF-GAN [real] + ASR k=10 back              frontal 21.70 non-frontal 8.94 whole 13.64
+SF-GAN [real] + ASR k=15 back              frontal 21.70 non-frontal 9.44 whole 13.96
+SF-GAN [real] + ASR k=20 back              frontal 21.70 non-frontal 9.64 whole 14.08
+SF-GAN [real] + ASR k=30 back              frontal 21.70 non-frontal 10.08 whole 14.36
+SF-GAN [est] + back unchanged              frontal 13.85 non-frontal 8.26 whole 10.32
+SF-GAN [est] + ASR k=10 back               frontal 13.85 non-frontal 8.94 whole 10.75
+SF-GAN [est] + ASR k=15 back               frontal 13.85 non-frontal 9.44 whole 11.07
+SF-GAN [est] + ASR k=20 back               frontal 13.85 non-frontal 9.64 whole 11.19
+SF-GAN [est] + ASR k=30 back               frontal 13.85 non-frontal 10.08 whole 11.47
+SF-GAN [none] + back unchanged             frontal 10.78 non-frontal 8.26 whole 9.19
+SF-GAN [none] + ASR k=10 back              frontal 10.78 non-frontal 8.94 whole 9.62
+SF-GAN [none] + ASR k=15 back              frontal 10.78 non-frontal 9.44 whole 9.94
+SF-GAN [none] + ASR k=20 back              frontal 10.78 non-frontal 9.64 whole 10.06
+SF-GAN [none] + ASR k=30 back              frontal 10.78 non-frontal 10.08 whole 10.34
